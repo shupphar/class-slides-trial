@@ -31,25 +31,40 @@ table { border-collapse: collapse; margin: auto } td { vertical-align: middle } 
 .math-strike-up { background: linear-gradient(to bottom right, transparent calc(50% - .04em), currentColor 0 calc(50% + .04em), transparent 0) }
 .math-strike-down { background: linear-gradient(to top right, transparent calc(50% - .04em), currentColor 0 calc(50% + .04em), transparent 0) }
 .math-strike-both { background: linear-gradient(to bottom right, transparent calc(50% - .04em), currentColor 0 calc(50% + .04em), transparent 0), linear-gradient(to top right, transparent calc(50% - .04em), currentColor 0 calc(50% + .04em), transparent 0) }
+.p-time { cursor: pointer; font-variant-numeric: tabular-nums } .p-time.done { outline: 6px solid currentColor; outline-offset: 6px }
+.p-tones { display: flex; justify-content: center; flex-wrap: wrap; gap: 24px } .x-tone { all: unset; cursor: pointer; border: 3px solid currentColor; border-radius: 99px; padding: 12px 34px; visibility: hidden } .teacher .on .p:not(.off) .x-tone { visibility: visible }
+.x-tone[aria-pressed=true] { background: var(--plate); color: var(--ground) } .x-tone.held::after { content: " " attr(data-held); font-size: .6em }
+.bell { position: absolute; left: 0; right: 0; bottom: 12px; text-align: center; font-size: 52px; line-height: 1; font-weight: 700; font-variant-numeric: tabular-nums; pointer-events: none }
 .off { visibility: hidden !important }
-.dark .stage { display: none }
-.bar { position: fixed; left: 8px; top: 6px; font: 13px -apple-system, sans-serif; color: #999; opacity: .55; z-index: 9; user-select: none } .bar:hover { opacity: 1 }
-.bar button { all: unset; cursor: pointer; padding: 2px 6px }
-.said { display: none }
+.dark .stage, .dark .bar, .dark > button, html:has(> .dark) > .calculator { display: none }
+/* The buttons stand on a dark plate of their own, so they are seen on a light look and on a dark one. */
+.bar { position: fixed; left: 14px; top: 12px; z-index: 9; display: flex; flex-direction: column; align-items: flex-start; gap: 6px; user-select: none; color: #fff }
+.bar div, .count, body > button { background: rgba(0, 0, 0, .62); box-shadow: 0 0 0 1px rgba(255, 255, 255, .22) }
+.bar div { display: flex; border-radius: 10px; padding: 3px } .count { border-radius: 99px; padding: 3px 12px; font: 13px -apple-system, sans-serif; font-variant-numeric: tabular-nums }
+.bar button, body > button { all: unset; cursor: pointer; line-height: 0; color: #fff } .bar button { padding: 7px; border-radius: 8px }
+.bar button:hover, .bar [aria-pressed=true] { background: rgba(255, 255, 255, .25) } .bar button:focus-visible, body > button:focus-visible { outline: 2px solid #fff }
+.bar .x-sign, body > button .x-sign { width: 20px; height: 20px; margin: 0 }
+.is-small, :fullscreen .is-full { display: none } :fullscreen .is-small { display: inline }
+body > button { position: fixed; top: 50%; transform: translateY(-50%); z-index: 9; padding: 12px; border-radius: 99px; background: rgba(0, 0, 0, .62); box-shadow: 0 0 0 1px rgba(255, 255, 255, .22); opacity: 0; transition: opacity .3s }
+.moving > button, body > button:focus-visible { opacity: 1 }
+body > button[name=back] { left: 14px } body > button[name=next] { right: calc(14px + var(--beside, 0px)) }
+.calculator { position: fixed; top: 0; bottom: 0; right: 0; z-index: 10; background: #000; border-left: 1px solid #444; transition: transform .3s ease-out }
+.calculator[inert] { transform: translateX(100%) } .calculator iframe { width: 100%; height: 100%; border: 0 }
+.said, .seen .bell { display: none }
 .broken { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font: 44px -apple-system, sans-serif; color: #fff; background: #333 }
 @page { size: 1440pt 810pt; margin: 0 }
 /* A function's name stands a thin space from what is around it. */
 .x-before { margin-left: .17em } .x-after { margin-right: .17em }
 @media print {
   html, body { height: auto; overflow: visible; background: none; -webkit-print-color-adjust: exact; print-color-adjust: exact }
-  .bar { display: none } .stage { position: static; transform: none !important; height: auto !important; overflow: visible; background: none !important }
+  .bar, body > button, .calculator, .bell { display: none } .stage { position: static; transform: none !important; height: auto !important; overflow: visible; background: none !important }
   .slide { position: relative; inset: auto; width: 1920px; height: 1080px; visibility: visible; break-after: page; break-inside: avoid; overflow: hidden; background: var(--behind); background-size: cover }
   .slide.last { break-after: auto }
   .said { display: block; width: 1920px; height: 1080px; padding: 90px; break-after: page; overflow: hidden; background: #fff; color: #111; font: 34px/1.4 -apple-system, sans-serif }
-  .said h2 { font-size: 40px; margin-bottom: 24px } .seen .said { display: none }
+  .said h2 { font-size: 40px; margin-bottom: 24px } .seen .said, .seen .bell { display: none }
 }
 
-:root { --behind: url(../../share/I9NQrRgFb8K7Y1pAIHhG.jpg) center / cover, linear-gradient(#000000, #000000); --plate: #ffffff }
+:root { --behind: url(../../share/I9NQrRgFb8K7Y1pAIHhG.jpg) center / cover, linear-gradient(#000000, #000000); --plate: #ffffff; --ground: #000000 }
 .stage { background: var(--behind); background-size: cover; color: #ffffff; font-family: "Inter", "Helvetica Neue", -apple-system,sans-serif }
 .slide { padding: 80px; gap: calc(8px * var(--p)); text-align: center; line-height: 1.15; letter-spacing: -.01em; font-weight: 500 }
 .slide .p-big { font-size: max(22px, calc(180px * var(--k))); font-weight: 700 }
@@ -72,6 +87,7 @@ table { border-collapse: collapse; margin: auto } td { vertical-align: middle } 
 .slide .p-last { font-size: max(22px, calc(40px * var(--k))); color: #9fb3c8 }
 .slide .p-film { --h: 760px; font-size: max(22px, calc(24px * var(--k))) }
 .slide .columns { column-gap: 40px }
+.slide .p-tones { font-size: max(22px, calc(36px * var(--k))); font-weight: 500; color: #ffffff }
 .slide .p-choices .x-cell { padding: calc(14px * var(--p)) calc(32px * var(--p)) }
 .slide .p-givens .x-cell { padding: calc(14px * var(--p)) calc(24px * var(--p)) }
 .slide .p-rows .x-cell { padding: calc(14px * var(--p)) calc(32px * var(--p)) }
@@ -108,9 +124,9 @@ table { border-collapse: collapse; margin: auto } td { vertical-align: middle } 
 </style></head>
 <body><div class="stage"><section class="slide k-words" data-kind="words" data-called="the segment &quot;welcome&quot;" data-n="1"><div class="in"><div class="p p-big" data-part="big">Welcome</div></div></section>
 <section class="slide k-prompt" data-kind="prompt" data-called="the segment &quot;partner&quot;, number 1" data-n="2"><div class="in"><div class="p p-label" data-part="label">TALK TO YOUR ELBOW PARTNER</div><div class="p p-ask" data-part="ask">Which would you rather be: a slow river or a fast one?</div></div></section>
-<section class="slide k-question" data-kind="question" data-called="`review`, number 1, its question" data-n="3"><div class="in"><div class="columns"><div class="column c-rest"><div class="p p-scenario" data-part="scenario">A stream runs off a steep hill onto flat ground.</div><div class="p p-ask" data-part="ask">What happens to the sand it carries?</div><div class="p p-choices" data-part="choices"><table class=""><tbody class=""><tr class="x-odd"><td class="x-letter x-cell">A.</td><td class="x-cell">It settles where the water slows</td></tr><tr class="x-even"><td class="x-letter x-cell">B.</td><td class="x-cell">It floats away</td></tr><tr class="x-odd"><td class="x-letter x-cell">C.</td><td class="x-cell">It speeds up</td></tr></tbody></table></div></div><div class="column c-own"><div class="p p-time" data-part="time"><svg class="x-sign" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12M6 21h12M7 3c0 5 3 6 5 9 2-3 5-4 5-9M7 21c0-5 3-6 5-9 2 3 5 4 5 9"></path></svg>0:45</div></div></div></div></section>
+<section class="slide k-question" data-kind="question" data-called="`review`, number 1, its question" data-n="3"><div class="in"><div class="columns"><div class="column c-rest"><div class="p p-scenario" data-part="scenario">A stream runs off a steep hill onto flat ground.</div><div class="p p-ask" data-part="ask">What happens to the sand it carries?</div><div class="p p-choices" data-part="choices"><table class=""><tbody class=""><tr class="x-odd"><td class="x-letter x-cell">A.</td><td class="x-cell">It settles where the water slows</td></tr><tr class="x-even"><td class="x-letter x-cell">B.</td><td class="x-cell">It floats away</td></tr><tr class="x-odd"><td class="x-letter x-cell">C.</td><td class="x-cell">It speeds up</td></tr></tbody></table></div></div><div class="column c-own"><div class="p p-time" data-part="time"><svg class="x-sign" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12M6 21h12M7 3c0 5 3 6 5 9 2-3 5-4 5-9M7 21c0-5 3-6 5-9 2 3 5 4 5 9"></path></svg><span class="x-clock" data-seconds="45">0:45</span></div></div></div></div></section>
 <section class="slide k-answer" data-kind="answer" data-called="`review`, number 1, its answer" data-n="4"><div class="in"><div class="p p-result" data-part="result">A: it settles where the water slows</div><div class="p p-reason" data-part="reason">Fast water lifts sand. Slow water cannot hold it.</div><div class="p p-keep" data-part="keep"><div class="x-over"><svg class="x-sign" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-5L16 4l4 4L9 19z M12 21h9"></path></svg>IN YOUR NOTES</div><div class="x-line">Slow water drops what it carries.</div></div></div></section>
-<section class="slide k-question" data-kind="question" data-called="`review`, number 2, its question" data-n="5"><div class="in"><div class="columns"><div class="column c-rest"><div class="p p-ask" data-part="ask">How fast is a stream that runs <span>12&nbsp;<span>m</span></span> in <span>8.0&nbsp;<span>s</span></span>?</div></div><div class="column c-own"><div class="p p-time" data-part="time"><svg class="x-sign" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12M6 21h12M7 3c0 5 3 6 5 9 2-3 5-4 5-9M7 21c0-5 3-6 5-9 2 3 5 4 5 9"></path></svg>1:30</div><div class="p p-equations" data-part="equations"><div class="x-line"><math xmlns="http://www.w3.org/1998/Math/MathML" class="math"><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>v</mi><mo>=</mo><mfrac><mi>d</mi><mi>t</mi></mfrac></mstyle></mrow></math></div><div class="x-line"><math xmlns="http://www.w3.org/1998/Math/MathML" class="math"><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>v</mi><mo>=</mo><mi>d</mi><mi>t</mi></mstyle></mrow></math></div></div></div></div></div></section>
+<section class="slide k-question" data-kind="question" data-called="`review`, number 2, its question" data-n="5"><div class="in"><div class="columns"><div class="column c-rest"><div class="p p-ask" data-part="ask">How fast is a stream that runs <span>12&nbsp;<span>m</span></span> in <span>8.0&nbsp;<span>s</span></span>?</div></div><div class="column c-own"><div class="p p-time" data-part="time"><svg class="x-sign" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12M6 21h12M7 3c0 5 3 6 5 9 2-3 5-4 5-9M7 21c0-5 3-6 5-9 2 3 5 4 5 9"></path></svg><span class="x-clock" data-seconds="90">1:30</span></div><div class="p p-equations" data-part="equations"><div class="x-line"><math xmlns="http://www.w3.org/1998/Math/MathML" class="math"><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>v</mi><mo>=</mo><mfrac><mi>d</mi><mi>t</mi></mfrac></mstyle></mrow></math></div><div class="x-line"><math xmlns="http://www.w3.org/1998/Math/MathML" class="math"><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>v</mi><mo>=</mo><mi>d</mi><mi>t</mi></mstyle></mrow></math></div></div></div></div></div></section>
 <section class="slide k-worked" data-kind="worked" data-called="`review`, number 2, its worked" data-n="6"><div class="in"><div class="columns"><div class="column c-own"><div class="p p-givens" data-part="givens"><table class=""><tbody class=""><tr class="x-odd"><td class="x-cell x-first"><math xmlns="http://www.w3.org/1998/Math/MathML" class="math"><mrow><mi>d</mi></mrow></math></td><td class="x-cell"><span>12&nbsp;<span>m</span></span></td></tr><tr class="x-even"><td class="x-cell x-first"><math xmlns="http://www.w3.org/1998/Math/MathML" class="math"><mrow><mi>t</mi></mrow></math></td><td class="x-cell"><span>8.0&nbsp;<span>s</span></span></td></tr></tbody></table></div></div><div class="column c-rest"><div class="p p-working" data-part="working"><div class="x-line"><math xmlns="http://www.w3.org/1998/Math/MathML" class="math"><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>v</mi><mo>=</mo><mfrac><mi>d</mi><mi>t</mi></mfrac></mstyle></mrow></math></div><div class="x-line"><span class=""><math xmlns="http://www.w3.org/1998/Math/MathML" class="math"><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>v</mi><mo>=</mo><mfrac><mn>12</mn><mn>8.0</mn></mfrac></mstyle></mrow></math></span></div><div class="x-line"><span class="x-boxed"><math xmlns="http://www.w3.org/1998/Math/MathML" class="math"><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>v</mi><mo>=</mo><mn>1.5</mn><mtext>&nbsp;</mtext><msup><mtext>m&nbsp;s</mtext><mrow><mo>−</mo><mn>1</mn></mrow></msup></mstyle></mrow></math></span></div></div></div></div></div></section>
 <section class="slide k-new_today" data-kind="new_today" data-called="the segment &quot;new_today&quot;" data-n="7"><div class="in"><div class="p p-big" data-part="big">NEW TODAY</div><div class="p p-under" data-part="under">Every kind of slide</div></div></section>
 <section class="slide k-big_question" data-kind="big_question" data-called="the segment &quot;big_question&quot;" data-n="8"><div class="in"><div class="p p-heading" data-part="heading">BIG QUESTION</div><div class="p p-ask" data-part="ask">Where does the land go when a river carries it away?</div></div></section>
@@ -120,7 +136,7 @@ table { border-collapse: collapse; margin: auto } td { vertical-align: middle } 
 <section class="slide k-idea" data-kind="idea" data-called="`ideas`, number 4" data-n="12"><div class="in"><div class="p p-heading" data-part="heading">A clip, from 1:00 to 1:30</div><div class="p p-film" data-part="film"><div class="x-film" data-film="https://www.youtube-nocookie.com/embed/E43-CfukEgs?rel=0&amp;start=60&amp;end=90" data-page="https://www.youtube.com/watch?v=E43-CfukEgs">a clip</div></div></div></section>
 <section class="slide k-idea" data-kind="idea" data-called="`ideas`, number 5" data-n="13"><div class="in"><div class="p p-heading" data-part="heading">A silent loop</div><div class="p p-film" data-part="film"><div class="x-film" data-film="https://www.youtube-nocookie.com/embed/E43-CfukEgs?autoplay=1&amp;mute=1&amp;loop=1&amp;playlist=E43-CfukEgs&amp;controls=0" data-page="https://www.youtube.com/watch?v=E43-CfukEgs" data-loop="1">a loop</div></div></div></section>
 <section class="slide k-table" data-kind="table" data-called="`ideas`, number 6" data-n="14"><div class="in"><div class="p p-heading" data-part="heading">Click a row to open its live graph</div><div class="p p-rows" data-part="rows"><table class=""><tbody class=""><tr class="x-head"><td class="x-cell"></td><td class="x-cell">what it shows</td></tr><tr class="x-odd" data-link="https://storage.googleapis.com/zthflow-dev.firebasestorage.app/embeds/projectile-motion.html?screens=1&amp;h=12&amp;a=-30&amp;v=22"><td class="x-cell x-first">Projectile motion</td><td class="x-cell">thrown from <span>12&nbsp;<span>m</span></span>, <span>30<span>°</span></span> below the horizontal</td></tr><tr class="x-even"><td class="x-cell x-first">No graph</td><td class="x-cell">this row has no link</td></tr></tbody></table></div></div></section>
-<section class="slide k-closing last" data-kind="closing" data-called="the segment &quot;close&quot;" data-n="15"><div class="in"><div class="p p-heading" data-part="heading">WHAT WE ARE LEARNING</div><div class="p p-scenario" data-part="scenario">Where does the land go when a river carries it away?</div><div class="p p-result" data-part="result">It settles downstream, wherever the water slows.</div><div class="p p-rows" data-part="rows"><table class=""><tbody class=""><tr class="x-odd"><td class="x-cell x-first">erosion</td><td class="x-cell">land carried away</td></tr><tr class="x-even"><td class="x-cell x-first">deposition</td><td class="x-cell">land set down</td></tr></tbody></table></div><div class="p p-last" data-part="last">Read page 2 of the lesson.</div></div></section></div><div class="bar"><span class="count"></span><button name="notes">Notes</button><button name="full">Full screen</button><button name="print">Print</button></div><img id="behind" hidden alt="" src="../../share/I9NQrRgFb8K7Y1pAIHhG.jpg"><script type="application/json" id="board">{"wide":1920,"high":1080,"least":22,"large":24,"contrast":4.5,"contrast_large":3,"ground":"#000000","colors":{"ground":"#000000","words":"#ffffff","quiet":"#9fb3c8","label":"#40e8ff","ask":"#ff4fd8","result":"#39ff8f","mark":"#ffe24a","keep":"#40e8ff","line":"#ffffff33","stripe":"#ffffff21","first":"#ff9f1a","second":"#6ea8ff","third":"#b56bff","fourth":"#b6f23c","fifth":"#ff4422"},"inks":{"words.ask":"#ff4fd8","words.big":"#ffffff","words.choices":"#ffffff","words.equations":"#ffffff","words.figure":"#ffffff","words.film":"#ffffff","words.givens":"#ffffff","words.heading":"#40e8ff","words.keep":"#ffffff","words.label":"#40e8ff","words.last":"#9fb3c8","words.reason":"#ffffff","words.result":"#39ff8f","words.rows":"#ffffff","words.scenario":"#ffffff","words.steps":"#ffffff","words.time":"#ffffff","words.under":"#40e8ff","words.working":"#ffffff","prompt.ask":"#ff4fd8","prompt.big":"#ffffff","prompt.choices":"#ffffff","prompt.equations":"#ffffff","prompt.figure":"#ffffff","prompt.film":"#ffffff","prompt.givens":"#ffffff","prompt.heading":"#40e8ff","prompt.keep":"#ffffff","prompt.label":"#40e8ff","prompt.last":"#9fb3c8","prompt.reason":"#ffffff","prompt.result":"#39ff8f","prompt.rows":"#ffffff","prompt.scenario":"#ffffff","prompt.steps":"#ffffff","prompt.time":"#ffffff","prompt.under":"#40e8ff","prompt.working":"#ffffff","question.ask":"#ff4fd8","question.big":"#ffffff","question.choices":"#ffffff","question.equations":"#ffffff","question.figure":"#ffffff","question.film":"#ffffff","question.givens":"#ffffff","question.heading":"#40e8ff","question.keep":"#ffffff","question.label":"#40e8ff","question.last":"#9fb3c8","question.reason":"#ffffff","question.result":"#39ff8f","question.rows":"#ffffff","question.scenario":"#ffffff","question.steps":"#ffffff","question.time":"#ffffff","question.under":"#40e8ff","question.working":"#ffffff","answer.ask":"#ff4fd8","answer.big":"#ffffff","answer.choices":"#ffffff","answer.equations":"#ffffff","answer.figure":"#ffffff","answer.film":"#ffffff","answer.givens":"#ffffff","answer.heading":"#40e8ff","answer.keep":"#ffffff","answer.label":"#40e8ff","answer.last":"#9fb3c8","answer.reason":"#ffffff","answer.result":"#39ff8f","answer.rows":"#ffffff","answer.scenario":"#ffffff","answer.steps":"#ffffff","answer.time":"#ffffff","answer.under":"#40e8ff","answer.working":"#ffffff","worked.ask":"#ff4fd8","worked.big":"#ffffff","worked.choices":"#ffffff","worked.equations":"#ffffff","worked.figure":"#ffffff","worked.film":"#ffffff","worked.givens":"#ffffff","worked.heading":"#40e8ff","worked.keep":"#ffffff","worked.label":"#40e8ff","worked.last":"#9fb3c8","worked.reason":"#ffffff","worked.result":"#39ff8f","worked.rows":"#ffffff","worked.scenario":"#ffffff","worked.steps":"#ffffff","worked.time":"#ffffff","worked.under":"#40e8ff","worked.working":"#ffffff","new_today.ask":"#ff4fd8","new_today.big":"#ffffff","new_today.choices":"#ffffff","new_today.equations":"#ffffff","new_today.figure":"#ffffff","new_today.film":"#ffffff","new_today.givens":"#ffffff","new_today.heading":"#40e8ff","new_today.keep":"#ffffff","new_today.label":"#40e8ff","new_today.last":"#9fb3c8","new_today.reason":"#ffffff","new_today.result":"#39ff8f","new_today.rows":"#ffffff","new_today.scenario":"#ffffff","new_today.steps":"#ffffff","new_today.time":"#ffffff","new_today.under":"#40e8ff","new_today.working":"#ffffff","big_question.ask":"#ff4fd8","big_question.big":"#ffffff","big_question.choices":"#ffffff","big_question.equations":"#ffffff","big_question.figure":"#ffffff","big_question.film":"#ffffff","big_question.givens":"#ffffff","big_question.heading":"#40e8ff","big_question.keep":"#ffffff","big_question.label":"#40e8ff","big_question.last":"#9fb3c8","big_question.reason":"#ffffff","big_question.result":"#39ff8f","big_question.rows":"#ffffff","big_question.scenario":"#ffffff","big_question.steps":"#ffffff","big_question.time":"#ffffff","big_question.under":"#40e8ff","big_question.working":"#ffffff","idea.ask":"#ff4fd8","idea.big":"#ffffff","idea.choices":"#ffffff","idea.equations":"#ffffff","idea.figure":"#ffffff","idea.film":"#ffffff","idea.givens":"#ffffff","idea.heading":"#40e8ff","idea.keep":"#ffffff","idea.label":"#40e8ff","idea.last":"#9fb3c8","idea.reason":"#ffffff","idea.result":"#39ff8f","idea.rows":"#ffffff","idea.scenario":"#ffffff","idea.steps":"#ffffff","idea.time":"#ffffff","idea.under":"#40e8ff","idea.working":"#ffffff","table.ask":"#ff4fd8","table.big":"#ffffff","table.choices":"#ffffff","table.equations":"#ffffff","table.figure":"#ffffff","table.film":"#ffffff","table.givens":"#ffffff","table.heading":"#40e8ff","table.keep":"#ffffff","table.label":"#40e8ff","table.last":"#9fb3c8","table.reason":"#ffffff","table.result":"#39ff8f","table.rows":"#ffffff","table.scenario":"#ffffff","table.steps":"#ffffff","table.time":"#ffffff","table.under":"#40e8ff","table.working":"#ffffff","closing.ask":"#ff4fd8","closing.big":"#ffffff","closing.choices":"#ffffff","closing.equations":"#ffffff","closing.figure":"#ffffff","closing.film":"#ffffff","closing.givens":"#ffffff","closing.heading":"#40e8ff","closing.keep":"#ffffff","closing.label":"#40e8ff","closing.last":"#9fb3c8","closing.reason":"#ffffff","closing.result":"#39ff8f","closing.rows":"#ffffff","closing.scenario":"#ffffff","closing.steps":"#ffffff","closing.time":"#ffffff","closing.under":"#40e8ff","closing.working":"#ffffff"},"face":["Inter"],"stand_ins":["ui-monospace,Menlo,monospace","-apple-system,sans-serif","\"Iowan Old Style\",\"Palatino\",Georgia,serif"],"picture":true,"words":{"notes":"Slides: notes","next":"Next:","end":"This is the last slide.","black":"The board is black.","broken":"This slide could not be drawn. Press → to continue.","wrong":"In this browser something does not fit, or cannot be read, on slide","button_notes":"Notes","button_full":"Full screen","button_print":"Print","lock":"Lock the notes","code":"Your recovery code","remember":"Remember on this computer. Only on one that nobody else signs in to.","open":"Open the notes","opening":"Opening…","not_the_code":"That is not your recovery code.","no_answer":"The website did not answer. Try again in a moment."},"slides":null,"stamp":"IaeRyyiYoE0MVpVu","deck":"trial_Trial","locks":5400000,"asks":20000,"notes":"body { margin: 0; color: #1f2937 }\nhtml, body.notes { height: auto; overflow: auto; background: #ffffff; color: #1f2937 }\nbody.notes { padding: 20px 28px; font: 22px/1.45 -apple-system,sans-serif }\nbody.notes .cue { font-size: 40px; line-height: 1.2; font-weight: 700 }\nbody.notes .over { margin: 14px 0 6px; font-size: 15px; color: #475569 }\nbody.notes .next { position: relative; width: 640px; height: 360px; overflow: hidden; cursor: pointer; border: 1px solid #cbd5e1 }\nbody.notes .stage { width: 1920px; height: 1080px; transform: scale(.33334) }\nbody.notes .crib { margin-top: 18px; max-width: 46em }\nbody.notes .x-note { margin: 0 0 10px }\nbody.notes .wrong { margin-top: 10px; font-size: 16px; color: #475569 }\nbody.notes .unlock label { display: block; margin: 0 0 12px }\nbody.notes .unlock .code { display: block; box-sizing: border-box; width: 100%; max-width: 24em; margin-top: 6px; padding: 8px 12px; font: 22px/1.3 ui-monospace,Menlo,monospace; -webkit-text-security: disc }\nbody.notes button { padding: 8px 16px; font: 17px/1.3 -apple-system,sans-serif; cursor: pointer }"}</script>
+<section class="slide k-closing last" data-kind="closing" data-called="the segment &quot;close&quot;" data-n="15"><div class="in"><div class="p p-heading" data-part="heading">WHAT WE ARE LEARNING</div><div class="p p-scenario" data-part="scenario">Where does the land go when a river carries it away?</div><div class="p p-result" data-part="result">It settles downstream, wherever the water slows.</div><div class="p p-rows" data-part="rows"><table class=""><tbody class=""><tr class="x-odd"><td class="x-cell x-first">erosion</td><td class="x-cell">land carried away</td></tr><tr class="x-even"><td class="x-cell x-first">deposition</td><td class="x-cell">land set down</td></tr></tbody></table></div><div class="p p-last" data-part="last">Read page 2 of the lesson.</div></div></section></div><div class="bar"><div><button name="full" title="Full screen (F)" aria-label="Full screen (F)"><svg class="x-sign is-full" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3h7v7M21 3l-7 7M10 21H3v-7M3 21l7-7"></path></svg><svg class="x-sign is-small" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 10h-7V3M14 10l7-7M3 14h7v7M10 14l-7 7"></path></svg></button><button name="notes" title="Notes (N)" aria-label="Notes (N)"><svg class="x-sign is-notes" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h14v18H5zM2 7h5M2 12h5M2 17h5M11 8h5M11 12h5"></path></svg></button><button name="calculator" title="Calculator" aria-label="Calculator"><svg class="x-sign is-calculator" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 2h14v20H5zM8 6h8v3H8zM8.5 13h.01M12 13h.01M15.5 13h.01M8.5 17h.01M12 17h.01M15.5 17h.01"></path></svg></button><button name="close" title="Close the slides (Esc)" aria-label="Close the slides (Esc)"><svg class="x-sign is-close" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"></path></svg></button></div><span class="count" aria-live="polite"></span></div><button name="back" title="Back" aria-label="Back"><svg class="x-sign is-back" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg></button><button name="next" title="Next" aria-label="Next"><svg class="x-sign is-next" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"></path></svg></button><img id="behind" hidden alt="" src="../../share/I9NQrRgFb8K7Y1pAIHhG.jpg"><script type="application/json" id="board">{"calculator":{"frame":"https://www.numworks.com/simulator/embed/#sid=1rkakni","name":"NumWorks","shape":[1130,2220]},"wide":1920,"high":1080,"least":22,"large":24,"contrast":4.5,"contrast_large":3,"ground":"#000000","colors":{"ground":"#000000","words":"#ffffff","quiet":"#9fb3c8","label":"#40e8ff","ask":"#ff4fd8","result":"#39ff8f","mark":"#ffe24a","keep":"#40e8ff","line":"#ffffff33","stripe":"#ffffff21","first":"#ff9f1a","second":"#6ea8ff","third":"#b56bff","fourth":"#b6f23c","fifth":"#ff4422"},"inks":{"words.ask":"#ff4fd8","words.big":"#ffffff","words.choices":"#ffffff","words.equations":"#ffffff","words.figure":"#ffffff","words.film":"#ffffff","words.givens":"#ffffff","words.heading":"#40e8ff","words.keep":"#ffffff","words.label":"#40e8ff","words.last":"#9fb3c8","words.reason":"#ffffff","words.result":"#39ff8f","words.rows":"#ffffff","words.scenario":"#ffffff","words.steps":"#ffffff","words.time":"#ffffff","words.tones":"#ffffff","words.under":"#40e8ff","words.working":"#ffffff","prompt.ask":"#ff4fd8","prompt.big":"#ffffff","prompt.choices":"#ffffff","prompt.equations":"#ffffff","prompt.figure":"#ffffff","prompt.film":"#ffffff","prompt.givens":"#ffffff","prompt.heading":"#40e8ff","prompt.keep":"#ffffff","prompt.label":"#40e8ff","prompt.last":"#9fb3c8","prompt.reason":"#ffffff","prompt.result":"#39ff8f","prompt.rows":"#ffffff","prompt.scenario":"#ffffff","prompt.steps":"#ffffff","prompt.time":"#ffffff","prompt.tones":"#ffffff","prompt.under":"#40e8ff","prompt.working":"#ffffff","question.ask":"#ff4fd8","question.big":"#ffffff","question.choices":"#ffffff","question.equations":"#ffffff","question.figure":"#ffffff","question.film":"#ffffff","question.givens":"#ffffff","question.heading":"#40e8ff","question.keep":"#ffffff","question.label":"#40e8ff","question.last":"#9fb3c8","question.reason":"#ffffff","question.result":"#39ff8f","question.rows":"#ffffff","question.scenario":"#ffffff","question.steps":"#ffffff","question.time":"#ffffff","question.tones":"#ffffff","question.under":"#40e8ff","question.working":"#ffffff","answer.ask":"#ff4fd8","answer.big":"#ffffff","answer.choices":"#ffffff","answer.equations":"#ffffff","answer.figure":"#ffffff","answer.film":"#ffffff","answer.givens":"#ffffff","answer.heading":"#40e8ff","answer.keep":"#ffffff","answer.label":"#40e8ff","answer.last":"#9fb3c8","answer.reason":"#ffffff","answer.result":"#39ff8f","answer.rows":"#ffffff","answer.scenario":"#ffffff","answer.steps":"#ffffff","answer.time":"#ffffff","answer.tones":"#ffffff","answer.under":"#40e8ff","answer.working":"#ffffff","worked.ask":"#ff4fd8","worked.big":"#ffffff","worked.choices":"#ffffff","worked.equations":"#ffffff","worked.figure":"#ffffff","worked.film":"#ffffff","worked.givens":"#ffffff","worked.heading":"#40e8ff","worked.keep":"#ffffff","worked.label":"#40e8ff","worked.last":"#9fb3c8","worked.reason":"#ffffff","worked.result":"#39ff8f","worked.rows":"#ffffff","worked.scenario":"#ffffff","worked.steps":"#ffffff","worked.time":"#ffffff","worked.tones":"#ffffff","worked.under":"#40e8ff","worked.working":"#ffffff","new_today.ask":"#ff4fd8","new_today.big":"#ffffff","new_today.choices":"#ffffff","new_today.equations":"#ffffff","new_today.figure":"#ffffff","new_today.film":"#ffffff","new_today.givens":"#ffffff","new_today.heading":"#40e8ff","new_today.keep":"#ffffff","new_today.label":"#40e8ff","new_today.last":"#9fb3c8","new_today.reason":"#ffffff","new_today.result":"#39ff8f","new_today.rows":"#ffffff","new_today.scenario":"#ffffff","new_today.steps":"#ffffff","new_today.time":"#ffffff","new_today.tones":"#ffffff","new_today.under":"#40e8ff","new_today.working":"#ffffff","big_question.ask":"#ff4fd8","big_question.big":"#ffffff","big_question.choices":"#ffffff","big_question.equations":"#ffffff","big_question.figure":"#ffffff","big_question.film":"#ffffff","big_question.givens":"#ffffff","big_question.heading":"#40e8ff","big_question.keep":"#ffffff","big_question.label":"#40e8ff","big_question.last":"#9fb3c8","big_question.reason":"#ffffff","big_question.result":"#39ff8f","big_question.rows":"#ffffff","big_question.scenario":"#ffffff","big_question.steps":"#ffffff","big_question.time":"#ffffff","big_question.tones":"#ffffff","big_question.under":"#40e8ff","big_question.working":"#ffffff","idea.ask":"#ff4fd8","idea.big":"#ffffff","idea.choices":"#ffffff","idea.equations":"#ffffff","idea.figure":"#ffffff","idea.film":"#ffffff","idea.givens":"#ffffff","idea.heading":"#40e8ff","idea.keep":"#ffffff","idea.label":"#40e8ff","idea.last":"#9fb3c8","idea.reason":"#ffffff","idea.result":"#39ff8f","idea.rows":"#ffffff","idea.scenario":"#ffffff","idea.steps":"#ffffff","idea.time":"#ffffff","idea.tones":"#ffffff","idea.under":"#40e8ff","idea.working":"#ffffff","table.ask":"#ff4fd8","table.big":"#ffffff","table.choices":"#ffffff","table.equations":"#ffffff","table.figure":"#ffffff","table.film":"#ffffff","table.givens":"#ffffff","table.heading":"#40e8ff","table.keep":"#ffffff","table.label":"#40e8ff","table.last":"#9fb3c8","table.reason":"#ffffff","table.result":"#39ff8f","table.rows":"#ffffff","table.scenario":"#ffffff","table.steps":"#ffffff","table.time":"#ffffff","table.tones":"#ffffff","table.under":"#40e8ff","table.working":"#ffffff","closing.ask":"#ff4fd8","closing.big":"#ffffff","closing.choices":"#ffffff","closing.equations":"#ffffff","closing.figure":"#ffffff","closing.film":"#ffffff","closing.givens":"#ffffff","closing.heading":"#40e8ff","closing.keep":"#ffffff","closing.label":"#40e8ff","closing.last":"#9fb3c8","closing.reason":"#ffffff","closing.result":"#39ff8f","closing.rows":"#ffffff","closing.scenario":"#ffffff","closing.steps":"#ffffff","closing.time":"#ffffff","closing.tones":"#ffffff","closing.under":"#40e8ff","closing.working":"#ffffff"},"face":["Inter"],"stand_ins":["ui-monospace,Menlo,monospace","-apple-system,sans-serif","\"Iowan Old Style\",\"Palatino\",Georgia,serif"],"picture":true,"words":{"notes":"Slides: notes","next":"Next:","end":"This is the last slide.","black":"The board is black.","broken":"This slide could not be drawn. Press → to continue.","wrong":"In this browser something does not fit, or cannot be read, on slide","button_notes":"Notes (N)","button_full":"Full screen (F)","button_calculator":"Calculator","button_close":"Close the slides (Esc)","button_back":"Back","button_next":"Next","bell":"{time} left","held":"· no sound, press again","lock":"Lock the notes","code":"Your recovery code","remember":"Remember on this computer. Only on one that nobody else signs in to.","open":"Open the notes","opening":"Opening…","not_the_code":"That is not your recovery code.","no_answer":"The website did not answer. Try again in a moment."},"slides":null,"stamp":"xvbNxnzdBuHKW0gh","deck":"trial_Trial","locks":5400000,"asks":20000,"notes":"body { margin: 0; color: #1f2937 }\nhtml, body.notes { height: auto; overflow: auto; background: #ffffff; color: #1f2937 }\nbody.notes { padding: 20px 28px; font: 22px/1.45 -apple-system,sans-serif }\nbody.notes .cue { font-size: 40px; line-height: 1.2; font-weight: 700 }\nbody.notes .over { margin: 14px 0 6px; font-size: 15px; color: #475569 }\nbody.notes .next { position: relative; width: 640px; height: 360px; overflow: hidden; cursor: pointer; border: 1px solid #cbd5e1 }\nbody.notes .stage { width: 1920px; height: 1080px; transform: scale(.33334) }\nbody.notes .crib { margin-top: 18px; max-width: 46em }\nbody.notes .x-note { margin: 0 0 10px }\nbody.notes .wrong { margin-top: 10px; font-size: 16px; color: #475569 }\nbody.notes .unlock label { display: block; margin: 0 0 12px }\nbody.notes .unlock .code { display: block; box-sizing: border-box; width: 100%; max-width: 24em; margin-top: 6px; padding: 8px 12px; font: 22px/1.3 ui-monospace,Menlo,monospace; -webkit-text-security: disc }\nbody.notes button { padding: 8px 16px; font: 17px/1.3 -apple-system,sans-serif; cursor: pointer }"}</script>
 <script>// What opens the teacher's notes in a browser: the other side of core/seal.js, by the browser's own WebCrypto.
 // The code is worked with here and sent nowhere. What is remembered is a key the browser itself will not hand out.
 var slidesUnlock = (function () {
@@ -203,12 +219,13 @@ var slidesUnlock = (function () {
   // ── where the board is ──────────────────────────────────────────────────────
   var reveal = function (s, to) { all('[data-at]', s).forEach(function (e) { e.classList.toggle('off', Number(e.dataset.at) > to); }); };
   var show = function (n, to) {
-    at = Math.max(0, Math.min(slides.length - 1, n)); step = Math.max(0, Math.min(many(slides[at]), to));
+    var from = at;
+    at = Math.max(0, Math.min(slides.length - 1, n)); if (at !== from) hush(); step = Math.max(0, Math.min(many(slides[at]), to));
     slides.forEach(function (s, i) { s.classList.toggle('on', i === at); });
     try { reveal(slides[at], step); } catch (e) { broken(slides[at]); }
     films();
     var count = document.querySelector('.count');
-    if (count) count.textContent = (at + 1) + ' / ' + slides.length;
+    if (count) count.textContent = (at + 1) + ' / ' + slides.length + (many(slides[at]) ? ' · ' + (step + 1) + '/' + (many(slides[at]) + 1) : '');
     try { history.replaceState(null, '', '#' + (at + 1) + '.' + step); } catch (e) { /* the place is only not kept over a reload */ }
   };
   var broken = function (s) { s.innerHTML = ''; s.appendChild(document.createElement('div')).className = 'broken'; s.firstChild.textContent = say.broken; };
@@ -224,17 +241,21 @@ var slidesUnlock = (function () {
   var keys = { ArrowRight: next, ArrowDown: next, PageDown: next, ' ': next, Enter: next, ArrowLeft: back, ArrowUp: back, PageUp: back, Backspace: back,
     b: function () { dark(!isDark()); }, Home: lit(function () { show(0, 0); }), End: lit(function () { show(slides.length - 1, 0); }), n: function () { openNotes(); }, f: full };
   keys['.'] = keys.b;
+  // Escape works outward, one thing at a time: the full screen, which the browser leaves by itself, the calculator, the slides.
+  keys.Escape = function (e) { if (e.view !== window || document.fullscreenElement || document.webkitFullscreenElement) return; if (beside()) calculate(); else leave(); };
   var press = function (e) {
     pressed = Date.now();
     if (e.metaKey || e.ctrlKey || e.altKey || /^(?:INPUT|TEXTAREA|SELECT)$/.test((e.target || {}).tagName || '')) return;
     var does = keys[e.key] || keys[String(e.key).toLowerCase()];
-    if (does) { e.preventDefault(); does(); }
+    if (does) { e.preventDefault(); does(e); }
   };
   document.addEventListener('keydown', press, until);
   document.addEventListener('click', function (e) {
     pressed = Date.now();
-    if (e.target.closest('.bar')) return;
-    var row = e.target.closest('tr[data-link]'), film = e.target.closest('.x-film');
+    if (e.target.closest('.bar, body > button, .calculator')) return;
+    var row = e.target.closest('tr[data-link]'), film = e.target.closest('.x-film'), tone = e.target.closest('.x-tone'), time = e.target.closest('.p-time');
+    if (!isDark() && tone) { tone.blur(); return sound(tone); }
+    if (!isDark() && time) return start(time);
     if (!isDark() && row) return window.open(row.dataset.link, '_blank', 'noopener');
     if (!isDark() && film) return play(film);
     next();
@@ -258,6 +279,90 @@ var slidesUnlock = (function () {
   };
   // A press inside a player gives it the keyboard, and the next arrow would never reach the board.
   addEventListener('blur', function () { setTimeout(function () { var e = document.activeElement; if (e && e.closest('.x-film')) { e.blur(); window.focus(); } }, 0); }, until);
+
+  // ── the clock ───────────────────────────────────────────────────────────────
+  var left = function (ms) { var s = Math.ceil(ms / 1000), m = Math.floor(s / 60), h = Math.floor(m / 60), two = function (n) { return (n < 10 ? '0' : '') + n; }; return (h ? h + ':' + two(m % 60) : m) + ':' + two(s % 60); };
+  // A press on a task's time starts it, and another puts it back. It counts on while other slides are up, and is there when its own comes back.
+  var start = function (time) { var c = time.querySelector('.x-clock'); if (c.dataset.ends) delete c.dataset.ends; else c.dataset.ends = Date.now() + c.dataset.seconds * 1000; tick(); };
+  // Every class ahead: in a plain file as they were when it was made, and on a website as they are now, once the teacher's code has opened the notes.
+  var meets = given.meets || null, sought = 0;
+  var learn = function () {
+    if (meets || !given.deck || Date.now() - sought < given.asks) return;
+    sought = Date.now();
+    fetch('../../today/days.json?' + sought).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (all) {
+      meets = all.reduce(function (list, c) { return list.concat(c.meets.map(function (m) { return [m[0], m[1], c.name]; })); }, []);
+    }).catch(function () {});
+  };
+  /** The class in the room, [starts, ends, its name]: the one the clock is nearest to, so that it is the one walking in before the bell. */
+  var inRoom = function () {
+    var now = Date.now(), off = function (m) { return now < m[0] ? m[0] - now : now > m[1] ? now - m[1] : 0; };
+    return (meets || []).reduce(function (best, m) { return !best || off(m) < off(best) ? m : best; }, null);
+  };
+  /** The last slide stays up while the class works, with the time to the bell under it, where no slide draws. Before the bell and after it there is none. */
+  var bell = stage.appendChild(document.createElement('div'));
+  bell.className = 'bell';
+  var tick = function () {
+    all('.x-clock').forEach(function (c) {
+      var ends = Number(c.dataset.ends || 0), to = ends ? Math.max(0, ends - Date.now()) : c.dataset.seconds * 1000, says = left(to);
+      if (c.textContent !== says) c.textContent = says;
+      c.closest('.p').classList.toggle('done', !to);
+    });
+    if (opened) learn();
+    document.body.classList.toggle('teacher', !!opened);
+    var is = opened && at === slides.length - 1 && inRoom(), now = Date.now(), says = is && now >= is[0] && now < is[1] ? say.bell.replace('{time}', left(is[1] - now)) : '';
+    if (bell.textContent !== says) bell.textContent = says;
+  };
+  var ticking = setInterval(tick, 200);
+
+  // ── a pure tone ─────────────────────────────────────────────────────────────
+  // One sine, the same from both speakers, at full level: loudness is the computer's. It ends with its slide. Every change takes some
+  // thousandths of a second, or it would click. Safari may hold a page's sound back while every button still answers, so a press that
+  // finds it held starts it afresh, and the button says when there is none.
+  var voice = null, ramp = 0.015, sounds = { running: true };
+  var hush = function () { if (voice) { voice.at.close(); voice.of.classList.remove('held'); voice.of.setAttribute('aria-pressed', false); } voice = null; };
+  var sound = function (b) {
+    if (!opened) return;
+    var on = voice && voice.of, fresh = !voice || !sounds[voice.at.state];
+    if (on === b && !fresh) return hush();
+    if (fresh) {
+      hush();
+      var at = new (window.AudioContext || window.webkitAudioContext)(), wave = at.createOscillator(), level = at.createGain();
+      wave.type = 'sine'; wave.frequency.value = b.dataset.hz; level.gain.value = 0; wave.connect(level); level.connect(at.destination); wave.start();
+      voice = { at: at, wave: wave, level: level };
+      level.gain.setTargetAtTime(1, at.currentTime, ramp);
+    } else voice.wave.frequency.setTargetAtTime(Number(b.dataset.hz), voice.at.currentTime, ramp);
+    if (on) on.setAttribute('aria-pressed', false);
+    var mine = voice, told = function () { if (voice === mine) mine.of.classList.toggle('held', !sounds[mine.at.state]); };
+    voice.of = b; b.setAttribute('aria-pressed', true); b.dataset.held = say.held;
+    voice.at.onstatechange = told; voice.at.resume().then(told, told); setTimeout(told, 300);
+  };
+
+  // ── the calculator beside the slide ─────────────────────────────────────────
+  // It stands outside the page's body, so a deck that takes this one's place finds it as it was, a half-typed sum included.
+  // It loads when first opened and then stays, only out of sight. It takes its room from the right: its button is on the
+  // left, and must not move from under the pointer, or a second press would land on the slide.
+  // Its site draws one calculator as tall as the frame, with a margin around it, and an empty second column below, so the frame does not scroll.
+  var margin = 50, most = 0.4, aside = document.querySelector('html > .calculator');
+  if (aside && (!given.calculator || aside.firstChild.src !== given.calculator.frame)) { aside.remove(); aside = null; }
+  var beside = function () { return aside && !aside.inert ? Math.round(Math.min(innerHeight * given.calculator.shape[0] / given.calculator.shape[1] + margin, innerWidth * most)) : 0; };
+  var calculate = function () {
+    if (!given.calculator) return;
+    if (!aside) {
+      aside = document.createElement('aside'); aside.className = 'calculator'; aside.inert = true;
+      var frame = aside.appendChild(document.createElement('iframe'));
+      frame.title = given.calculator.name; frame.setAttribute('scrolling', 'no'); frame.setAttribute('sandbox', 'allow-scripts allow-same-origin'); frame.src = given.calculator.frame;
+      document.documentElement.appendChild(aside); box(aside);
+    }
+    aside.inert = !aside.inert; stage.style.transition = 'transform .3s ease-out';
+    if (aside.inert) window.focus();
+    scale();
+  };
+  /** Back to the page of this site the slides were opened from. A tab that opened on them closes, and one the browser will not close goes back. */
+  var leave = function () {
+    if (notes && !notes.closed) notes.close();
+    if (document.referrer && document.referrer.indexOf(location.origin + '/') === 0) return location.assign(document.referrer);
+    window.close(); setTimeout(function () { history.back(); }, 200);
+  };
 
   // ── the teacher's own screen ────────────────────────────────────────────────
   var after = function () { return step < many(slides[at]) ? [at, step + 1] : at < slides.length - 1 ? [at + 1, 0] : null; };
@@ -286,7 +391,7 @@ var slidesUnlock = (function () {
   };
   // Notes that are locked on the site do not stay on a screen once the board is closed.
   if (given.deck) addEventListener('pagehide', function () { if (notes && !notes.closed) notes.close(); }, until);
-  var shut = function () { opened = key = null; slidesUnlock.forget('../../'); if (notes && !notes.closed) dress(); };
+  var shut = function () { hush(); opened = key = null; slidesUnlock.forget('../../'); if (notes && !notes.closed) dress(); };
   var was = null;
   var follow = function () {
     if (given.deck && opened && !stays && Date.now() - pressed > given.locks) shut();
@@ -422,7 +527,7 @@ var slidesUnlock = (function () {
   };
 
   // ── opening ─────────────────────────────────────────────────────────────────
-  var scale = function () { var k = Math.min(innerWidth / given.wide, innerHeight / given.high) || 1; stage.style.transform = 'translate(' + (innerWidth - given.wide * k) / 2 + 'px,' + (innerHeight - given.high * k) / 2 + 'px) scale(' + k + ')'; };
+  var scale = function () { var room = beside(), b = document.querySelector('[name=calculator]'), wide = innerWidth - room, k = Math.min(wide / given.wide, innerHeight / given.high) || 1; document.documentElement.style.setProperty('--beside', room + 'px'); if (b) b.setAttribute('aria-pressed', !!room); if (room) aside.style.width = room + 'px'; stage.style.transform = 'translate(' + (wide - given.wide * k) / 2 + 'px,' + (innerHeight - given.high * k) / 2 + 'px) scale(' + k + ')'; };
   /** What is no fault, and is worth a look: words much smaller than the look's own size, and a drawing set on a plate. */
   var remarks = function () {
     return slides.reduce(function (list, s, i) {
@@ -464,8 +569,9 @@ var slidesUnlock = (function () {
         var next = new DOMParser().parseFromString(html, 'text/html'), record = next.getElementById('board');
         if (!record || JSON.parse(record.textContent).stamp !== stamp || gone.signal.aborted) return;
         var was = isDark(), program = next.querySelector('body > script:not([type])');
-        gone.abort(); clearInterval(following); clearInterval(asking); program.remove();
-        window.slidesHeld = { notes: notes, dark: was, key: key, stays: stays };
+        var clocks = all('.x-clock').map(function (c) { return c.dataset.ends; });
+        hush(); gone.abort(); clearInterval(following); clearInterval(ticking); clearInterval(asking); program.remove();
+        window.slidesHeld = { clocks: clocks, notes: notes, dark: was, key: key, stays: stays };
         document.title = next.title; document.head.innerHTML = next.head.innerHTML; document.body.innerHTML = next.body.innerHTML;
         document.body.appendChild(document.createElement('script')).textContent = program.textContent;
       });
@@ -473,6 +579,8 @@ var slidesUnlock = (function () {
   };
   var asking = given.stamp && served ? setInterval(changed, given.asks) : 0;
 
+  // A time that was running goes on, in a deck with as many of them.
+  if (held.clocks && held.clocks.length === all('.x-clock').length) all('.x-clock').forEach(function (c, i) { if (held.clocks[i]) c.dataset.ends = held.clocks[i]; });
   stage.style.width = given.wide + 'px'; stage.style.height = given.high + 'px';
   addEventListener('resize', scale, until); scale();
   var begin = function () {
@@ -485,10 +593,20 @@ var slidesUnlock = (function () {
     if (key) unlock(key, stays); else if (given.deck) slidesUnlock.remembered('../../').then(function (k) { if (k) unlock(k, true); });
     setTimeout(function () { found = faults(); follow(); }, 0);
   };
-  window.board = { next: next, back: back, show: show, faults: faults, place: function () { return [at, step, isDark()]; }, many: function () { return slides.map(many); } };
-  document.querySelector('.bar').addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) { ({ notes: openNotes, full: full, print: function () { print(); } })[b.name](); b.blur(); } });
-  // Every picture is ready, and held, before the first slide is shown.
-  var ready = all('img').map(function (i) { return i.decode ? i.decode().catch(function () {}) : null; });
+  window.board = { inRoom: inRoom, next: next, back: back, show: show, faults: faults, place: function () { return [at, step, isDark()]; }, many: function () { return slides.map(many); } };
+  var does = { notes: openNotes, full: full, calculator: calculate, close: leave, back: back, next: next };
+  all('.bar button, body > button').forEach(function (b) { b.addEventListener('click', function () { does[b.name](); b.blur(); }); });
+  // The buttons at the sides are there while the pointer moves, and then leave the slide alone.
+  var resting = 0;
+  document.addEventListener('mousemove', function () { document.body.classList.add('moving'); clearTimeout(resting); resting = setTimeout(function () { document.body.classList.remove('moving'); }, 2000); }, until);
+  // Every picture is ready, and held, before the first slide is shown. One that a busy network dropped is asked for again, a little later each time.
+  var come = function (i, waits) {
+    return i.decode().catch(function () {
+      if (i.naturalWidth || !waits.length) return;
+      return new Promise(function (go) { setTimeout(go, waits[0]); }).then(function () { var from = i.src; i.removeAttribute('src'); i.src = from; return come(i, waits.slice(1)); });
+    });
+  };
+  var ready = all('img').map(function (i) { return i.decode ? come(i, served ? [300, 1000, 2500] : []) : null; });
   var faces = document.fonts ? given.face.map(function (f) { return document.fonts.load(given.least + 'px "' + f + '"').catch(function () {}); }).concat(document.fonts.ready) : [];
   Promise.all(ready.concat(faces)).then(begin);
 })();
