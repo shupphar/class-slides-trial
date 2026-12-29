@@ -1,0 +1,504 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>E.1.3</title>
+<style>
+@font-face { font-family: "Inter"; font-weight: 400; src: url(../../share/RQL4PamYHfyy8LUaZSLi.otf) }
+@font-face { font-family: "Inter"; font-weight: 500; src: url(../../share/631RcdfhJ5yZvT6dCEha.otf) }
+@font-face { font-family: "Inter"; font-weight: 700; src: url(../../share/qKS5wCHuXzu4W5ytq9KX.otf) }
+/* The board's own style: how a slide is laid out and moved through. It names no color of a look and no size of type. */
+* { box-sizing: border-box; margin: 0; padding: 0 }
+html, body { height: 100%; overflow: hidden; background: #000 }
+.stage { position: absolute; transform-origin: 0 0; overflow: hidden; --k: 1; --p: 1; --f: 1 }
+.slide { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; visibility: hidden }
+.slide.on { visibility: visible }
+.in, .column { display: flex; flex-direction: column; align-items: center; gap: inherit; min-width: 0 }
+.in { width: 100%; max-height: 100% }
+.columns { display: flex; row-gap: inherit; align-items: center; justify-content: center; width: 100%; --w: 1000px }
+.c-rest { flex: 1 1 0 } .c-own { flex: 0 1 auto; max-width: 62% }
+.p { flex: 0 0 auto; max-width: 100%; overflow-wrap: break-word }
+.p-keep, .p-steps { display: flex; flex-direction: column; align-items: center }
+figure, .film { line-height: 0; width: min(var(--w, 1740px), var(--h) * var(--r, 1.7778)) }
+figure img { display: block; width: calc(min(var(--w, 1740px), var(--h) * var(--s, 1) * var(--r)) * var(--f)); max-width: 100%; aspect-ratio: var(--r); margin: auto }
+figure img.plate { padding: 14px; border-radius: 12px; background: var(--plate); object-fit: contain }
+figure { width: auto; --h: 560px }
+.x-film { line-height: 1.3; height: calc(var(--h) * var(--f)); aspect-ratio: 16 / 9; max-width: 100%; display: flex; align-items: center; justify-content: center; border: 3px solid currentColor; cursor: pointer; padding: 40px }
+.x-film:has(iframe) { padding: 0; border: 0 }
+.x-film iframe { width: 100%; height: 100%; border: 0 }
+table { border-collapse: collapse; margin: auto } td { vertical-align: middle } tr[data-link] { cursor: pointer } tr[data-link] td:last-child::after { content: " \2197" }
+.p-equations, .p-working { display: flex; flex-direction: column; align-items: center } .x-beside { margin: 0 .5em }
+.x-kept { white-space: nowrap } .x-boxed { display: inline-block } .x-blank { border-bottom: .06em solid currentColor }
+.x-sign { width: 1em; height: 1em; margin-right: .3em; vertical-align: -.12em; fill: none; stroke: currentColor; stroke-width: 2; stroke-linejoin: round }
+.math-box { border: .05em solid; padding: .1em .2em }
+.math-strike-up { background: linear-gradient(to bottom right, transparent calc(50% - .04em), currentColor 0 calc(50% + .04em), transparent 0) }
+.math-strike-down { background: linear-gradient(to top right, transparent calc(50% - .04em), currentColor 0 calc(50% + .04em), transparent 0) }
+.math-strike-both { background: linear-gradient(to bottom right, transparent calc(50% - .04em), currentColor 0 calc(50% + .04em), transparent 0), linear-gradient(to top right, transparent calc(50% - .04em), currentColor 0 calc(50% + .04em), transparent 0) }
+.off { visibility: hidden !important }
+.dark .stage { display: none }
+.bar { position: fixed; left: 8px; top: 6px; font: 13px -apple-system, sans-serif; color: #999; opacity: .55; z-index: 9; user-select: none } .bar:hover { opacity: 1 }
+.bar button { all: unset; cursor: pointer; padding: 2px 6px }
+.said { display: none }
+.broken { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font: 44px -apple-system, sans-serif; color: #fff; background: #333 }
+@page { size: 1440pt 810pt; margin: 0 }
+/* A function's name stands a thin space from what is around it. */
+.x-before { margin-left: .17em } .x-after { margin-right: .17em }
+@media print {
+  html, body { height: auto; overflow: visible; background: none; -webkit-print-color-adjust: exact; print-color-adjust: exact }
+  .bar { display: none } .stage { position: static; transform: none !important; height: auto !important; overflow: visible; background: none !important }
+  .slide { position: relative; inset: auto; width: 1920px; height: 1080px; visibility: visible; break-after: page; break-inside: avoid; overflow: hidden; background: var(--behind); background-size: cover }
+  .slide.last { break-after: auto }
+  .said { display: block; width: 1920px; height: 1080px; padding: 90px; break-after: page; overflow: hidden; background: #fff; color: #111; font: 34px/1.4 -apple-system, sans-serif }
+  .said h2 { font-size: 40px; margin-bottom: 24px } .seen .said { display: none }
+}
+
+:root { --behind: url(../../share/I9NQrRgFb8K7Y1pAIHhG.jpg) center / cover, linear-gradient(#000000, #000000); --plate: #ffffff }
+.stage { background: var(--behind); background-size: cover; color: #ffffff; font-family: "Inter", "Helvetica Neue", -apple-system,sans-serif }
+.slide { padding: 80px; gap: calc(8px * var(--p)); text-align: center; line-height: 1.15; letter-spacing: -.01em; font-weight: 500 }
+.slide .p-big { font-size: max(22px, calc(180px * var(--k))); font-weight: 700 }
+.slide .p-under { font-size: max(22px, calc(60px * var(--k))); font-weight: 700; color: #40e8ff }
+.slide .p-label { font-size: max(22px, calc(38px * var(--k))); font-weight: 700; color: #40e8ff }
+.slide .p-heading { font-size: max(22px, calc(52px * var(--k))); font-weight: 700; color: #40e8ff; padding-bottom: 20px }
+.slide .p-scenario { font-size: max(22px, calc(44px * var(--k))) }
+.slide .p-figure { --h: 760px }
+.slide .p-ask { font-size: max(22px, calc(52px * var(--k))); color: #ff4fd8 }
+.slide .p-choices { font-size: max(22px, calc(44px * var(--k))); text-align: left; font-weight: 400 }
+.slide .p-time { font-size: max(22px, calc(28px * var(--k))); border: 2px solid #ffffff33; border-radius: 40px; padding: 10px 24px }
+.slide .p-equations { font-size: max(22px, calc(48px * var(--k))); gap: calc(60px * var(--p)); font-weight: 400 }
+.slide .p-givens { font-size: max(22px, calc(34px * var(--k))); text-align: left }
+.slide .p-working { font-size: max(22px, calc(48px * var(--k))); gap: calc(40px * var(--p)) }
+.slide .p-result { font-size: max(22px, calc(64px * var(--k))); color: #39ff8f }
+.slide .p-reason { font-size: max(22px, calc(42px * var(--k))) }
+.slide .p-keep { font-size: max(22px, calc(52px * var(--k))); gap: calc(16px * var(--p)) }
+.slide .p-rows { font-size: max(22px, calc(44px * var(--k))); text-align: left; font-weight: 400 }
+.slide .p-steps { font-size: max(22px, calc(60px * var(--k))); text-align: left; gap: calc(26px * var(--p)); font-weight: 400 }
+.slide .p-last { font-size: max(22px, calc(40px * var(--k))); color: #9fb3c8 }
+.slide .p-film { --h: 760px; font-size: max(22px, calc(24px * var(--k))) }
+.slide .columns { column-gap: 40px }
+.slide .p-choices .x-cell { padding: calc(14px * var(--p)) calc(32px * var(--p)) }
+.slide .p-givens .x-cell { padding: calc(14px * var(--p)) calc(24px * var(--p)) }
+.slide .p-rows .x-cell { padding: calc(14px * var(--p)) calc(32px * var(--p)) }
+.slide .p-steps .x-cell { padding: calc(13px * var(--p)) calc(12px * var(--p)) }
+.k-worked .p-figure { --h: 760px }
+.k-prompt .p-ask { font-size: max(22px, calc(72px * var(--k))); max-width: 1720px }
+.slide .p-choices .x-letter { color: #40e8ff }
+.slide .p-givens .x-odd { background: #ffffff21 }
+.slide .p-working .x-boxed { border: 3px solid #39ff8f; border-radius: 6px; padding: 12px 20px }
+.slide .p-keep .x-over { font-size: max(22px, calc(32px * var(--k))); font-weight: 700; color: #40e8ff }
+.slide .p-keep .x-line { border: 2px solid #40e8ff; border-radius: 8px; padding: 10px 29px; max-width: 1584px }
+.slide .p-rows .x-head { font-weight: 700 }
+.slide .p-rows .x-first {  }
+.slide .p-rows .x-odd { background: #ffffff21 }
+.slide .p-steps .x-number { display: none }
+.slide .p-equations .x-boxed { border: 3px solid #39ff8f; border-radius: 6px; padding: 12px 20px }
+.k-prompt .p-label { font-size: max(22px, calc(40px * var(--k))); padding-bottom: 16px }
+.k-closing .p-heading { font-size: max(22px, calc(60px * var(--k))) }
+.k-big_question .p-ask { font-size: max(22px, calc(64px * var(--k))) }
+.slide .p-choices .x-odd { background: #ffffff21 }
+.k-question .p-equations { font-size: max(22px, calc(48px * var(--k))); gap: calc(90px * var(--p)); padding-top: 40px }
+.slide .p-givens .x-first {  }
+.k-closing .p-scenario { font-size: max(22px, calc(40px * var(--k))) }
+.k-closing .p-result { font-size: max(22px, calc(44px * var(--k))) }
+.k-new_today .p-big { font-size: max(22px, calc(110px * var(--k))) }
+.k-question .p-figure { --h: 760px }
+.k-answer .p-figure { --h: 760px }
+.k-test_welcome .p-under { font-size: max(22px, calc(110px * var(--k))) }
+.k-test_welcome .p-steps { font-size: max(22px, calc(60px * var(--k))) }
+.k-test_rules .p-heading { font-size: max(22px, calc(56px * var(--k))) }
+.k-test_rules .p-steps { font-size: max(22px, calc(36px * var(--k))); gap: calc(14px * var(--p)) }
+.k-test_rules .p-label { font-size: max(22px, calc(36px * var(--k))); color: #ff4fd8; padding-bottom: 0 }
+.k-test_rules .p-ask { font-size: max(22px, calc(40px * var(--k))) }
+</style></head>
+<body><div class="stage"><section class="slide k-words" data-kind="words" data-called="`practice`, number 1" data-n="1"><div class="in"><div class="p p-big" data-part="big">Welcome</div></div></section>
+<section class="slide k-prompt" data-kind="prompt" data-called="`practice`, number 2" data-n="2"><div class="in"><div class="p p-label" data-part="label">TALK TO YOUR ELBOW PARTNER</div><div class="p p-ask" data-part="ask">What's the most meaningful thing someone has ever said to you?</div></div></section>
+<section class="slide k-question" data-kind="question" data-called="`practice`, number 3, its question" data-n="3"><div class="in"><div class="columns"><div class="column c-rest"><div class="p p-label" data-part="label">REVIEW · the distance of closest approach</div><div class="p p-scenario" data-part="scenario">An alpha particle with kinetic energy <span class="x-mark" style="color: #40e8ff;"><span>6.0&nbsp;<span><span>M</span>eV</span></span></span> moves head-on toward a silver nucleus, <span class="x-mark" style="color: #b56bff;"><math xmlns="http://www.w3.org/1998/Math/MathML" class="math"><mrow><mi>Z</mi><mo>=</mo><mn>47</mn></mrow></math></span>, which stays at rest. Only the electric force acts.</div><figure class="p p-figure" data-part="figure"><img src="../../share/wkAAMD7goWLIBFFVxUMi.svg" alt="figure" style="--r: 4.183; --s: 0.342;"></figure><div class="p p-ask" data-part="ask">Calculate the distance of closest approach.</div></div><div class="column c-own"><div class="p p-time" data-part="time"><svg class="x-sign" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12M6 21h12M7 3c0 5 3 6 5 9 2-3 5-4 5-9M7 21c0-5 3-6 5-9 2 3 5 4 5 9"></path></svg>2:30</div><div class="p p-equations" data-part="equations"><div class="x-line"><math xmlns="http://www.w3.org/1998/Math/MathML" class="math"><mrow><mstyle scriptlevel="0" displaystyle="true"><msub><mi>E</mi><mi>p</mi></msub><mo>=</mo><mi>k</mi><mstyle scriptlevel="0" displaystyle="false"><mfrac><mrow><msub><mi>q</mi><mn>1</mn></msub><msub><mi>q</mi><mn>2</mn></msub></mrow><mi>r</mi></mfrac></mstyle></mstyle></mrow></math></div><div class="x-line"><math xmlns="http://www.w3.org/1998/Math/MathML" class="math"><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>F</mi><mo>=</mo><mi>k</mi><mstyle scriptlevel="0" displaystyle="false"><mfrac><mrow><msub><mi>q</mi><mn>1</mn></msub><msub><mi>q</mi><mn>2</mn></msub></mrow><msup><mi>r</mi><mn>2</mn></msup></mfrac></mstyle></mstyle></mrow></math></div><div class="x-line"><math xmlns="http://www.w3.org/1998/Math/MathML" class="math"><mrow><mstyle scriptlevel="0" displaystyle="true"><msub><mi>E</mi><mi>k</mi></msub><mo>=</mo><mstyle scriptlevel="0" displaystyle="false"><mfrac><mn>1</mn><mn>2</mn></mfrac></mstyle><mi>m</mi><msup><mi>v</mi><mn>2</mn></msup><mo>=</mo><mstyle scriptlevel="0" displaystyle="false"><mfrac><msup><mi>p</mi><mn>2</mn></msup><mrow><mn>2</mn><mi>m</mi></mrow></mfrac></mstyle></mstyle></mrow></math></div><div class="x-line"><math xmlns="http://www.w3.org/1998/Math/MathML" class="math"><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>W</mi><mo>=</mo><mi>q</mi><mi mathvariant="normal">Δ</mi><msub><mi>V</mi><mi>e</mi></msub></mstyle></mrow></math></div></div></div></div></div></section>
+<section class="slide k-worked" data-kind="worked" data-called="`practice`, number 3, its worked" data-n="4"><div class="in"><div class="columns"><div class="column c-own"><figure class="p p-figure" data-part="figure"><img src="../../share/lj915UL3kLDx5bxA9hfB.svg" alt="figure" style="--r: 4.183; --s: 0.342;"></figure></div><div class="column c-rest"><div class="p p-working" data-part="working"><div class="x-line"><math xmlns="http://www.w3.org/1998/Math/MathML" class="math"><mrow><mstyle scriptlevel="0" displaystyle="true"><msub><mi>E</mi><mi>p</mi></msub><mo>=</mo><mi>k</mi><mstyle scriptlevel="0" displaystyle="false"><mfrac><mrow><msub><mi>q</mi><mn>1</mn></msub><msub><mi>q</mi><mn>2</mn></msub></mrow><mi>r</mi></mfrac></mstyle></mstyle></mrow></math></div><div class="x-line"><math xmlns="http://www.w3.org/1998/Math/MathML" class="math"><mrow><mstyle scriptlevel="0" displaystyle="true"><mstyle mathcolor="#40e8ff" style="color: #40e8ff;"><msub><mi>E</mi><mi>k</mi></msub></mstyle><mo>+</mo><mn>0</mn><mo>=</mo><mn>0</mn><mo>+</mo><mi>k</mi><mstyle scriptlevel="0" displaystyle="false"><mfrac><mrow><mo stretchy="false">(</mo><mn>2</mn><mi>e</mi><mo stretchy="false">)</mo><mo stretchy="false">(</mo><mstyle mathcolor="#b56bff" style="color: #b56bff;"><mi>Z</mi></mstyle><mi>e</mi><mo stretchy="false">)</mo></mrow><mstyle mathcolor="#ff9f1a" style="color: #ff9f1a;"><mi>d</mi></mstyle></mfrac></mstyle></mstyle></mrow></math></div><div class="x-line"><math xmlns="http://www.w3.org/1998/Math/MathML" class="math"><mrow><mstyle scriptlevel="0" displaystyle="true"><mstyle mathcolor="#ff9f1a" style="color: #ff9f1a;"><mi>d</mi></mstyle><mo>=</mo><mstyle scriptlevel="0" displaystyle="true"><mfrac><mrow><mn>2</mn><mi>k</mi><mtext>&nbsp;</mtext><mstyle mathcolor="#b56bff" style="color: #b56bff;"><mi>Z</mi></mstyle><msup><mi>e</mi><mn>2</mn></msup></mrow><mstyle mathcolor="#40e8ff" style="color: #40e8ff;"><msub><mi>E</mi><mi>k</mi></msub></mstyle></mfrac></mstyle></mstyle></mrow></math></div><div class="x-line"><math xmlns="http://www.w3.org/1998/Math/MathML" class="math"><mrow><mstyle scriptlevel="0" displaystyle="true"><mstyle mathcolor="#40e8ff" style="color: #40e8ff;"><msub><mi>E</mi><mi>k</mi></msub></mstyle><mo>=</mo><mo stretchy="false">(</mo><mn>6.0</mn><mo>×</mo><msup><mn>10</mn><mn>6</mn></msup><mo stretchy="false">)</mo><mo stretchy="false">(</mo><mn>1.60</mn><mo>×</mo><msup><mn>10</mn><mrow><mo>−</mo><mn>19</mn></mrow></msup><mo stretchy="false">)</mo><mo>=</mo><mn>9.6</mn><mo>×</mo><msup><mn>10</mn><mrow><mo>−</mo><mn>13</mn></mrow></msup><mtext>&nbsp;J</mtext></mstyle></mrow></math></div><div class="x-line"><math xmlns="http://www.w3.org/1998/Math/MathML" class="math"><mrow><mstyle scriptlevel="0" displaystyle="true"><mstyle mathcolor="#ff9f1a" style="color: #ff9f1a;"><mi>d</mi></mstyle><mo>=</mo><mstyle scriptlevel="0" displaystyle="true"><mfrac><mrow><mn>2</mn><mo stretchy="false">(</mo><mn>8.99</mn><mo>×</mo><msup><mn>10</mn><mn>9</mn></msup><mo stretchy="false">)</mo><mo stretchy="false">(</mo><mstyle mathcolor="#b56bff" style="color: #b56bff;"><mn>47</mn></mstyle><mo stretchy="false">)</mo><mo stretchy="false">(</mo><mn>1.60</mn><mo>×</mo><msup><mn>10</mn><mrow><mo>−</mo><mn>19</mn></mrow></msup><msup><mo stretchy="false">)</mo><mn>2</mn></msup></mrow><mstyle mathcolor="#40e8ff" style="color: #40e8ff;"><mn>9.6</mn><mo>×</mo><msup><mn>10</mn><mrow><mo>−</mo><mn>13</mn></mrow></msup></mstyle></mfrac></mstyle></mstyle></mrow></math></div><div class="x-line"><span class="x-boxed" style="color: #39ff8f;"><math xmlns="http://www.w3.org/1998/Math/MathML" class="math"><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>d</mi><mo>=</mo><mn>2.3</mn><mo>×</mo><msup><mn>10</mn><mrow><mo>−</mo><mn>14</mn></mrow></msup><mtext>&nbsp;m</mtext><mo>=</mo><mn>23</mn><mtext>&nbsp;fm</mtext></mstyle></mrow></math></span></div></div></div></div></div></section>
+<section class="slide k-question" data-kind="question" data-called="`practice`, number 4, its question" data-n="5"><div class="in"><div class="columns"><div class="column c-rest"><div class="p p-label" data-part="label">REVIEW · when the energy is raised</div><div class="p p-scenario" data-part="scenario">Alpha particles of <span>5&nbsp;<span><span>M</span>eV</span></span> are scattered by a gold foil exactly as Coulomb's law predicts. The energy is raised to <span>40&nbsp;<span><span>M</span>eV</span></span>.</div><figure class="p p-figure" data-part="figure"><img src="../../share/zzTLmJnN9fm8lvQU1cA2.svg" alt="figure" style="--r: 2.467; --s: 0.553;"></figure><div class="p p-ask" data-part="ask">How many are now scattered through large angles?</div><div class="p p-choices" data-part="choices"><table class=""><tbody class=""><tr class="x-odd"><td class="x-letter x-cell">A.</td><td class="x-cell">Fewer than Coulomb's law predicts</td></tr><tr class="x-even"><td class="x-letter x-cell">B.</td><td class="x-cell">More than Coulomb's law predicts</td></tr><tr class="x-odd"><td class="x-letter x-cell">C.</td><td class="x-cell">Exactly as the Coulomb-only prediction: the counts follow it at every energy</td></tr><tr class="x-even"><td class="x-letter x-cell">D.</td><td class="x-cell">None: they all pass straight through</td></tr></tbody></table></div></div><div class="column c-own"><div class="p p-time" data-part="time"><svg class="x-sign" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12M6 21h12M7 3c0 5 3 6 5 9 2-3 5-4 5-9M7 21c0-5 3-6 5-9 2 3 5 4 5 9"></path></svg>1:00</div><div class="p p-equations" data-part="equations"><div class="x-line"><math xmlns="http://www.w3.org/1998/Math/MathML" class="math"><mrow><mstyle scriptlevel="0" displaystyle="true"><msub><mi>E</mi><mi>p</mi></msub><mo>=</mo><mi>k</mi><mstyle scriptlevel="0" displaystyle="false"><mfrac><mrow><msub><mi>q</mi><mn>1</mn></msub><msub><mi>q</mi><mn>2</mn></msub></mrow><mi>r</mi></mfrac></mstyle></mstyle></mrow></math></div><div class="x-line"><math xmlns="http://www.w3.org/1998/Math/MathML" class="math"><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>R</mi><mo>=</mo><msub><mi>R</mi><mn>0</mn></msub><msup><mi>A</mi><mstyle scriptlevel="0" displaystyle="false"><mfrac><mn>1</mn><mn>3</mn></mfrac></mstyle></msup></mstyle></mrow></math></div></div></div></div></div></section>
+<section class="slide k-answer" data-kind="answer" data-called="`practice`, number 4, its answer" data-n="6"><div class="in"><figure class="p p-figure" data-part="figure"><img src="../../share/GrFNShuK4CY72h3H79i9.svg" alt="figure" style="--r: 2.266; --s: 0.632;"></figure><div class="p p-result" data-part="result">A: fewer than Coulomb's law predicts</div><div class="p p-reason" data-part="reason">Coulomb's law still holds between the charges. At <span>40&nbsp;<span><span>M</span>eV</span></span> the closest approach, <span>5.7&nbsp;<span><span>f</span>m</span></span>, is inside the gold nucleus, <span>7.0&nbsp;<span><span>f</span>m</span></span>, so the alpha particle reaches it and a second force, the strong nuclear force, acts as well.</div><div class="p p-keep" data-part="keep"><div class="x-over"><svg class="x-sign" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-5L16 4l4 4L9 19z M12 21h9"></path></svg>IN YOUR NOTES</div><div class="x-line">When the closest approach is smaller than the nuclear radius, the strong nuclear force (a short-range attraction between nucleons) acts as well, and fewer scatter to large angles than the electric force alone predicts.</div></div></div></section>
+<section class="slide k-question" data-kind="question" data-called="`practice`, number 5, its question" data-n="7"><div class="in"><div class="columns"><div class="column c-rest"><div class="p p-label" data-part="label">REVIEW · radius and density</div><div class="p p-scenario" data-part="scenario">Nucleus Y has radius <math xmlns="http://www.w3.org/1998/Math/MathML" class="math"><mrow><mi>R</mi></mrow></math> and density <span class="x-kept"><math xmlns="http://www.w3.org/1998/Math/MathML" class="math"><mrow><mi>ρ</mi></mrow></math>.</span> Nucleus X has 27 times as many nucleons as Y.</div><figure class="p p-figure" data-part="figure"><img src="../../share/7dZTpzmoSsVROSPXaEbr.svg" alt="figure" style="--r: 1.265; --s: 0.303;"></figure><div class="p p-ask" data-part="ask">What are the radius and the density of X?</div><div class="p p-choices" data-part="choices"><table class=""><tbody class=""><tr class="x-odd"><td class="x-letter x-cell">A.</td><td class="x-cell"><math xmlns="http://www.w3.org/1998/Math/MathML" class="math"><mrow><mn>3</mn><mi>R</mi></mrow></math> and <math xmlns="http://www.w3.org/1998/Math/MathML" class="math"><mrow><mi>ρ</mi></mrow></math></td><td class="x-letter x-cell">B.</td><td class="x-cell"><math xmlns="http://www.w3.org/1998/Math/MathML" class="math"><mrow><mn>27</mn><mi>R</mi></mrow></math> and <math xmlns="http://www.w3.org/1998/Math/MathML" class="math"><mrow><mi>ρ</mi></mrow></math></td></tr><tr class="x-even"><td class="x-letter x-cell">C.</td><td class="x-cell"><math xmlns="http://www.w3.org/1998/Math/MathML" class="math"><mrow><mn>3</mn><mi>R</mi></mrow></math> and <math xmlns="http://www.w3.org/1998/Math/MathML" class="math"><mrow><mn>27</mn><mi>ρ</mi></mrow></math></td><td class="x-letter x-cell">D.</td><td class="x-cell"><math xmlns="http://www.w3.org/1998/Math/MathML" class="math"><mrow><mn>27</mn><mi>R</mi></mrow></math> and <math xmlns="http://www.w3.org/1998/Math/MathML" class="math"><mrow><mn>27</mn><mi>ρ</mi></mrow></math></td></tr></tbody></table></div></div><div class="column c-own"><div class="p p-time" data-part="time"><svg class="x-sign" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12M6 21h12M7 3c0 5 3 6 5 9 2-3 5-4 5-9M7 21c0-5 3-6 5-9 2 3 5 4 5 9"></path></svg>1:00</div><div class="p p-equations" data-part="equations"><div class="x-line"><math xmlns="http://www.w3.org/1998/Math/MathML" class="math"><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>R</mi><mo>=</mo><msub><mi>R</mi><mn>0</mn></msub><msup><mi>A</mi><mstyle scriptlevel="0" displaystyle="false"><mfrac><mn>1</mn><mn>3</mn></mfrac></mstyle></msup></mstyle></mrow></math></div><div class="x-line"><math xmlns="http://www.w3.org/1998/Math/MathML" class="math"><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>ρ</mi><mo>=</mo><mstyle scriptlevel="0" displaystyle="false"><mfrac><mi>m</mi><mi>V</mi></mfrac></mstyle></mstyle></mrow></math></div><div class="x-line"><math xmlns="http://www.w3.org/1998/Math/MathML" class="math"><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>V</mi><mo>=</mo><mstyle scriptlevel="0" displaystyle="false"><mfrac><mn>4</mn><mn>3</mn></mfrac></mstyle><mi>π</mi><msup><mi>r</mi><mn>3</mn></msup></mstyle></mrow></math></div></div></div></div></div></section>
+<section class="slide k-answer" data-kind="answer" data-called="`practice`, number 5, its answer" data-n="8"><div class="in"><figure class="p p-figure" data-part="figure"><img src="../../share/an8wahQpQxh34PcIcPpu.svg" alt="figure" style="--r: 1.542; --s: 0.5;"></figure><div class="p p-result" data-part="result">A: radius <span class="x-kept"><math xmlns="http://www.w3.org/1998/Math/MathML" class="math"><mrow><mn>3</mn><mi>R</mi></mrow></math>,</span> density <math xmlns="http://www.w3.org/1998/Math/MathML" class="math"><mrow><mi>ρ</mi></mrow></math></div><div class="p p-reason" data-part="reason">27 times the nucleons is 27 times the mass in 27 times the volume: the radius grows by <span class="x-kept"><math xmlns="http://www.w3.org/1998/Math/MathML" class="math"><mrow><msup><mn>27</mn><mrow><mn>1</mn><mi mathvariant="normal">/</mi><mn>3</mn></mrow></msup><mo>=</mo><mn>3</mn></mrow></math>,</span> and the mass per volume does not change.</div><div class="p p-keep" data-part="keep"><div class="x-over"><svg class="x-sign" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-5L16 4l4 4L9 19z M12 21h9"></path></svg>IN YOUR NOTES</div><div class="x-line"><span class="x-kept"><math xmlns="http://www.w3.org/1998/Math/MathML" class="math"><mrow><mi>R</mi><mo>∝</mo><msup><mi>A</mi><mrow><mn>1</mn><mi mathvariant="normal">/</mi><mn>3</mn></mrow></msup></mrow></math>:</span> 8 times the nucleons gives twice the radius, 27 times gives three times; the density is the same for every nucleus.</div></div></div></section>
+<section class="slide k-question" data-kind="question" data-called="`practice`, number 6, its question" data-n="9"><div class="in"><div class="columns"><div class="column c-rest"><div class="p p-label" data-part="label">REVIEW · from an earlier unit: a diffraction grating</div><div class="p p-scenario" data-part="scenario">White light passes through a diffraction grating onto a screen. The central line is white; on each side of it the light spreads into a spectrum.</div><div class="p p-ask" data-part="ask">Which color of the first-order spectrum is farthest from the center?</div><div class="p p-choices" data-part="choices"><table class=""><tbody class=""><tr class="x-odd"><td class="x-letter x-cell">A.</td><td class="x-cell">red</td><td class="x-letter x-cell">B.</td><td class="x-cell">green</td><td class="x-letter x-cell">C.</td><td class="x-cell">violet</td><td class="x-letter x-cell">D.</td><td class="x-cell">all the same distance</td></tr></tbody></table></div></div><div class="column c-own"><div class="p p-time" data-part="time"><svg class="x-sign" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12M6 21h12M7 3c0 5 3 6 5 9 2-3 5-4 5-9M7 21c0-5 3-6 5-9 2 3 5 4 5 9"></path></svg>0:45</div><div class="p p-equations" data-part="equations"><div class="x-line"><math xmlns="http://www.w3.org/1998/Math/MathML" class="math"><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>n</mi><mi>λ</mi><mo>=</mo><mi>d</mi><mi class="x-before">sin</mi><mo class="x-after">⁡</mo><mi>θ</mi></mstyle></mrow></math></div><div class="x-line"><math xmlns="http://www.w3.org/1998/Math/MathML" class="math"><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>v</mi><mo>=</mo><mi>f</mi><mi>λ</mi><mo>=</mo><mstyle scriptlevel="0" displaystyle="false"><mfrac><mi>λ</mi><mi>T</mi></mfrac></mstyle></mstyle></mrow></math></div></div></div></div></div></section>
+<section class="slide k-answer" data-kind="answer" data-called="`practice`, number 6, its answer" data-n="10"><div class="in"><figure class="p p-figure" data-part="figure"><img src="../../share/8pDtDvebWR3Isf5EsFNF.svg" alt="figure" style="--r: 2.593; --s: 0.558;"></figure><div class="p p-result" data-part="result">A: red, at the far end of the strip</div><div class="p p-reason" data-part="reason"><span class="x-kept"><math xmlns="http://www.w3.org/1998/Math/MathML" class="math"><mrow><mi>n</mi><mi>λ</mi><mo>=</mo><mi>d</mi><mi class="x-before">sin</mi><mo class="x-after">⁡</mo><mi>θ</mi></mrow></math>:</span> with <math xmlns="http://www.w3.org/1998/Math/MathML" class="math"><mrow><mi>d</mi></mrow></math> fixed, the longer wavelength leaves at the larger angle, and red, about <span>700&nbsp;<span><span>n</span>m</span></span>, is the longest visible wavelength. Violet has the highest frequency, but a grating sorts by wavelength.</div><div class="p p-keep" data-part="keep"><div class="x-over"><svg class="x-sign" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-5L16 4l4 4L9 19z M12 21h9"></path></svg>IN YOUR NOTES</div><div class="x-line">Within each order, a diffraction grating diffracts red (<span>700&nbsp;<span><span>n</span>m</span></span>) through the largest angle and violet (<span>400&nbsp;<span><span>n</span>m</span></span>) through the smallest.</div></div></div></section>
+<section class="slide k-new_today" data-kind="new_today" data-called="`practice`, number 7" data-n="11"><div class="in"><div class="p p-big" data-part="big">NEW TODAY</div><div class="p p-under" data-part="under">Spectra and atomic energy levels</div></div></section>
+<section class="slide k-big_question" data-kind="big_question" data-called="`practice`, number 8" data-n="12"><div class="in"><div class="p p-heading" data-part="heading">BIG QUESTION</div><div class="p p-ask" data-part="ask">Why does a glowing gas give only a few sharp colors while a hot filament gives every color, and why does the same gas take exactly those colors out of white light?</div></div></section>
+<section class="slide k-table" data-kind="table" data-called="`practice`, number 9" data-n="13"><div class="in"><div class="p p-heading" data-part="heading">ON THE WAY</div><div class="p p-rows" data-part="rows"><table class=""><tbody class=""><tr class="x-odd"><td class="x-cell x-first"><span class="x-mark" style="color: #40e8ff;">Emission and absorption spectra</span></td><td class="x-cell">What does a hot gas, a cool gas in white light and a hot filament each show on a spectrum screen, and how do the lines name an element?</td></tr><tr class="x-even"><td class="x-cell x-first"><span class="x-mark" style="color: #40e8ff;">Energy levels and photons</span></td><td class="x-cell">What is a photon, why can an atom hold only certain energies, and how does one transition fix one line's frequency and wavelength?</td></tr></tbody></table></div></div></section>
+<section class="slide k-idea" data-kind="idea" data-called="`practice`, number 10" data-n="14"><div class="in"><div class="p p-heading" data-part="heading">A hot dense body gives every color</div><figure class="p p-figure" data-part="figure"><img src="../../share/JaG7bxWy7REayMFduhot.svg" alt="figure" style="--r: 5.556; --s: 0.284;"></figure><div class="p p-reason" data-part="reason">A diffraction grating or a prism spreads light out by wavelength into a spectrum, longest wavelength at one end and shortest at the other. A lamp filament or the surface of a star, hot and dense, gives an unbroken band from red to violet: a continuous spectrum.</div><div class="p p-keep" data-part="keep" data-at="1"><div class="x-over"><svg class="x-sign" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-5L16 4l4 4L9 19z M12 21h9"></path></svg>IN YOUR NOTES</div><div class="x-line">A hot dense body, such as a filament or a star's surface, gives a continuous spectrum: every color from red to violet.</div></div></div></section>
+<section class="slide k-idea" data-kind="idea" data-called="`practice`, number 11" data-n="15"><div class="in"><div class="p p-heading" data-part="heading">A hot gas gives only a few bright lines</div><figure class="p p-figure" data-part="figure"><img src="../../share/WOlHUhSpfDY1xsXKm7vA.svg" alt="figure" style="--r: 2.037; --s: 0.672;"></figure><div class="p p-reason" data-part="reason">A gas at low pressure made to glow, by an electric discharge or by heating, emits light at only certain wavelengths: separate bright lines on a dark background. In the visible range, hydrogen gives a red line, a blue-green line and two violet lines, and nothing in between.</div><div class="p p-keep" data-part="keep" data-at="1"><div class="x-over"><svg class="x-sign" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-5L16 4l4 4L9 19z M12 21h9"></path></svg>IN YOUR NOTES</div><div class="x-line">Emission spectrum: a hot gas at low pressure emits only certain wavelengths, seen as bright lines on a dark background.</div></div></div></section>
+<section class="slide k-idea" data-kind="idea" data-called="`practice`, number 12" data-n="16"><div class="in"><div class="p p-heading" data-part="heading">A cool gas takes the same colors out of white light</div><figure class="p p-figure" data-part="figure"><img src="../../share/UWiJ4NA96s3FTXa794MC.svg" alt="figure" style="--r: 2.593; --s: 0.508;"></figure><div class="p p-reason" data-part="reason">Send a hot filament's white light through the same gas while it is cool. The gas takes out wavelengths from among those it emits when hot, so the continuous spectrum appears with dark lines across it. The energy it absorbs is re-emitted in every direction, so almost none continues toward the screen. A star's spectrum is this: continuous from the hot surface, crossed by dark lines from its cooler outer gas, which name its elements.</div><div class="p p-keep" data-part="keep" data-at="1"><div class="x-over"><svg class="x-sign" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-5L16 4l4 4L9 19z M12 21h9"></path></svg>IN YOUR NOTES</div><div class="x-line">Absorption spectrum: a cool gas takes some of the wavelengths it emits when hot out of white light: dark lines on a continuous spectrum.</div></div></div></section>
+<section class="slide k-composed" data-kind="composed" data-called="`practice`, number 13" data-n="17"><div class="in"><div class="p p-heading" data-part="heading">A spectrum names the elements</div><div class="columns"><div class="column c-own"><figure class="p p-figure" data-part="figure"><img src="../../share/A2LQyssbBZXhHtnsp7qS.svg" alt="figure" style="--r: 1.887; --s: 0.683;"></figure></div><div class="column c-rest"><div class="p p-rows" data-part="rows"><table class=""><tbody class=""><tr class="x-head"><td class="x-cell"></td><td class="x-cell"><span class="x-mark" style="color: #40e8ff;">Emission</span></td><td class="x-cell"><span class="x-mark" style="color: #40e8ff;">Absorption</span></td></tr><tr class="x-odd"><td class="x-cell x-first">Source</td><td class="x-cell">the gas itself, hot</td><td class="x-cell">a hot filament behind the cool gas</td></tr><tr class="x-even"><td class="x-cell x-first">Looks like</td><td class="x-cell">bright lines on dark</td><td class="x-cell">dark lines on a continuous spectrum</td></tr><tr class="x-odd"><td class="x-cell x-first">Wavelengths</td><td class="x-cell">the gas's own set</td><td class="x-cell">the same set, sometimes fewer</td></tr></tbody></table></div><div class="p p-reason" data-part="reason" data-at="1">No two elements share a set of lines. Match the lines of a source against the known lines of each element: in an emission spectrum, every element present shows its whole set of lines.</div></div></div><div class="p p-keep" data-part="keep" data-at="2"><div class="x-over"><svg class="x-sign" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-5L16 4l4 4L9 19z M12 21h9"></path></svg>IN YOUR NOTES</div><div class="x-line">Every element has its own set of lines, so the lines name the elements in the glowing gas (emission) or in the gas the light passed through (absorption).</div></div></div></section>
+<section class="slide k-composed" data-kind="composed" data-called="`practice`, number 14" data-n="18"><div class="in"><div class="p p-heading" data-part="heading">Light comes in photons</div><div class="columns"><div class="column c-rest"><div class="p p-equations" data-part="equations"><div class="x-line"><math xmlns="http://www.w3.org/1998/Math/MathML" class="math"><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>E</mi><mo>=</mo><mi>h</mi><mi>f</mi></mstyle></mrow></math></div><div class="x-line"><math xmlns="http://www.w3.org/1998/Math/MathML" class="math"><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>v</mi><mo>=</mo><mi>f</mi><mi>λ</mi><mo>=</mo><mstyle scriptlevel="0" displaystyle="false"><mfrac><mi>λ</mi><mi>T</mi></mfrac></mstyle></mstyle></mrow></math></div><div class="x-line" data-at="1"><math xmlns="http://www.w3.org/1998/Math/MathML" class="math"><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>E</mi><mo>=</mo><mstyle scriptlevel="0" displaystyle="true"><mfrac><mrow><mi>h</mi><mi>c</mi></mrow><mstyle mathcolor="#40e8ff" style="color: #40e8ff;"><mi>λ</mi></mstyle></mfrac></mstyle></mstyle></mrow></math></div></div><div class="p p-reason" data-part="reason" data-at="1">Light comes in separate packets, photons. One photon's energy is fixed by the frequency, with <math xmlns="http://www.w3.org/1998/Math/MathML" class="math"><mrow><mi>h</mi></mrow></math> the Planck constant from the booklet; for light <math xmlns="http://www.w3.org/1998/Math/MathML" class="math"><mrow><mi>v</mi></mrow></math> is <span class="x-kept"><math xmlns="http://www.w3.org/1998/Math/MathML" class="math"><mrow><mi>c</mi></mrow></math>,</span> so <span class="x-kept"><math xmlns="http://www.w3.org/1998/Math/MathML" class="math"><mrow><mi>f</mi><mo>=</mo><mi>c</mi><mi mathvariant="normal">/</mi><mi>λ</mi></mrow></math>.</span> Higher frequency, or shorter <span class="x-mark" style="color: #40e8ff;">wavelength</span>: a more energetic photon.</div></div><div class="column c-rest"><div class="p p-reason" data-part="reason" data-at="2">With the wavelength in meters, the booklet's <math xmlns="http://www.w3.org/1998/Math/MathML" class="math"><mrow><mi>h</mi><mi>c</mi><mo>=</mo><mn>1.24</mn><mo>×</mo><msup><mn>10</mn><mrow><mo>−</mo><mn>6</mn></mrow></msup></mrow></math> eV m gives a photon's energy straight in electronvolts.</div><div class="p p-reason" data-part="reason" data-at="3">Energies inside an atom are tiny in joules, so they are quoted in electronvolts. Visible photons carry between about <span>1.8&nbsp;<span>eV</span></span> (red) and <span>3.1&nbsp;<span>eV</span></span> (violet).</div></div></div><div class="p p-keep" data-part="keep" data-at="4"><div class="x-over"><svg class="x-sign" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-5L16 4l4 4L9 19z M12 21h9"></path></svg>IN YOUR NOTES</div><div class="x-line">A photon is one packet of light energy, <math xmlns="http://www.w3.org/1998/Math/MathML" class="math"><mrow><mi>E</mi><mo>=</mo><mi>h</mi><mi>f</mi><mo>=</mo><mi>h</mi><mi>c</mi><mi mathvariant="normal">/</mi><mi>λ</mi></mrow></math> with <math xmlns="http://www.w3.org/1998/Math/MathML" class="math"><mrow><mi>h</mi></mrow></math> the Planck constant: higher frequency or shorter wavelength, more energy.</div><div class="x-line"><span>1&nbsp;<span>eV</span></span> <math xmlns="http://www.w3.org/1998/Math/MathML" class="math"><mrow><mo>=</mo><mn>1.60</mn><mo>×</mo><msup><mn>10</mn><mrow><mo>−</mo><mn>19</mn></mrow></msup></mrow></math> J, the energy an electron gains through <span>1&nbsp;<span>V</span></span>.</div></div></div></section>
+<section class="slide k-idea" data-kind="idea" data-called="`practice`, number 15" data-n="19"><div class="in"><div class="p p-heading" data-part="heading">An atom's electrons hold only certain energies</div><div class="columns"><div class="column c-own"><figure class="p p-figure" data-part="figure"><img src="../../share/pLhLSGEmNMSfC5y7MPuZ.svg" alt="figure" style="--r: 1; --s: 0.711;"></figure></div><div class="column c-rest"><div class="p p-equations" data-part="equations"><div class="x-line">An electron bound in an atom cannot have just any energy: only certain values, the atom's <span class="x-mark" style="color: #40e8ff;">energy levels</span>, and nothing in between. The lowest is the <span class="x-mark" style="color: #40e8ff;">ground state</span>; the levels above it are excited states.</div><div class="x-line" data-at="1"><math xmlns="http://www.w3.org/1998/Math/MathML" class="math"><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>E</mi><mo>=</mo><mn>0</mn><mtext>&nbsp;for&nbsp;an&nbsp;electron&nbsp;that&nbsp;has&nbsp;just&nbsp;escaped</mtext></mstyle></mrow></math></div><div class="x-line" data-at="1">Every level lies below that zero, so its energy is negative; a more tightly bound electron has a more negative energy. Energy increases up the page, and when the diagram is to scale, the bigger the gap between two lines, the bigger the energy difference.</div></div></div></div><div class="p p-keep" data-part="keep" data-at="2"><div class="x-over"><svg class="x-sign" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-5L16 4l4 4L9 19z M12 21h9"></path></svg>IN YOUR NOTES</div><div class="x-line">An atom's electrons can hold only certain energies, its energy levels; the lowest is the ground state.</div><div class="x-line">Level energies are negative, measured from zero for an electron that has just escaped the atom.</div></div></div></section>
+<section class="slide k-idea" data-kind="idea" data-called="`practice`, number 16" data-n="20"><div class="in"><div class="p p-heading" data-part="heading">A transition emits or absorbs one photon</div><div class="columns"><div class="column c-own"><figure class="p p-figure" data-part="figure"><img src="../../share/BFFUQA5tkl9mLNc8AHgq.webp" alt="figure" style="--r: 1.248; --s: 0.738;"></figure></div><div class="column c-rest"><div class="p p-equations" data-part="equations"><div class="x-line"><math xmlns="http://www.w3.org/1998/Math/MathML" class="math"><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>h</mi><mi>f</mi><mo>=</mo><mstyle mathcolor="#40e8ff" style="color: #40e8ff;"><msub><mi>E</mi><mi>i</mi></msub></mstyle><mo>−</mo><mstyle mathcolor="#b56bff" style="color: #b56bff;"><msub><mi>E</mi><mi>f</mi></msub></mstyle></mstyle></mrow></math></div><div class="x-line"><span class="x-mark" style="color: #40e8ff;"><math xmlns="http://www.w3.org/1998/Math/MathML" class="math"><mrow><msub><mi>E</mi><mi>i</mi></msub></mrow></math></span> the higher level, <span class="x-mark" style="color: #b56bff;"><math xmlns="http://www.w3.org/1998/Math/MathML" class="math"><mrow><msub><mi>E</mi><mi>f</mi></msub></mrow></math></span> the lower, for emission and for absorption.</div><div class="x-line">An electron moving between two levels is a transition. Dropping from a <span class="x-mark" style="color: #40e8ff;">higher level</span> to a <span class="x-mark" style="color: #b56bff;">lower level</span>, the atom emits one photon carrying exactly the difference.</div><div class="x-line" data-at="1">To lift its electron up the same gap, the atom must absorb a photon of exactly that energy. A photon matching no gap, and too small to free the electron, passes the atom by.</div></div></div></div><div class="p p-keep" data-part="keep" data-at="2"><div class="x-over"><svg class="x-sign" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-5L16 4l4 4L9 19z M12 21h9"></path></svg>IN YOUR NOTES</div><div class="x-line">One transition, one photon: <span class="x-kept"><math xmlns="http://www.w3.org/1998/Math/MathML" class="math"><mrow><mi>h</mi><mi>f</mi><mo>=</mo><msub><mi>E</mi><mi>i</mi></msub><mo>−</mo><msub><mi>E</mi><mi>f</mi></msub></mrow></math>,</span> <math xmlns="http://www.w3.org/1998/Math/MathML" class="math"><mrow><msub><mi>E</mi><mi>i</mi></msub></mrow></math> the higher level and <math xmlns="http://www.w3.org/1998/Math/MathML" class="math"><mrow><msub><mi>E</mi><mi>f</mi></msub></mrow></math> the lower; never the energy of one level.</div></div></div></section>
+<section class="slide k-composed" data-kind="composed" data-called="`practice`, number 17" data-n="21"><div class="in"><div class="p p-heading" data-part="heading">Emission down, absorption up</div><div class="columns"><div class="column c-own"><div class="p p-label" data-part="label">emission</div><figure class="p p-figure" data-part="figure"><img src="../../share/53xcHayUJx6OctoH7DI4.svg" alt="figure" style="--r: 1.235; --s: 0.579;"></figure></div><div class="column c-own"><div class="p p-label" data-part="label">absorption</div><figure class="p p-figure" data-part="figure"><img src="../../share/eLCdhfGqXEHAjFzzRpY1.svg" alt="figure" style="--r: 1.235; --s: 0.579;"></figure></div></div><div class="p p-reason" data-part="reason">In a hot gas, collisions between atoms knock electrons up to excited states, and the photons emitted as they drop back make the emission lines. A cool gas in white light absorbs only the photons that match a gap up from its electrons' level, or that carry enough to free an electron.</div><div class="p p-keep" data-part="keep" data-at="1"><div class="x-over"><svg class="x-sign" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-5L16 4l4 4L9 19z M12 21h9"></path></svg>IN YOUR NOTES</div><div class="x-line">An atom absorbs a photon only if the photon's energy exactly matches a gap up from the electron's level, or is enough to free the electron.</div></div></div></section>
+<section class="slide k-idea" data-kind="idea" data-called="`practice`, number 18" data-n="22"><div class="in"><div class="p p-heading" data-part="heading">Each arrow is one line in the spectrum</div><div class="columns"><div class="column c-own"><figure class="p p-figure" data-part="figure"><img src="../../share/j9cnGFRqopbUiNrdFPk2.svg" alt="figure" style="--r: 1; --s: 0.908;"></figure></div><div class="column c-rest"><div class="p p-equations" data-part="equations"><div class="x-line"><math xmlns="http://www.w3.org/1998/Math/MathML" class="math"><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>λ</mi><mo>=</mo><mstyle scriptlevel="0" displaystyle="true"><mfrac><mrow><mi>h</mi><mi>c</mi></mrow><mstyle mathcolor="#40e8ff" style="color: #40e8ff;"><msub><mi>E</mi><mi>i</mi></msub><mo>−</mo><msub><mi>E</mi><mi>f</mi></msub></mstyle></mfrac></mstyle></mstyle></mrow></math></div><div class="x-line">Both levels are fixed values, so the photon's energy is fixed, and so is its wavelength: one transition, one line.</div><div class="x-line" data-at="1">The biggest <span class="x-mark" style="color: #40e8ff;">gap</span> gives the line of shortest wavelength; the smallest gap gives the longest. With several levels, every pair of levels is a possible transition, each with its own line.</div></div></div></div><div class="p p-keep" data-part="keep" data-at="2"><div class="x-over"><svg class="x-sign" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-5L16 4l4 4L9 19z M12 21h9"></path></svg>IN YOUR NOTES</div><div class="x-line">The biggest gap between two levels gives the shortest wavelength (to scale, the longest arrow); every pair of levels gives one line.</div></div></div></section>
+<section class="slide k-composed" data-kind="composed" data-called="`practice`, number 19" data-n="23"><div class="in"><div class="p p-heading" data-part="heading">Why the lines are the evidence for levels</div><div class="p p-reason" data-part="reason">If an atom's electrons could hold any energy, every photon energy would be possible, and a gas would give a continuous spectrum.</div><div class="p p-reason" data-part="reason" data-at="1">A gas gives separate lines, so only separate photon energies occur, so only separate energy differences exist, so the levels themselves are discrete.</div><div class="p p-reason" data-part="reason" data-at="2">The same levels fix which photons the cool gas can absorb, which is why the absorption lines sit at the emission wavelengths. Every element has its own levels, so its own lines.</div><div class="p p-keep" data-part="keep" data-at="3"><div class="x-over"><svg class="x-sign" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-5L16 4l4 4L9 19z M12 21h9"></path></svg>IN YOUR NOTES</div><div class="x-line">Discrete lines in a gas's spectrum are the evidence that its atoms' energy levels are discrete.</div></div></div></section>
+<section class="slide k-closing last" data-kind="closing" data-called="`practice`, number 20" data-n="24"><div class="in"><div class="p p-heading" data-part="heading">WHAT WE ARE LEARNING</div><div class="p p-scenario" data-part="scenario">Why does a glowing gas give only a few sharp colors while a hot filament gives every color, and why does the same gas take exactly those colors out of white light?</div><div class="p p-result" data-part="result">An atom's electrons can hold only certain energies, and every transition between two levels emits or absorbs one photon whose energy is the difference, <span class="x-kept"><math xmlns="http://www.w3.org/1998/Math/MathML" class="math"><mrow><mi>h</mi><mi>f</mi><mo>=</mo><msub><mi>E</mi><mi>i</mi></msub><mo>−</mo><msub><mi>E</mi><mi>f</mi></msub></mrow></math>,</span> so a gas emits and absorbs only the wavelengths those differences allow.</div><div class="p p-rows" data-part="rows"><table class=""><tbody class=""><tr class="x-odd"><td class="x-cell x-first"><span class="x-mark" style="color: #40e8ff;">continuous</span></td><td class="x-cell">hot dense body: every color</td></tr><tr class="x-even"><td class="x-cell x-first"><span class="x-mark" style="color: #40e8ff;">emission</span></td><td class="x-cell">hot gas: bright lines on dark, its own wavelengths</td></tr><tr class="x-odd"><td class="x-cell x-first"><span class="x-mark" style="color: #40e8ff;">absorption</span></td><td class="x-cell">cool gas in white light: dark lines, same wavelengths</td></tr><tr class="x-even"><td class="x-cell x-first"><span class="x-mark" style="color: #40e8ff;">photon</span></td><td class="x-cell"><span class="x-kept"><math xmlns="http://www.w3.org/1998/Math/MathML" class="math"><mrow><mi>E</mi><mo>=</mo><mi>h</mi><mi>f</mi><mo>=</mo><mi>h</mi><mi>c</mi><mi mathvariant="normal">/</mi><mi>λ</mi></mrow></math>;</span> <span>1&nbsp;<span>eV</span></span> <math xmlns="http://www.w3.org/1998/Math/MathML" class="math"><mrow><mo>=</mo><mn>1.60</mn><mo>×</mo><msup><mn>10</mn><mrow><mo>−</mo><mn>19</mn></mrow></msup></mrow></math> J</td></tr><tr class="x-odd"><td class="x-cell x-first"><span class="x-mark" style="color: #40e8ff;">energy levels</span></td><td class="x-cell">the only energies an atom's electrons can hold</td></tr><tr class="x-even"><td class="x-cell x-first"><span class="x-mark" style="color: #40e8ff;">transition</span></td><td class="x-cell">one photon, <span class="x-kept"><math xmlns="http://www.w3.org/1998/Math/MathML" class="math"><mrow><mi>h</mi><mi>f</mi><mo>=</mo><msub><mi>E</mi><mi>i</mi></msub><mo>−</mo><msub><mi>E</mi><mi>f</mi></msub></mrow></math>;</span> biggest gap, shortest <math xmlns="http://www.w3.org/1998/Math/MathML" class="math"><mrow><mi>λ</mi></mrow></math></td></tr></tbody></table></div><div class="p p-last" data-part="last">Now: the practice questions on Canvas, in order.</div></div></section></div><div class="bar"><span class="count"></span><button name="notes">Notes</button><button name="full">Full screen</button><button name="print">Print</button></div><img id="behind" hidden alt="" src="../../share/I9NQrRgFb8K7Y1pAIHhG.jpg"><script type="application/json" id="board">{"wide":1920,"high":1080,"least":22,"large":24,"contrast":4.5,"contrast_large":3,"ground":"#000000","colors":{"ground":"#000000","words":"#ffffff","quiet":"#9fb3c8","label":"#40e8ff","ask":"#ff4fd8","result":"#39ff8f","mark":"#ffe24a","keep":"#40e8ff","line":"#ffffff33","stripe":"#ffffff21","first":"#ff9f1a","second":"#6ea8ff","third":"#b56bff","fourth":"#b6f23c","fifth":"#ff4422"},"inks":{"words.ask":"#ff4fd8","words.big":"#ffffff","words.choices":"#ffffff","words.equations":"#ffffff","words.figure":"#ffffff","words.film":"#ffffff","words.givens":"#ffffff","words.heading":"#40e8ff","words.keep":"#ffffff","words.label":"#40e8ff","words.last":"#9fb3c8","words.reason":"#ffffff","words.result":"#39ff8f","words.rows":"#ffffff","words.scenario":"#ffffff","words.steps":"#ffffff","words.time":"#ffffff","words.under":"#40e8ff","words.working":"#ffffff","prompt.ask":"#ff4fd8","prompt.big":"#ffffff","prompt.choices":"#ffffff","prompt.equations":"#ffffff","prompt.figure":"#ffffff","prompt.film":"#ffffff","prompt.givens":"#ffffff","prompt.heading":"#40e8ff","prompt.keep":"#ffffff","prompt.label":"#40e8ff","prompt.last":"#9fb3c8","prompt.reason":"#ffffff","prompt.result":"#39ff8f","prompt.rows":"#ffffff","prompt.scenario":"#ffffff","prompt.steps":"#ffffff","prompt.time":"#ffffff","prompt.under":"#40e8ff","prompt.working":"#ffffff","question.ask":"#ff4fd8","question.big":"#ffffff","question.choices":"#ffffff","question.equations":"#ffffff","question.figure":"#ffffff","question.film":"#ffffff","question.givens":"#ffffff","question.heading":"#40e8ff","question.keep":"#ffffff","question.label":"#40e8ff","question.last":"#9fb3c8","question.reason":"#ffffff","question.result":"#39ff8f","question.rows":"#ffffff","question.scenario":"#ffffff","question.steps":"#ffffff","question.time":"#ffffff","question.under":"#40e8ff","question.working":"#ffffff","worked.ask":"#ff4fd8","worked.big":"#ffffff","worked.choices":"#ffffff","worked.equations":"#ffffff","worked.figure":"#ffffff","worked.film":"#ffffff","worked.givens":"#ffffff","worked.heading":"#40e8ff","worked.keep":"#ffffff","worked.label":"#40e8ff","worked.last":"#9fb3c8","worked.reason":"#ffffff","worked.result":"#39ff8f","worked.rows":"#ffffff","worked.scenario":"#ffffff","worked.steps":"#ffffff","worked.time":"#ffffff","worked.under":"#40e8ff","worked.working":"#ffffff","answer.ask":"#ff4fd8","answer.big":"#ffffff","answer.choices":"#ffffff","answer.equations":"#ffffff","answer.figure":"#ffffff","answer.film":"#ffffff","answer.givens":"#ffffff","answer.heading":"#40e8ff","answer.keep":"#ffffff","answer.label":"#40e8ff","answer.last":"#9fb3c8","answer.reason":"#ffffff","answer.result":"#39ff8f","answer.rows":"#ffffff","answer.scenario":"#ffffff","answer.steps":"#ffffff","answer.time":"#ffffff","answer.under":"#40e8ff","answer.working":"#ffffff","new_today.ask":"#ff4fd8","new_today.big":"#ffffff","new_today.choices":"#ffffff","new_today.equations":"#ffffff","new_today.figure":"#ffffff","new_today.film":"#ffffff","new_today.givens":"#ffffff","new_today.heading":"#40e8ff","new_today.keep":"#ffffff","new_today.label":"#40e8ff","new_today.last":"#9fb3c8","new_today.reason":"#ffffff","new_today.result":"#39ff8f","new_today.rows":"#ffffff","new_today.scenario":"#ffffff","new_today.steps":"#ffffff","new_today.time":"#ffffff","new_today.under":"#40e8ff","new_today.working":"#ffffff","big_question.ask":"#ff4fd8","big_question.big":"#ffffff","big_question.choices":"#ffffff","big_question.equations":"#ffffff","big_question.figure":"#ffffff","big_question.film":"#ffffff","big_question.givens":"#ffffff","big_question.heading":"#40e8ff","big_question.keep":"#ffffff","big_question.label":"#40e8ff","big_question.last":"#9fb3c8","big_question.reason":"#ffffff","big_question.result":"#39ff8f","big_question.rows":"#ffffff","big_question.scenario":"#ffffff","big_question.steps":"#ffffff","big_question.time":"#ffffff","big_question.under":"#40e8ff","big_question.working":"#ffffff","table.ask":"#ff4fd8","table.big":"#ffffff","table.choices":"#ffffff","table.equations":"#ffffff","table.figure":"#ffffff","table.film":"#ffffff","table.givens":"#ffffff","table.heading":"#40e8ff","table.keep":"#ffffff","table.label":"#40e8ff","table.last":"#9fb3c8","table.reason":"#ffffff","table.result":"#39ff8f","table.rows":"#ffffff","table.scenario":"#ffffff","table.steps":"#ffffff","table.time":"#ffffff","table.under":"#40e8ff","table.working":"#ffffff","idea.ask":"#ff4fd8","idea.big":"#ffffff","idea.choices":"#ffffff","idea.equations":"#ffffff","idea.figure":"#ffffff","idea.film":"#ffffff","idea.givens":"#ffffff","idea.heading":"#40e8ff","idea.keep":"#ffffff","idea.label":"#40e8ff","idea.last":"#9fb3c8","idea.reason":"#ffffff","idea.result":"#39ff8f","idea.rows":"#ffffff","idea.scenario":"#ffffff","idea.steps":"#ffffff","idea.time":"#ffffff","idea.under":"#40e8ff","idea.working":"#ffffff","composed.ask":"#ff4fd8","composed.big":"#ffffff","composed.choices":"#ffffff","composed.equations":"#ffffff","composed.figure":"#ffffff","composed.film":"#ffffff","composed.givens":"#ffffff","composed.heading":"#40e8ff","composed.keep":"#ffffff","composed.label":"#40e8ff","composed.last":"#9fb3c8","composed.reason":"#ffffff","composed.result":"#39ff8f","composed.rows":"#ffffff","composed.scenario":"#ffffff","composed.steps":"#ffffff","composed.time":"#ffffff","composed.under":"#40e8ff","composed.working":"#ffffff","closing.ask":"#ff4fd8","closing.big":"#ffffff","closing.choices":"#ffffff","closing.equations":"#ffffff","closing.figure":"#ffffff","closing.film":"#ffffff","closing.givens":"#ffffff","closing.heading":"#40e8ff","closing.keep":"#ffffff","closing.label":"#40e8ff","closing.last":"#9fb3c8","closing.reason":"#ffffff","closing.result":"#39ff8f","closing.rows":"#ffffff","closing.scenario":"#ffffff","closing.steps":"#ffffff","closing.time":"#ffffff","closing.under":"#40e8ff","closing.working":"#ffffff"},"face":["Inter"],"stand_ins":["ui-monospace,Menlo,monospace","-apple-system,sans-serif","\"Iowan Old Style\",\"Palatino\",Georgia,serif"],"picture":true,"words":{"notes":"Slides: notes","next":"Next:","end":"This is the last slide.","black":"The board is black.","broken":"This slide could not be drawn. Press → to continue.","wrong":"In this browser something does not fit, or cannot be read, on slide","button_notes":"Notes","button_full":"Full screen","button_print":"Print","lock":"Lock the notes","code":"Your recovery code","remember":"Remember on this computer. Only on one that nobody else signs in to.","open":"Open the notes","opening":"Opening…","not_the_code":"That is not your recovery code.","no_answer":"The website did not answer. Try again in a moment."},"slides":null,"stamp":"1tiOnwGhx2bW3znG","deck":"ib2_E.1.3","locks":5400000,"asks":20000,"notes":"body { margin: 0; color: #1f2937 }\nhtml, body.notes { height: auto; overflow: auto; background: #ffffff; color: #1f2937 }\nbody.notes { padding: 20px 28px; font: 22px/1.45 -apple-system,sans-serif }\nbody.notes .cue { font-size: 40px; line-height: 1.2; font-weight: 700 }\nbody.notes .over { margin: 14px 0 6px; font-size: 15px; color: #475569 }\nbody.notes .next { position: relative; width: 640px; height: 360px; overflow: hidden; cursor: pointer; border: 1px solid #cbd5e1 }\nbody.notes .stage { width: 1920px; height: 1080px; transform: scale(.33334) }\nbody.notes .crib { margin-top: 18px; max-width: 46em }\nbody.notes .x-note { margin: 0 0 10px }\nbody.notes .wrong { margin-top: 10px; font-size: 16px; color: #475569 }\nbody.notes .unlock label { display: block; margin: 0 0 12px }\nbody.notes .unlock .code { display: block; box-sizing: border-box; width: 100%; max-width: 24em; margin-top: 6px; padding: 8px 12px; font: 22px/1.3 ui-monospace,Menlo,monospace; -webkit-text-security: disc }\nbody.notes button { padding: 8px 16px; font: 17px/1.3 -apple-system,sans-serif; cursor: pointer }"}</script>
+<script>// What opens the teacher's notes in a browser: the other side of core/seal.js, by the browser's own WebCrypto.
+// The code is worked with here and sent nowhere. What is remembered is a key the browser itself will not hand out.
+var slidesUnlock = (function () {
+  'use strict';
+  var subtle = window.crypto && crypto.subtle, utf8 = function (t) { return new TextEncoder().encode(t); };
+  var bytes = function (b64) { return Uint8Array.from(atob(b64), function (c) { return c.charCodeAt(0); }); };
+  var b64 = function (buffer) { var s = ''; new Uint8Array(buffer).forEach(function (b) { s += String.fromCharCode(b); }); return btoa(s); };
+  var hmac = function (raw) { return subtle.importKey('raw', raw, { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']); };
+  var sign = function (key, text) { return subtle.sign('HMAC', key, utf8(text)); };
+  var WRONG = new Error('does not open');
+  /** The text a seal holds. Rejects for a wrong key, a changed byte, or a seal moved from another place. */
+  var open = function (key, sealed, place) {
+    return sign(key, 'ttsd-teacher seal v1: proof').then(hmac).then(function (proof) { return sign(proof, place + '\n' + sealed.start + '\n' + sealed.data); }).then(function (is) {
+      if (b64(is) !== sealed.proof) throw WRONG;
+      return sign(key, 'ttsd-teacher seal v1: lock');
+    }).then(function (raw) { return subtle.importKey('raw', raw, 'AES-CBC', false, ['decrypt']); })
+      .then(function (lock) { return subtle.decrypt({ name: 'AES-CBC', iv: bytes(sealed.start) }, lock, bytes(sealed.data)); }).then(function (out) { return new TextDecoder().decode(out); });
+  };
+  var store = function (work) {
+    return new Promise(function (done, failed) {
+      var asks = indexedDB.open('slides', 1);
+      asks.onupgradeneeded = function () { asks.result.createObjectStore('keys'); };
+      asks.onerror = failed;
+      asks.onsuccess = function () { var is = work(asks.result.transaction('keys', 'readwrite').objectStore('keys')); is.onsuccess = function () { done(is.result); asks.result.close(); }; is.onerror = failed; };
+    });
+  };
+  var where = function (root) { return new URL(root, document.baseURI).pathname; };
+  return {
+    open: open,
+    fetched: function (url) { return fetch(url + '?' + Date.now(), { cache: 'no-store' }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }); },
+    /** The key this browser was told to remember for the site at `root`, or null. */
+    remembered: function (root) { return store(function (s) { return s.get(where(root)); }).then(function (k) { return k || null; }, function () { return null; }); },
+    forget: function (root) { return store(function (s) { return s.delete(where(root)); }).catch(function () {}); },
+    /** The site's key, by the recovery code as it was typed (slides/site.js, `stretched`). Rejects with 'does not open' for a wrong one. */
+    enter: function (root, code, remember) {
+      var file;
+      return slidesUnlock.fetched(root + 'teacher/key.json').then(function (f) { file = f; return subtle.importKey('raw', utf8('slides site ' + code.toUpperCase().replace(/[^0-9A-Z]/g, '')), 'PBKDF2', false, ['deriveBits']); })
+        .then(function (k) { return subtle.deriveBits({ name: 'PBKDF2', hash: 'SHA-256', salt: bytes(file.salt), iterations: file.rounds }, k, 256); }).then(hmac)
+        .then(function (k) { return open(k, file.key, 'slides site: key'); }).then(function (raw) { return hmac(bytes(raw)); })
+        .then(function (key) { return remember ? store(function (s) { return s.put(key, where(root)); }).then(function () { return key; }, function () { return key; }) : key; });
+    },
+    /** The form that asks for the code, in `box`, in the words `say`. `done(key, remembered)` is given the key. */
+    ask: function (box, root, say, done) {
+      var d = box.ownerDocument, put = function (tag, more, text) { var e = d.createElement(tag); Object.keys(more).forEach(function (k) { e.setAttribute(k, more[k]); }); if (text) e.textContent = text; return e; };
+      var form = put('form', { class: 'unlock' }), label = put('label', {}, say.code), field = put('input', { type: 'text', class: 'code', autocomplete: 'off', autocapitalize: 'characters', spellcheck: 'false', name: 'slides-notes' }), stay = put('label', { class: 'stay' }), tick = put('input', { type: 'checkbox' }), wrong = put('p', { class: 'wrong', role: 'alert' });
+      label.appendChild(field); stay.appendChild(tick); stay.appendChild(d.createTextNode(' ' + say.remember));
+      [label, stay, put('button', {}, say.open), wrong].forEach(function (e) { form.appendChild(e); });
+      form.addEventListener('submit', function (e) {
+        e.preventDefault(); wrong.textContent = say.opening;
+        slidesUnlock.enter(root, field.value, tick.checked).then(function (key) { field.value = ''; done(key, tick.checked); }, function (e) { wrong.textContent = e === WRONG ? say.not_the_code : say.no_answer; });
+      });
+      box.textContent = ''; box.appendChild(form); field.focus();
+    },
+  };
+})();
+
+// The board: what moves a deck's slides, makes them fit, and shows the teacher's notes. One program for every teacher,
+// carried inside each deck. It knows nothing of an order of class, a color, or a size: a look gives those
+// (slides/look.js), and what it must be told comes in the deck's own `board` record.
+//
+// One press forward shows the next piece of a slide, then the next slide; one press back undoes it. A remote is a
+// keyboard to a computer. The place stands in the page's address, so a reload comes back to it, and a deck that got
+// shorter opens on its last slide.
+// The notes window asks the board where it is, a few times a second, and tells it what was pressed there, so the two
+// never disagree.
+// What does not fit, or cannot be read, is found here, by measuring what the browser drew (`faults`): when the deck is
+// built (slides/see.js), and again each time it opens, in the browser the room uses.
+// On a website a deck that was published again takes this one's place by itself (`changed`), in the page as it stands: a
+// page loaded again would drop out of the full screen and lose the notes window.
+(function () {
+  'use strict';
+  var held = window.slidesHeld || {}, gone = new AbortController(), until = { signal: gone.signal };
+  delete window.slidesHeld;
+  var given = JSON.parse(document.getElementById('board').textContent), say = given.words;
+  var all = function (q, of) { return Array.prototype.slice.call((of || document).querySelectorAll(q)); };
+  var stage = document.querySelector('.stage'), slides = all('.slide'), at = 0, step = 0, notes = held.notes || null, found = null;
+  // A slide that cannot be drawn says so and has no presses, and every other goes on.
+  var many = function (s) { try { return all('[data-at]', s).reduce(function (most, e) { return Math.max(most, Number(e.dataset.at)); }, 0); } catch (e) { return 0; } };
+
+  // ── where the board is ──────────────────────────────────────────────────────
+  var reveal = function (s, to) { all('[data-at]', s).forEach(function (e) { e.classList.toggle('off', Number(e.dataset.at) > to); }); };
+  var show = function (n, to) {
+    at = Math.max(0, Math.min(slides.length - 1, n)); step = Math.max(0, Math.min(many(slides[at]), to));
+    slides.forEach(function (s, i) { s.classList.toggle('on', i === at); });
+    try { reveal(slides[at], step); } catch (e) { broken(slides[at]); }
+    films();
+    var count = document.querySelector('.count');
+    if (count) count.textContent = (at + 1) + ' / ' + slides.length;
+    try { history.replaceState(null, '', '#' + (at + 1) + '.' + step); } catch (e) { /* the place is only not kept over a reload */ }
+  };
+  var broken = function (s) { s.innerHTML = ''; s.appendChild(document.createElement('div')).className = 'broken'; s.firstChild.textContent = say.broken; };
+  var dark = function (on) { document.body.classList.toggle('dark', on); };
+  var isDark = function () { return document.body.classList.contains('dark'); };
+  // Behind a black screen a press only brings the slide back.
+  var lit = function (go) { return function () { if (isDark()) dark(false); else go(); }; };
+  var next = lit(function () { if (step < many(slides[at])) show(at, step + 1); else if (at < slides.length - 1) show(at + 1, 0); });
+  var back = lit(function () { if (step) show(at, step - 1); else if (at) show(at - 1, many(slides[at - 1])); });
+  var full = function () { if (document.fullscreenElement || document.webkitFullscreenElement) (document.exitFullscreen || document.webkitExitFullscreen).call(document); else { var e = document.documentElement; (e.requestFullscreen || e.webkitRequestFullscreen).call(e); } };
+  // On a website the notes are locked, and `opened` holds them once the teacher's code has opened them (slides/unlock.js).
+  var opened = given.slides, key = held.key || null, stays = !!held.stays, pressed = Date.now();
+  var keys = { ArrowRight: next, ArrowDown: next, PageDown: next, ' ': next, Enter: next, ArrowLeft: back, ArrowUp: back, PageUp: back, Backspace: back,
+    b: function () { dark(!isDark()); }, Home: lit(function () { show(0, 0); }), End: lit(function () { show(slides.length - 1, 0); }), n: function () { openNotes(); }, f: full };
+  keys['.'] = keys.b;
+  var press = function (e) {
+    pressed = Date.now();
+    if (e.metaKey || e.ctrlKey || e.altKey || /^(?:INPUT|TEXTAREA|SELECT)$/.test((e.target || {}).tagName || '')) return;
+    var does = keys[e.key] || keys[String(e.key).toLowerCase()];
+    if (does) { e.preventDefault(); does(); }
+  };
+  document.addEventListener('keydown', press, until);
+  document.addEventListener('click', function (e) {
+    pressed = Date.now();
+    if (e.target.closest('.bar')) return;
+    var row = e.target.closest('tr[data-link]'), film = e.target.closest('.x-film');
+    if (!isDark() && row) return window.open(row.dataset.link, '_blank', 'noopener');
+    if (!isDark() && film) return play(film);
+    next();
+  }, until);
+  // A film's site refuses to play in a plain file, so from one its own page opens.
+  var served = /^http/.test(location.protocol);
+  var play = function (film) {
+    if (!served) return window.open(film.dataset.page, '_blank', 'noopener');
+    if (film.querySelector('iframe')) return;
+    film.says = film.innerHTML;
+    var frame = document.createElement('iframe');
+    frame.src = film.dataset.film; frame.allow = 'autoplay; fullscreen; encrypted-media'; frame.referrerPolicy = 'strict-origin-when-cross-origin'; film.textContent = ''; film.appendChild(frame);
+  };
+  /** A film's player is there as the film comes up, waiting to be started, or already running if it is a loop. It stops once its slide is left. */
+  var films = function () {
+    if (!served) return;
+    all('.x-film').forEach(function (f) {
+      var up = slides[at].contains(f) && !f.closest('.off');
+      if (!up && f.querySelector('iframe')) f.innerHTML = f.says; else if (up) play(f);
+    });
+  };
+  // A press inside a player gives it the keyboard, and the next arrow would never reach the board.
+  addEventListener('blur', function () { setTimeout(function () { var e = document.activeElement; if (e && e.closest('.x-film')) { e.blur(); window.focus(); } }, 0); }, until);
+
+  // ── the teacher's own screen ────────────────────────────────────────────────
+  var after = function () { return step < many(slides[at]) ? [at, step + 1] : at < slides.length - 1 ? [at + 1, 0] : null; };
+  var picture = function (n, to) { var s = slides[n].cloneNode(true); s.classList.add('on'); reveal(s, to); all('.x-film', s).forEach(function (f, i) { if (f.querySelector('iframe')) f.innerHTML = all('.x-film', slides[n])[i].says; }); return s.outerHTML; };
+  var openNotes = function () {
+    notes = window.open('', 'slides-notes', 'width=1100,height=760');
+    if (notes) { dress(); notes.focus(); }
+  };
+  var dress = function () {
+    var d = notes.document;
+    d.open(); d.write('<!doctype html><html><head><meta charset="utf-8"><title></title></head><body></body></html>'); d.close();
+    d.title = say.notes;
+    all('style').forEach(function (s) { d.head.appendChild(d.importNode(s, true)); });
+    var own = d.createElement('style'); own.textContent = given.notes; d.head.appendChild(own);
+    d.body.className = 'notes'; d.body.innerHTML = '<p class="cue"></p><div class="over"></div><div class="next"><div class="stage"></div></div><p class="wrong"></p><div class="crib"></div><div class="lock"></div>';
+    d.addEventListener('keydown', press);
+    d.querySelector('.next').addEventListener('click', function () { pressed = Date.now(); next(); follow(); });
+    if (given.deck && opened) { var b = d.querySelector('.lock').appendChild(d.createElement('button')); b.textContent = say.lock; b.addEventListener('click', shut); }
+    if (given.deck && !opened) slidesUnlock.ask(d.querySelector('.lock'), '../../', say, unlock);
+    was = null; follow();
+  };
+  var unlock = function (k, kept) {
+    return slidesUnlock.fetched('notes.json').then(function (sealed) { return slidesUnlock.open(k, sealed, 'slides site: notes ' + given.deck + ' ' + given.stamp); }).then(function (text) {
+      opened = JSON.parse(text); key = k; stays = kept; pressed = Date.now(); if (notes && !notes.closed) dress();
+    }).catch(function () { if (notes && !notes.closed) notes.document.querySelector('.lock').textContent = say.no_answer; });
+  };
+  // Notes that are locked on the site do not stay on a screen once the board is closed.
+  if (given.deck) addEventListener('pagehide', function () { if (notes && !notes.closed) notes.close(); }, until);
+  var shut = function () { opened = key = null; slidesUnlock.forget('../../'); if (notes && !notes.closed) dress(); };
+  var was = null;
+  var follow = function () {
+    if (given.deck && opened && !stays && Date.now() - pressed > given.locks) shut();
+    if (!notes || notes.closed) return;
+    var now = [at, step, isDark(), found && found.length].join();
+    if (now === was) return;
+    was = now;
+    var d = notes.document, to = after(), own = (opened || [])[at] || { cue: '', notes: [] }, put = function (q, html) { d.querySelector(q).innerHTML = html; };
+    put('.cue', own.cue || ''); put('.crib', own.notes.join('')); put('.next .stage', to ? picture(to[0], to[1]) : '');
+    d.querySelector('.over').textContent = (isDark() ? say.black + ' ' : '') + (to ? say.next : say.end) + '  ' + (at + 1) + ' / ' + slides.length;
+    d.querySelector('.wrong').textContent = found && found.length ? say.wrong + ' ' + found.map(function (f) { return f.slide; }).filter(function (n, i, l) { return l.indexOf(n) === i; }).join(', ') : '';
+  };
+  var following = setInterval(follow, 150);
+
+  // ── making a slide fit ──────────────────────────────────────────────────────
+  // One share, from 1 (as large as the look says) to 0, in four turns: a little off the figures, the space in a table's
+  // rows, a little off the words, all together, and then the figures and the words, down to the look's least size.
+  var size = function (s, t) {
+    var turn = function (from, to, most, least) { return least + (most - least) * Math.max(0, Math.min(1, (t - to) / (from - to))); };
+    s.style.setProperty('--f', t > 0.8 ? turn(1, 0.8, 1, 0.8) : turn(0.5, 0, 0.8, 0.35));
+    s.style.setProperty('--p', turn(0.8, 0.7, 1, 0.35)); s.style.setProperty('--k', t > 0.5 ? turn(0.7, 0.5, 1, 0.75) : turn(0.5, 0, 0.75, 0.35));
+  };
+  var box = function (e) { return e.getBoundingClientRect(); };
+  var room = function (s) { var b = box(s), k = b.width / given.wide, c = getComputedStyle(s), v = function (n) { return parseFloat(c[n]) * k; }; return { left: b.left + v('paddingLeft'), right: b.right - v('paddingRight'), top: b.top + v('paddingTop'), bottom: b.bottom - v('paddingBottom'), k: k }; };
+  /** What of a slide is past its edges, or past its own box. */
+  var spills = function (s) {
+    var r = room(s), one = r.k * 1.5, out = [];
+    all('.p', s).forEach(function (p) {
+      var b = box(p), inner = all('td, .x-line, math, img', p).filter(function (e) { return box(e).width; }).concat(p);
+      if (b.left < r.left - one || b.right > r.right + one || b.top < r.top - one || b.bottom > r.bottom + one) out.push([p, 'cut']);
+      else if (inner.some(function (e) { var i = box(e); return e.scrollWidth > e.clientWidth + 1 && e.clientWidth || e.scrollHeight > e.clientHeight + 1 && e.clientHeight && getComputedStyle(e).overflowY !== 'visible' || i.right > b.right + 2 * one || i.left < b.left - 2 * one; })) out.push([p, 'clipped']);
+    });
+    return out;
+  };
+  var crosses = function (s) {
+    var ps = all('.p', s).map(function (p) { return [p, box(p)]; }), out = [], k = room(s).k;
+    ps.forEach(function (a, i) { ps.slice(i + 1).forEach(function (b) { if (Math.min(a[1].right, b[1].right) - Math.max(a[1].left, b[1].left) > 2 * k && Math.min(a[1].bottom, b[1].bottom) - Math.max(a[1].top, b[1].top) > 2 * k) out.push([a[0], 'over', b[0].dataset.part]); }); });
+    return out;
+  };
+  var fits = function (s) { return !spills(s).length && !crosses(s).length; };
+  var share = function (s) {
+    var low = 0, high = 1;
+    size(s, 1);
+    if (fits(s)) return 1;
+    for (var i = 0; i < 8; i++) { var mid = (low + high) / 2; size(s, mid); if (fits(s)) low = mid; else high = mid; }
+    // What it was that stopped the slide being larger, for whoever writes it.
+    size(s, low + 0.01);
+    var stopped = spills(s).concat(crosses(s))[0];
+    if (stopped) s.dataset.stopped = stopped[0].dataset.part;
+    size(s, low);
+    return low;
+  };
+  var fit = function () {
+    var shares = slides.map(function (s) { try { return share(s); } catch (e) { broken(s); return 1; } });
+    // Slides that are each other with a piece changed are one size, so nothing moves from one to the next.
+    slides.forEach(function (s, i) { var like = s.dataset.like; if (like) slides.forEach(function (o, k) { if (o.dataset.like === like && shares[k] < shares[i]) shares[i] = shares[k]; }); });
+    slides.forEach(function (s, i) { size(s, shares[i]); s.dataset.share = Math.round(shares[i] * 100) / 100; });
+  };
+
+  // ── what is wrong with a slide ──────────────────────────────────────────────
+  var canvas = document.createElement('canvas').getContext('2d', { willReadFrequently: true });
+  /** Any color CSS can write, as [red, green, blue, alpha]. */
+  var rgba = function (css) { canvas.canvas.width = canvas.canvas.height = 1; canvas.clearRect(0, 0, 1, 1); canvas.fillStyle = css; canvas.fillRect(0, 0, 1, 1); var d = canvas.getImageData(0, 0, 1, 1).data; return [d[0], d[1], d[2], d[3] / 255]; };
+  var upon = function (top, under) { return [0, 1, 2].map(function (i) { return top[i] * top[3] + under[i] * (1 - top[3]); }).concat(1); };
+  var light = function (c) { var v = c.slice(0, 3).map(function (x) { x /= 255; return x <= 0.03928 ? x / 12.92 : Math.pow((x + 0.055) / 1.055, 2.4); }); return 0.2126 * v[0] + 0.7152 * v[1] + 0.0722 * v[2]; };
+  var stands = function (a, b) { var x = light(a), y = light(b); return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05); };
+  var grounds = [rgba(given.ground)];
+  /** The lightest and the darkest of what is drawn behind the slides: of a picture, of blocks as large as a letter; of a gradient, its own colors. */
+  var behind = function () {
+    var picture = given.picture && document.getElementById('behind'), css = getComputedStyle(stage).backgroundImage;
+    if (picture && picture.naturalWidth) {
+      // Blocks as large as a few letters: a star behind one letter takes nothing from a word.
+      var across = 480, down = 270, block = 15, sums = {};
+      canvas.canvas.width = across; canvas.canvas.height = down; canvas.drawImage(picture, 0, 0, across, down);
+      var d = canvas.getImageData(0, 0, across, down).data, list = [];
+      for (var i = 0; i < d.length; i += 4) { var n = Math.floor(i / 4 / across / block) * across + Math.floor(i / 4 % across / block), s = sums[n] = sums[n] || [0, 0, 0]; s[0] += d[i]; s[1] += d[i + 1]; s[2] += d[i + 2]; }
+      Object.keys(sums).forEach(function (n) { list.push(sums[n].map(function (v) { return v / block / block; }).concat(1)); });
+      list.sort(function (a, b) { return light(a) - light(b); }); grounds = [list[0], list[list.length - 1]];
+    } else (css.match(/rgba?\([^)]*\)/g) || []).forEach(function (c) { grounds.push(upon(rgba(c), rgba(given.ground))); });
+  };
+  // A drawing with nothing behind it was made for some ground. Where its lines would be lost on this look's, it is set on
+  // a plate of the color the look writes in, which is as far from the ground as the look goes.
+  var plates = function () {
+    var plate = rgba(given.colors.words);
+    all('figure img', stage).forEach(function (i) {
+      if (!i.naturalWidth) return;
+      canvas.canvas.width = 240; canvas.canvas.height = 135; canvas.clearRect(0, 0, 240, 135); canvas.drawImage(i, 0, 0, 240, 135);
+      var d = canvas.getImageData(0, 0, 240, 135).data, drawn = 0, clear = 0, lost = 0, lostOnPlate = 0;
+      for (var p = 0; p < d.length; p += 4) {
+        if (d[p + 3] < 20) { clear++; continue; }
+        if (d[p + 3] < 100) continue;
+        var c = [d[p], d[p + 1], d[p + 2], 1]; drawn++;
+        if (stands(c, grounds[0]) < 1.6) lost++;
+        if (stands(c, plate) < 1.6) lostOnPlate++;
+      }
+      if (clear > 0.1 * 240 * 135 && lost > 0.04 * drawn && lostOnPlate < lost / 2) i.classList.add('plate');
+    });
+  };
+  var under = function (e) { var over = []; for (var x = e; x && x !== stage; x = x.parentElement) { var c = getComputedStyle(x).backgroundColor, v = rgba(c); if (v[3] > 0) over.unshift(v); } return grounds.map(function (g) { return over.reduce(function (u, o) { return upon(o, u); }, g); }); };
+  /** Whether a typeface is on this computer: the same letters drawn in it, and in what stands in for it, are not one width. */
+  var has = function (face) {
+    var text = 'mmmwwwiiillWMQ@0789', wide = function (font) { canvas.font = given.least + 'px ' + font; return canvas.measureText(text).width; };
+    return given.stand_ins.some(function (f) { return Math.abs(wide('"' + face + '", ' + f) - wide(f)) > 0.5; });
+  };
+  var worded = function (p) { return all('*', p).concat(p).filter(function (e) { return !e.closest('math') && !e.closest('.x-hidden.off') && Array.prototype.some.call(e.childNodes, function (n) { return n.nodeType === 3 && n.data.trim(); }); }).concat(all('math', p)); };
+  /** Everything wrong with one slide as it stands: [{ slide, part, fault, more }]. A piece still to come is not hidden, and is measured where it will be. */
+  var wrong = function (s) {
+    var out = [], n = slides.indexOf(s) + 1, add = function (p, fault, more) { out.push({ slide: n, called: s.dataset.called, part: p.dataset.part || p, fault: fault, more: more || '' }); };
+    spills(s).concat(crosses(s)).forEach(function (f) { add(f[0], f[1], f[2]); });
+    all('.p', s).forEach(function (p) {
+      var b = box(p), c = getComputedStyle(p), clear = 1;
+      for (var x = p; x && x !== s; x = x.parentElement) clear *= Number(getComputedStyle(x).opacity);
+      if (b.width < 2 || b.height < 2 || c.display === 'none' || clear < 0.2 || c.visibility === 'hidden' && !p.closest('.off') && s.classList.contains('on')) return add(p, 'hidden');
+      all('img', p).forEach(function (i) { if (!i.naturalWidth) add(p, 'missing'); });
+      var said = {}, once = function (fault, more) { if (!said[fault]) { said[fault] = 1; add(p, fault, more); } }, meant = rgba(given.inks[s.dataset.kind + '.' + p.dataset.part] || given.colors.words);
+      // A part that a look zooms or scales is not the size its type says: what counts is what the class sees.
+      var drawn = p.offsetWidth ? b.width / p.offsetWidth / room(s).k : 1;
+      if (Math.abs(drawn - 1) < 0.03) drawn = 1;
+      worded(p).forEach(function (e) {
+        var c = getComputedStyle(e), type = parseFloat(c.fontSize) * drawn, color = rgba(c.color), need = type >= given.large ? given.contrast_large : given.contrast;
+        if (type < given.least - 0.5) once('small', Math.round(type) + ' under ' + given.least);
+        var least = Math.min.apply(null, under(e).map(function (g) { return stands(upon(color, g), g); }));
+        if (least < need) once('faint', Math.round(least * 10) / 10 + ':1 under ' + need + ':1');
+        if (!e.closest('[class*="x-"], math') && String(color) !== String(meant)) once('color');
+      });
+    });
+    return out;
+  };
+  var faults = function () {
+    var out = slides.reduce(function (list, s) { return list.concat(wrong(s)); }, []);
+    given.face.forEach(function (f) { if (!has(f)) out.push({ slide: 0, part: '', fault: 'typeface', more: f }); });
+    return out;
+  };
+
+  // ── opening ─────────────────────────────────────────────────────────────────
+  var scale = function () { var k = Math.min(innerWidth / given.wide, innerHeight / given.high) || 1; stage.style.transform = 'translate(' + (innerWidth - given.wide * k) / 2 + 'px,' + (innerHeight - given.high * k) / 2 + 'px) scale(' + k + ')'; };
+  /** What is no fault, and is worth a look: words much smaller than the look's own size, and a drawing set on a plate. */
+  var remarks = function () {
+    return slides.reduce(function (list, s, i) {
+      var add = function (part, fault, more) { list.push({ slide: i + 1, called: s.dataset.called, part: part, fault: fault, more: more }); }, k = Number(s.style.getPropertyValue('--k'));
+      // Past the first three turns of `size`, where the words give way with the figures.
+      if (Number(s.dataset.share) < 0.5) add(s.dataset.stopped || '', 'shrunk', Math.round(k * 100) + '%');
+      all('.plate', s).forEach(function (p) { add(p.closest('.p').dataset.part, 'plate', ''); });
+      return list;
+    }, []);
+  };
+  /** Every press as a slide of its own, one after another, for the Mac to print to a picture each. */
+  var spread = function () {
+    var made = [];
+    slides.forEach(function (s, n) { for (var to = 0; to <= many(s); to++) { var c = s.cloneNode(true); c.classList.add('on'); reveal(c, to); made.push(c); } });
+    document.documentElement.className = 'seen'; all('.said').concat(slides).forEach(function (e) { e.remove(); });
+    made.forEach(function (c, i) { c.classList.toggle('last', i === made.length - 1); stage.appendChild(c); });
+  };
+  /** What the Mac asks of a deck it opened with no window (slides/see.js): each part of the answer stands in the page's title until the next is asked for. */
+  var answer = function () {
+    var stops = slides.map(function (s) { return many(s) + 1; }), said = encodeURIComponent(JSON.stringify({ faults: faults(), remarks: remarks(), stops: stops })), long = 900;
+    spread();
+    var tell = function () { var n = Number(location.hash.split('=')[1] || 0); document.title = 'seen ' + n + '/' + Math.ceil(said.length / long) + ' ' + said.slice(n * long, (n + 1) * long); };
+    addEventListener('hashchange', tell); tell();
+  };
+  // ── a deck published again ──────────────────────────────────────────────────
+  // A site may hand out an old copy for some minutes, so what is put in this deck's place is only a copy that carries the
+  // new stamp. When nothing answers, the board carries on and asks again.
+  var fetched = function (url) { return fetch(url, { cache: 'reload' }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.text(); }); };
+  var changed = function () {
+    if (document.hidden) return;
+    fetched('stamp.json?' + Date.now()).then(function (t) {
+      var stamp = JSON.parse(t).stamp;
+      if (stamp === given.stamp) return;
+      return fetched(location.pathname + '?' + stamp).then(function (html) {
+        // Its pictures and typefaces are here before it takes this one's place.
+        var parts = (html.match(/\.\.\/\.\.\/share\/[\w.]+/g) || []).filter(function (f, i, all) { return all.indexOf(f) === i; });
+        return Promise.all(parts.map(function (f) { return fetch(f).then(function (r) { if (!r.ok) throw new Error(r.status); return r.blob(); }); })).then(function () { return html; });
+      }).then(function (html) {
+        var next = new DOMParser().parseFromString(html, 'text/html'), record = next.getElementById('board');
+        if (!record || JSON.parse(record.textContent).stamp !== stamp || gone.signal.aborted) return;
+        var was = isDark(), program = next.querySelector('body > script:not([type])');
+        gone.abort(); clearInterval(following); clearInterval(asking); program.remove();
+        window.slidesHeld = { notes: notes, dark: was, key: key, stays: stays };
+        document.title = next.title; document.head.innerHTML = next.head.innerHTML; document.body.innerHTML = next.body.innerHTML;
+        document.body.appendChild(document.createElement('script')).textContent = program.textContent;
+      });
+    }).catch(function () {});
+  };
+  var asking = given.stamp && served ? setInterval(changed, given.asks) : 0;
+
+  stage.style.width = given.wide + 'px'; stage.style.height = given.high + 'px';
+  addEventListener('resize', scale, until); scale();
+  var begin = function () {
+    behind(); plates(); fit();
+    if (/^#see/.test(location.hash)) return answer();
+    var place = /^#(\d+)(?:\.(\d+))?$/.exec(location.hash);
+    show(place ? place[1] - 1 : 0, place ? Number(place[2] || 0) : 0);
+    dark(!!held.dark);
+    if (notes && !notes.closed) dress();
+    if (key) unlock(key, stays); else if (given.deck) slidesUnlock.remembered('../../').then(function (k) { if (k) unlock(k, true); });
+    setTimeout(function () { found = faults(); follow(); }, 0);
+  };
+  window.board = { next: next, back: back, show: show, faults: faults, place: function () { return [at, step, isDark()]; }, many: function () { return slides.map(many); } };
+  document.querySelector('.bar').addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) { ({ notes: openNotes, full: full, print: function () { print(); } })[b.name](); b.blur(); } });
+  // Every picture is ready, and held, before the first slide is shown.
+  var ready = all('img').map(function (i) { return i.decode ? i.decode().catch(function () {}) : null; });
+  var faces = document.fonts ? given.face.map(function (f) { return document.fonts.load(given.least + 'px "' + f + '"').catch(function () {}); }).concat(document.fonts.ready) : [];
+  Promise.all(ready.concat(faces)).then(begin);
+})();
+</script></body></html>
