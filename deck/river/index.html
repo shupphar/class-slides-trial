@@ -1,0 +1,377 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>How rivers move land</title>
+<style>
+
+/* The board's own style: how a slide is laid out and moved through. It names no color of a look and no size of type. */
+* { box-sizing: border-box; margin: 0; padding: 0 }
+html, body { height: 100%; overflow: hidden; background: #000 }
+.stage { position: absolute; transform-origin: 0 0; overflow: hidden; --k: 1; --p: 1; --f: 1 }
+.slide { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; visibility: hidden }
+.slide.on { visibility: visible }
+.in, .column { display: flex; flex-direction: column; align-items: center; gap: inherit; min-width: 0 }
+.in { width: 100%; max-height: 100% }
+.columns { display: flex; row-gap: inherit; align-items: center; justify-content: center; width: 100%; --w: 1000px }
+.c-rest { flex: 1 1 0 } .c-own { flex: 0 1 auto; max-width: 62% }
+.p { flex: 0 0 auto; max-width: 100%; overflow-wrap: break-word }
+.p-keep, .p-steps { display: flex; flex-direction: column; align-items: center }
+figure, .film { line-height: 0; width: min(var(--w, 1740px), var(--h) * var(--r, 1.7778)) }
+figure img { display: block; width: calc(min(var(--w, 1740px), var(--h) * var(--s, 1) * var(--r)) * var(--f)); max-width: 100%; aspect-ratio: var(--r); margin: auto }
+figure img.plate { padding: 14px; border-radius: 12px; background: var(--plate); object-fit: contain }
+figure { width: auto; --h: 560px }
+.x-film { line-height: 1.3; height: calc(var(--h) * var(--f)); aspect-ratio: 16 / 9; max-width: 100%; display: flex; align-items: center; justify-content: center; border: 3px solid currentColor; cursor: pointer; padding: 40px }
+.x-film iframe { width: 100%; height: 100%; border: 0 }
+table { border-collapse: collapse; margin: auto } td { vertical-align: middle } tr[data-link] { cursor: pointer } tr[data-link] td:last-child::after { content: " \2197" }
+.p-equations, .p-working { display: flex; flex-direction: column; align-items: center } .x-beside { margin: 0 .5em }
+.x-kept { white-space: nowrap } .x-boxed { display: inline-block } .x-blank { border-bottom: .06em solid currentColor }
+.x-sign { width: 1em; height: 1em; margin-right: .3em; vertical-align: -.12em; fill: none; stroke: currentColor; stroke-width: 2; stroke-linejoin: round }
+.math-box { border: .05em solid; padding: .1em .2em }
+.math-strike-up { background: linear-gradient(to bottom right, transparent calc(50% - .04em), currentColor 0 calc(50% + .04em), transparent 0) }
+.math-strike-down { background: linear-gradient(to top right, transparent calc(50% - .04em), currentColor 0 calc(50% + .04em), transparent 0) }
+.math-strike-both { background: linear-gradient(to bottom right, transparent calc(50% - .04em), currentColor 0 calc(50% + .04em), transparent 0), linear-gradient(to top right, transparent calc(50% - .04em), currentColor 0 calc(50% + .04em), transparent 0) }
+.off { visibility: hidden !important }
+.dark .stage { display: none }
+.bar { position: fixed; left: 8px; top: 6px; font: 13px -apple-system, sans-serif; color: #999; opacity: .55; z-index: 9; user-select: none } .bar:hover { opacity: 1 }
+.bar button { all: unset; cursor: pointer; padding: 2px 6px }
+.said { display: none }
+.broken { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font: 44px -apple-system, sans-serif; color: #fff; background: #333 }
+@page { size: 1440pt 810pt; margin: 0 }
+/* A function's name stands a thin space from what is around it. */
+.x-before { margin-left: .17em } .x-after { margin-right: .17em }
+@media print {
+  html, body { height: auto; overflow: visible; background: none; -webkit-print-color-adjust: exact; print-color-adjust: exact }
+  .bar { display: none } .stage { position: static; transform: none !important; height: auto !important; overflow: visible; background: none !important }
+  .slide { position: relative; inset: auto; width: 1920px; height: 1080px; visibility: visible; break-after: page; break-inside: avoid; overflow: hidden; background: var(--behind); background-size: cover }
+  .slide.last { break-after: auto }
+  .said { display: block; width: 1920px; height: 1080px; padding: 90px; break-after: page; overflow: hidden; background: #fff; color: #111; font: 34px/1.4 -apple-system, sans-serif }
+  .said h2 { font-size: 40px; margin-bottom: 24px } .seen .said { display: none }
+}
+
+:root { --behind: linear-gradient(#fbfaf7, #fbfaf7); --plate: #1b2430 }
+.stage { background: var(--behind); background-size: cover; color: #1b2430; font-family: "Avenir Next", "Helvetica Neue", "Arial", -apple-system,sans-serif }
+.slide { padding: 76px 90px; gap: calc(32px * var(--p)); text-align: center; line-height: 1.24; text-wrap: pretty }
+.slide .p-big { font-size: max(30px, calc(168px * var(--k))); font-weight: 700; line-height: 1.06; letter-spacing: -.01em }
+.slide .p-under { font-size: max(30px, calc(64px * var(--k))); font-weight: 500; color: #0f5f73 }
+.slide .p-label { font-size: max(30px, calc(38px * var(--k))); font-weight: 700; color: #0f5f73 }
+.slide .p-heading { font-size: max(30px, calc(60px * var(--k))); font-weight: 700; color: #0f5f73 }
+.slide .p-scenario { font-size: max(30px, calc(48px * var(--k))); max-width: 1560px }
+.slide .p-figure { --h: 560px }
+.slide .p-ask { font-size: max(30px, calc(60px * var(--k))); font-weight: 600; color: #1f47b8; max-width: 1560px }
+.slide .p-choices { font-size: max(30px, calc(48px * var(--k))); text-align: left }
+.slide .p-time { font-size: max(30px, calc(36px * var(--k))); font-weight: 600; color: #566273; border: 3px solid #c9d0d8; border-radius: 40px; padding: 8px 28px }
+.slide .p-equations { font-size: max(30px, calc(54px * var(--k))); gap: calc(38px * var(--p)) }
+.slide .p-givens { font-size: max(30px, calc(42px * var(--k))); text-align: left }
+.slide .p-working { font-size: max(30px, calc(54px * var(--k))); gap: calc(30px * var(--p)) }
+.slide .p-result { font-size: max(30px, calc(68px * var(--k))); font-weight: 700; color: #1a6b3c }
+.slide .p-reason { font-size: max(30px, calc(46px * var(--k))); max-width: 1560px }
+.slide .p-keep { font-size: max(30px, calc(48px * var(--k))); gap: calc(14px * var(--p)) }
+.slide .p-rows { font-size: max(30px, calc(46px * var(--k))); text-align: left }
+.slide .p-steps { font-size: max(30px, calc(56px * var(--k))); text-align: left }
+.slide .p-last { font-size: max(30px, calc(44px * var(--k))); color: #566273; max-width: 1560px }
+.slide .p-film { --h: 560px; font-size: max(30px, calc(46px * var(--k))); color: #566273 }
+.slide .columns { column-gap: 70px }
+.slide .p-choices .x-cell { padding: calc(14px * var(--p)) calc(30px * var(--p)) }
+.slide .p-givens .x-cell { padding: calc(12px * var(--p)) calc(28px * var(--p)) }
+.slide .p-rows .x-cell { padding: calc(16px * var(--p)) calc(34px * var(--p)) }
+.slide .p-steps .x-cell { padding: calc(13px * var(--p)) calc(12px * var(--p)) }
+.k-worked .p-figure { --h: 480px }
+.k-prompt .p-ask { font-size: max(30px, calc(84px * var(--k))); max-width: 1500px }
+.slide .p-choices .x-letter { font-weight: 700; color: #0f5f73; padding-right: calc(4px * var(--p)) }
+.slide .p-givens .x-odd { background: #eef1f3 }
+.slide .p-working .x-boxed { border: 4px solid #1a6b3c; border-radius: 10px; padding: 12px 28px; color: #1a6b3c }
+.slide .p-keep .x-over { font-size: max(30px, calc(34px * var(--k))); font-weight: 700; color: #8a4b08 }
+.slide .p-keep .x-line { background: #fff3dc; border: 3px solid #8a4b08; border-radius: 12px; padding: 16px 40px; font-weight: 500 }
+.slide .p-rows .x-head { font-weight: 700; color: #0f5f73 }
+.slide .p-rows .x-first { font-weight: 600; color: #0f5f73 }
+.slide .p-rows .x-odd { background: #eef1f3 }
+.slide .p-steps .x-number { font-weight: 700; color: #0f5f73 }
+.slide .p-equations .x-boxed { border: 4px solid #1a6b3c; border-radius: 10px; padding: 12px 28px; color: #1a6b3c }
+</style></head>
+<body><div class="stage"><section class="slide k-words" data-kind="words" data-called="the segment &quot;opening&quot;" data-n="1"><div class="in"><div class="p p-big" data-part="big">Welcome</div><div class="p p-under" data-part="under">How rivers move land</div></div></section>
+<section class="slide k-question" data-kind="question" data-called="`review`, number 1, its question" data-n="2"><div class="in"><div class="columns"><div class="column c-rest"><div class="p p-label" data-part="label">From last time</div><div class="p p-scenario" data-part="scenario">A stream runs off a steep hill onto flat ground.</div><div class="p p-ask" data-part="ask">What happens to the sand it carries?</div><div class="p p-choices" data-part="choices"><table class=""><tbody class=""><tr class="x-odd"><td class="x-letter x-cell">A.</td><td class="x-cell">It settles where the water slows</td></tr><tr class="x-even"><td class="x-letter x-cell">B.</td><td class="x-cell">It floats away</td></tr><tr class="x-odd"><td class="x-letter x-cell">C.</td><td class="x-cell">It speeds up</td></tr></tbody></table></div></div><div class="column c-own"><div class="p p-time" data-part="time"><svg class="x-sign" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12M6 21h12M7 3c0 5 3 6 5 9 2-3 5-4 5-9M7 21c0-5 3-6 5-9 2 3 5 4 5 9"></path></svg>0:45</div></div></div></div></section><div class="said"><h2>2</h2><div class="x-note">Pour the jug down the tray</div><div class="x-note">Expected miss: C. Ask what the sand is resting on.</div></div>
+<section class="slide k-answer" data-kind="answer" data-called="`review`, number 1, its answer" data-n="3"><div class="in"><div class="p p-label" data-part="label">From last time</div><div class="p p-result" data-part="result">A: it settles where the water slows</div><div class="p p-reason" data-part="reason">Fast water lifts sand. Slow water cannot hold it.</div><div class="p p-keep" data-part="keep"><div class="x-over"><svg class="x-sign" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-5L16 4l4 4L9 19z M12 21h9"></path></svg>For your notes</div><div class="x-line">Slow water drops what it carries.</div></div></div></section><div class="said"><h2>3</h2><div class="x-note">Expected miss: C. Ask what the sand is resting on.</div></div>
+<section class="slide k-question" data-kind="question" data-called="`review`, number 2, its question" data-n="4"><div class="in"><div class="columns"><div class="column c-rest"><div class="p p-label" data-part="label">From last time</div><div class="p p-ask" data-part="ask">How fast is a stream that runs <span>12&nbsp;<span>m</span></span> in <span>8.0&nbsp;<span>s</span></span>?</div></div><div class="column c-own"><div class="p p-time" data-part="time"><svg class="x-sign" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12M6 21h12M7 3c0 5 3 6 5 9 2-3 5-4 5-9M7 21c0-5 3-6 5-9 2 3 5 4 5 9"></path></svg>1:30</div><div class="p p-equations" data-part="equations"><div class="x-line"><math xmlns="http://www.w3.org/1998/Math/MathML" class="math"><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>v</mi><mo>=</mo><mfrac><mi>d</mi><mi>t</mi></mfrac></mstyle></mrow></math></div><div class="x-line"><math xmlns="http://www.w3.org/1998/Math/MathML" class="math"><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>v</mi><mo>=</mo><mi>d</mi><mi>t</mi></mstyle></mrow></math></div></div></div></div></div></section>
+<section class="slide k-worked" data-kind="worked" data-called="`review`, number 2, its worked" data-n="5"><div class="in"><div class="p p-label" data-part="label">From last time</div><div class="columns"><div class="column c-own"><div class="p p-givens" data-part="givens"><table class=""><tbody class=""><tr class="x-odd"><td class="x-cell x-first"><math xmlns="http://www.w3.org/1998/Math/MathML" class="math"><mrow><mi>d</mi></mrow></math></td><td class="x-cell"><span>12&nbsp;<span>m</span></span></td></tr><tr class="x-even"><td class="x-cell x-first"><math xmlns="http://www.w3.org/1998/Math/MathML" class="math"><mrow><mi>t</mi></mrow></math></td><td class="x-cell"><span>8.0&nbsp;<span>s</span></span></td></tr></tbody></table></div></div><div class="column c-rest"><div class="p p-working" data-part="working"><div class="x-line"><math xmlns="http://www.w3.org/1998/Math/MathML" class="math"><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>v</mi><mo>=</mo><mfrac><mi>d</mi><mi>t</mi></mfrac></mstyle></mrow></math></div><div class="x-line"><span class=""><math xmlns="http://www.w3.org/1998/Math/MathML" class="math"><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>v</mi><mo>=</mo><mfrac><mn>12</mn><mn>8.0</mn></mfrac></mstyle></mrow></math></span></div><div class="x-line"><span class="x-boxed"><math xmlns="http://www.w3.org/1998/Math/MathML" class="math"><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>v</mi><mo>=</mo><mn>1.5</mn><mtext>&nbsp;</mtext><msup><mtext>m&nbsp;s</mtext><mrow><mo>−</mo><mn>1</mn></mrow></msup></mstyle></mrow></math></span></div></div></div></div></div></section>
+<section class="slide k-prompt" data-kind="prompt" data-called="the segment &quot;new_today&quot;" data-n="6"><div class="in"><div class="p p-label" data-part="label">Today’s question</div><div class="p p-ask" data-part="ask">Where does the land go when a river carries it away?</div></div></section>
+<section class="slide k-idea" data-kind="idea" data-called="`ideas`, number 1" data-n="7"><div class="in"><div class="p p-heading" data-part="heading">A bend grows on its outside</div><figure class="p p-figure" data-part="figure"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MDAgMjAwIj48cGF0aCBkPSJNMjAgMTYwIEMxMjAgMTYwIDEyMCA0MCAyMDAgNDAgUzI4MCAxNjAgMzgwIDE2MCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMmE1YmQ3IiBzdHJva2Utd2lkdGg9IjI0Ii8+PGNpcmNsZSBjeD0iMjAwIiBjeT0iNDAiIHI9IjkiIGZpbGw9IiNhMDNhMDAiLz48L3N2Zz4K" alt="A river bend, fast water on the outside" style="--r: 2;"></figure><div class="p p-keep" data-part="keep" data-at="1"><div class="x-over"><svg class="x-sign" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-5L16 4l4 4L9 19z M12 21h9"></path></svg>For your notes</div><div class="x-line">Outside of a bend: erosion. Inside: deposition.</div></div></div></section>
+<section class="slide k-idea" data-kind="idea" data-called="`ideas`, number 2" data-n="8"><div class="in"><div class="p p-heading" data-part="heading">Speed decides what moves</div><div class="columns"><div class="column c-own"><figure class="p p-figure" data-part="figure"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MDAgMjAwIj48cGF0aCBkPSJNMjAgMTYwIEMxMjAgMTYwIDEyMCA0MCAyMDAgNDAgUzI4MCAxNjAgMzgwIDE2MCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMmE1YmQ3IiBzdHJva2Utd2lkdGg9IjI0Ii8+PGNpcmNsZSBjeD0iMjAwIiBjeT0iNDAiIHI9IjkiIGZpbGw9IiNhMDNhMDAiLz48L3N2Zz4K" alt="A river bend" style="--r: 2;"></figure></div><div class="column c-rest"><div class="p p-reason" data-part="reason">At <span class="x-blank"><span class="x-hidden" data-at="1"><span>0.2&nbsp;<span>m s⁻¹</span></span></span></span> the stream moves <span class="x-mark" style="color: #b3400a;">sand</span>; at <span>2&nbsp;<span>m s⁻¹</span></span> it moves stones.</div></div></div></div></section>
+<section class="slide k-table" data-kind="table" data-called="`ideas`, number 3" data-n="9"><div class="in"><div class="p p-heading" data-part="heading">What a river carries</div><div class="p p-rows" data-part="rows"><table class=""><tbody class=""><tr class="x-head"><td class="x-cell"></td><td class="x-cell">size</td><td class="x-cell">moved by</td></tr><tr class="x-odd" data-link="https://example.org/clay"><td class="x-cell x-first">clay</td><td class="x-cell"><span>0.002&nbsp;<span><span>m</span>m</span></span></td><td class="x-cell">any flow</td></tr><tr class="x-even"><td class="x-cell x-first">sand</td><td class="x-cell"><span>0.5&nbsp;<span><span>m</span>m</span></span></td><td class="x-cell">a walk</td></tr><tr class="x-odd"><td class="x-cell x-first">pebbles</td><td class="x-cell"><span>30&nbsp;<span><span>m</span>m</span></span></td><td class="x-cell">a run</td></tr></tbody></table></div></div></section>
+<section class="slide k-table last" data-kind="table" data-called="the segment &quot;close&quot;" data-n="10"><div class="in"><div class="p p-heading" data-part="heading">What we learned</div><div class="p p-scenario" data-part="scenario">Where does the land go when a river carries it away?</div><div class="p p-result" data-part="result">It settles downstream, wherever the water slows.</div><div class="p p-rows" data-part="rows"><table class=""><tbody class=""><tr class="x-odd"><td class="x-cell x-first">erosion</td><td class="x-cell">land carried away</td></tr><tr class="x-even"><td class="x-cell x-first">deposition</td><td class="x-cell">land set down</td></tr></tbody></table></div><div class="p p-last" data-part="last">Read page 2 of the lesson.</div></div></section></div><div class="bar"><span class="count"></span><button name="notes">Notes</button><button name="full">Full screen</button><button name="print">Print</button></div><script type="application/json" id="board">{"wide":1920,"high":1080,"least":30,"large":24,"contrast":4.5,"contrast_large":3,"ground":"#fbfaf7","colors":{"ground":"#fbfaf7","words":"#1b2430","quiet":"#566273","label":"#0f5f73","ask":"#1f47b8","result":"#1a6b3c","keep":"#8a4b08","keep_ground":"#fff3dc","line":"#c9d0d8","stripe":"#eef1f3","first":"#b3400a","second":"#1f47b8","third":"#7a2ea0","fourth":"#4a6410","fifth":"#b0203a","mark":"#a03a00"},"inks":{"words.ask":"#1f47b8","words.big":"#1b2430","words.choices":"#1b2430","words.equations":"#1b2430","words.figure":"#1b2430","words.film":"#566273","words.givens":"#1b2430","words.heading":"#0f5f73","words.keep":"#1b2430","words.label":"#0f5f73","words.last":"#566273","words.reason":"#1b2430","words.result":"#1a6b3c","words.rows":"#1b2430","words.scenario":"#1b2430","words.steps":"#1b2430","words.time":"#566273","words.under":"#0f5f73","words.working":"#1b2430","question.ask":"#1f47b8","question.big":"#1b2430","question.choices":"#1b2430","question.equations":"#1b2430","question.figure":"#1b2430","question.film":"#566273","question.givens":"#1b2430","question.heading":"#0f5f73","question.keep":"#1b2430","question.label":"#0f5f73","question.last":"#566273","question.reason":"#1b2430","question.result":"#1a6b3c","question.rows":"#1b2430","question.scenario":"#1b2430","question.steps":"#1b2430","question.time":"#566273","question.under":"#0f5f73","question.working":"#1b2430","answer.ask":"#1f47b8","answer.big":"#1b2430","answer.choices":"#1b2430","answer.equations":"#1b2430","answer.figure":"#1b2430","answer.film":"#566273","answer.givens":"#1b2430","answer.heading":"#0f5f73","answer.keep":"#1b2430","answer.label":"#0f5f73","answer.last":"#566273","answer.reason":"#1b2430","answer.result":"#1a6b3c","answer.rows":"#1b2430","answer.scenario":"#1b2430","answer.steps":"#1b2430","answer.time":"#566273","answer.under":"#0f5f73","answer.working":"#1b2430","worked.ask":"#1f47b8","worked.big":"#1b2430","worked.choices":"#1b2430","worked.equations":"#1b2430","worked.figure":"#1b2430","worked.film":"#566273","worked.givens":"#1b2430","worked.heading":"#0f5f73","worked.keep":"#1b2430","worked.label":"#0f5f73","worked.last":"#566273","worked.reason":"#1b2430","worked.result":"#1a6b3c","worked.rows":"#1b2430","worked.scenario":"#1b2430","worked.steps":"#1b2430","worked.time":"#566273","worked.under":"#0f5f73","worked.working":"#1b2430","prompt.ask":"#1f47b8","prompt.big":"#1b2430","prompt.choices":"#1b2430","prompt.equations":"#1b2430","prompt.figure":"#1b2430","prompt.film":"#566273","prompt.givens":"#1b2430","prompt.heading":"#0f5f73","prompt.keep":"#1b2430","prompt.label":"#0f5f73","prompt.last":"#566273","prompt.reason":"#1b2430","prompt.result":"#1a6b3c","prompt.rows":"#1b2430","prompt.scenario":"#1b2430","prompt.steps":"#1b2430","prompt.time":"#566273","prompt.under":"#0f5f73","prompt.working":"#1b2430","idea.ask":"#1f47b8","idea.big":"#1b2430","idea.choices":"#1b2430","idea.equations":"#1b2430","idea.figure":"#1b2430","idea.film":"#566273","idea.givens":"#1b2430","idea.heading":"#0f5f73","idea.keep":"#1b2430","idea.label":"#0f5f73","idea.last":"#566273","idea.reason":"#1b2430","idea.result":"#1a6b3c","idea.rows":"#1b2430","idea.scenario":"#1b2430","idea.steps":"#1b2430","idea.time":"#566273","idea.under":"#0f5f73","idea.working":"#1b2430","table.ask":"#1f47b8","table.big":"#1b2430","table.choices":"#1b2430","table.equations":"#1b2430","table.figure":"#1b2430","table.film":"#566273","table.givens":"#1b2430","table.heading":"#0f5f73","table.keep":"#1b2430","table.label":"#0f5f73","table.last":"#566273","table.reason":"#1b2430","table.result":"#1a6b3c","table.rows":"#1b2430","table.scenario":"#1b2430","table.steps":"#1b2430","table.time":"#566273","table.under":"#0f5f73","table.working":"#1b2430"},"face":["Avenir Next"],"stand_ins":["ui-monospace,Menlo,monospace","-apple-system,sans-serif","\"Iowan Old Style\",\"Palatino\",Georgia,serif"],"picture":false,"words":{"notes":"Slides: notes","next":"Next:","end":"This is the last slide.","black":"The board is black.","broken":"This slide could not be drawn. Press → to continue.","wrong":"In this browser something does not fit, or cannot be read, on slide","button_notes":"Notes","button_full":"Full screen","button_print":"Print"},"slides":[{"cue":"","notes":[]},{"cue":"\u003cdiv class=\"x-note\">Pour the jug down the tray\u003c/div>","notes":["\u003cdiv class=\"x-note\">Expected miss: C. Ask what the sand is resting on.\u003c/div>"]},{"cue":"","notes":["\u003cdiv class=\"x-note\">Expected miss: C. Ask what the sand is resting on.\u003c/div>"]},{"cue":"","notes":[]},{"cue":"","notes":[]},{"cue":"","notes":[]},{"cue":"","notes":[]},{"cue":"","notes":[]},{"cue":"","notes":[]},{"cue":"","notes":[]}],"notes":"body { margin: 0; color: #1f2937 }\nhtml, body.notes { height: auto; overflow: auto; background: #ffffff; color: #1f2937 }\nbody.notes { padding: 20px 28px; font: 22px/1.45 -apple-system,sans-serif }\nbody.notes .cue { font-size: 40px; line-height: 1.2; font-weight: 700 }\nbody.notes .over { margin: 14px 0 6px; font-size: 15px; color: #475569 }\nbody.notes .next { position: relative; width: 640px; height: 360px; overflow: hidden; cursor: pointer; border: 1px solid #cbd5e1 }\nbody.notes .stage { width: 1920px; height: 1080px; transform: scale(.33334) }\nbody.notes .crib { margin-top: 18px; max-width: 46em }\nbody.notes .x-note { margin: 0 0 10px }\nbody.notes .wrong { margin-top: 10px; font-size: 16px; color: #475569 }"}</script>
+<script>// The board: what moves a deck's slides, makes them fit, and shows the teacher's notes. One program for every teacher,
+// carried inside each deck. It knows nothing of an order of class, a color, or a size: a look gives those
+// (slides/look.js), and what it must be told comes in the deck's own `board` record.
+//
+// One press forward shows the next piece of a slide, then the next slide; one press back undoes it. A remote is a
+// keyboard to a computer. The place stands in the page's address, so a reload comes back to it, and a deck that got
+// shorter opens on its last slide.
+// The notes window asks the board where it is, a few times a second, and tells it what was pressed there, so the two
+// never disagree.
+// What does not fit, or cannot be read, is found here, by measuring what the browser drew (`faults`): when the deck is
+// built (slides/see.js), and again each time it opens, in the browser the room uses.
+// On a website a deck that was published again takes this one's place by itself (`changed`), in the page as it stands: a
+// page loaded again would drop out of the full screen and lose the notes window.
+(function () {
+  'use strict';
+  var held = window.slidesHeld || {}, gone = new AbortController(), until = { signal: gone.signal };
+  delete window.slidesHeld;
+  var given = JSON.parse(document.getElementById('board').textContent), say = given.words;
+  var all = function (q, of) { return Array.prototype.slice.call((of || document).querySelectorAll(q)); };
+  var stage = document.querySelector('.stage'), slides = all('.slide'), at = 0, step = 0, notes = held.notes || null, found = null;
+  // A slide that cannot be drawn says so and has no presses, and every other goes on.
+  var many = function (s) { try { return all('[data-at]', s).reduce(function (most, e) { return Math.max(most, Number(e.dataset.at)); }, 0); } catch (e) { return 0; } };
+
+  // ── where the board is ──────────────────────────────────────────────────────
+  var reveal = function (s, to) { all('[data-at]', s).forEach(function (e) { e.classList.toggle('off', Number(e.dataset.at) > to); }); };
+  var show = function (n, to) {
+    at = Math.max(0, Math.min(slides.length - 1, n)); step = Math.max(0, Math.min(many(slides[at]), to));
+    slides.forEach(function (s, i) { s.classList.toggle('on', i === at); });
+    try { reveal(slides[at], step); } catch (e) { broken(slides[at]); }
+    var count = document.querySelector('.count');
+    if (count) count.textContent = (at + 1) + ' / ' + slides.length;
+    try { history.replaceState(null, '', '#' + (at + 1) + '.' + step); } catch (e) { /* the place is only not kept over a reload */ }
+  };
+  var broken = function (s) { s.innerHTML = ''; s.appendChild(document.createElement('div')).className = 'broken'; s.firstChild.textContent = say.broken; };
+  var dark = function (on) { document.body.classList.toggle('dark', on); };
+  var isDark = function () { return document.body.classList.contains('dark'); };
+  // Behind a black screen a press only brings the slide back.
+  var lit = function (go) { return function () { if (isDark()) dark(false); else go(); }; };
+  var next = lit(function () { if (step < many(slides[at])) show(at, step + 1); else if (at < slides.length - 1) show(at + 1, 0); });
+  var back = lit(function () { if (step) show(at, step - 1); else if (at) show(at - 1, many(slides[at - 1])); });
+  var full = function () { if (document.fullscreenElement || document.webkitFullscreenElement) (document.exitFullscreen || document.webkitExitFullscreen).call(document); else { var e = document.documentElement; (e.requestFullscreen || e.webkitRequestFullscreen).call(e); } };
+  var keys = { ArrowRight: next, ArrowDown: next, PageDown: next, ' ': next, Enter: next, ArrowLeft: back, ArrowUp: back, PageUp: back, Backspace: back,
+    b: function () { dark(!isDark()); }, Home: lit(function () { show(0, 0); }), End: lit(function () { show(slides.length - 1, 0); }), n: function () { openNotes(); }, f: full };
+  keys['.'] = keys.b;
+  var press = function (e) {
+    if (e.metaKey || e.ctrlKey || e.altKey || /^(?:INPUT|TEXTAREA|SELECT)$/.test((e.target || {}).tagName || '')) return;
+    var does = keys[e.key] || keys[String(e.key).toLowerCase()];
+    if (does) { e.preventDefault(); does(); }
+  };
+  document.addEventListener('keydown', press, until);
+  document.addEventListener('click', function (e) {
+    if (e.target.closest('.bar')) return;
+    var row = e.target.closest('tr[data-link]'), film = e.target.closest('.x-film');
+    if (!isDark() && row) return window.open(row.dataset.link, '_blank', 'noopener');
+    if (!isDark() && film) return play(film);
+    next();
+  }, until);
+  // A film's site refuses to play in a plain file, so from one its own page opens.
+  var play = function (film) {
+    if (!/^http/.test(location.protocol)) return window.open(film.dataset.page, '_blank', 'noopener');
+    var frame = document.createElement('iframe');
+    frame.src = film.dataset.film; frame.allow = 'fullscreen; encrypted-media'; frame.referrerPolicy = 'strict-origin-when-cross-origin'; film.textContent = ''; film.appendChild(frame);
+  };
+
+  // ── the teacher's own screen ────────────────────────────────────────────────
+  var after = function () { return step < many(slides[at]) ? [at, step + 1] : at < slides.length - 1 ? [at + 1, 0] : null; };
+  var picture = function (n, to) { var s = slides[n].cloneNode(true); s.classList.add('on'); reveal(s, to); return s.outerHTML; };
+  var openNotes = function () {
+    notes = window.open('', 'slides-notes', 'width=1100,height=760');
+    if (!notes) return;
+    var d = notes.document;
+    d.open(); d.write('<!doctype html><html><head><meta charset="utf-8"><title></title></head><body></body></html>'); d.close();
+    d.title = say.notes;
+    all('style').forEach(function (s) { d.head.appendChild(d.importNode(s, true)); });
+    var own = d.createElement('style'); own.textContent = given.notes; d.head.appendChild(own);
+    d.body.className = 'notes'; d.body.innerHTML = '<p class="cue"></p><div class="over"></div><div class="next"><div class="stage"></div></div><p class="wrong"></p><div class="crib"></div>';
+    d.addEventListener('keydown', press);
+    d.querySelector('.next').addEventListener('click', function () { next(); follow(); });
+    was = null; follow(); notes.focus();
+  };
+  var was = null;
+  var follow = function () {
+    if (!notes || notes.closed) return;
+    var now = [at, step, isDark(), found && found.length].join();
+    if (now === was) return;
+    was = now;
+    var d = notes.document, to = after(), own = given.slides[at], put = function (q, html) { d.querySelector(q).innerHTML = html; };
+    put('.cue', own.cue || ''); put('.crib', own.notes.join('')); put('.next .stage', to ? picture(to[0], to[1]) : '');
+    d.querySelector('.over').textContent = (isDark() ? say.black + ' ' : '') + (to ? say.next : say.end) + '  ' + (at + 1) + ' / ' + slides.length;
+    d.querySelector('.wrong').textContent = found && found.length ? say.wrong + ' ' + found.map(function (f) { return f.slide; }).filter(function (n, i, l) { return l.indexOf(n) === i; }).join(', ') : '';
+  };
+  var following = setInterval(follow, 150);
+
+  // ── making a slide fit ──────────────────────────────────────────────────────
+  // One share, from 1 (as large as the look says) to 0, in four turns: a little off the figures, the space in a table's
+  // rows, a little off the words, all together, and then the figures and the words, down to the look's least size.
+  var size = function (s, t) {
+    var turn = function (from, to, most, least) { return least + (most - least) * Math.max(0, Math.min(1, (t - to) / (from - to))); };
+    s.style.setProperty('--f', t > 0.8 ? turn(1, 0.8, 1, 0.8) : turn(0.5, 0, 0.8, 0.35));
+    s.style.setProperty('--p', turn(0.8, 0.7, 1, 0.35)); s.style.setProperty('--k', t > 0.5 ? turn(0.7, 0.5, 1, 0.75) : turn(0.5, 0, 0.75, 0.35));
+  };
+  var box = function (e) { return e.getBoundingClientRect(); };
+  var room = function (s) { var b = box(s), k = b.width / given.wide, c = getComputedStyle(s), v = function (n) { return parseFloat(c[n]) * k; }; return { left: b.left + v('paddingLeft'), right: b.right - v('paddingRight'), top: b.top + v('paddingTop'), bottom: b.bottom - v('paddingBottom'), k: k }; };
+  /** What of a slide is past its edges, or past its own box. */
+  var spills = function (s) {
+    var r = room(s), one = r.k * 1.5, out = [];
+    all('.p', s).forEach(function (p) {
+      var b = box(p), inner = all('td, .x-line, math, img', p).filter(function (e) { return box(e).width; }).concat(p);
+      if (b.left < r.left - one || b.right > r.right + one || b.top < r.top - one || b.bottom > r.bottom + one) out.push([p, 'cut']);
+      else if (inner.some(function (e) { var i = box(e); return e.scrollWidth > e.clientWidth + 1 && e.clientWidth || e.scrollHeight > e.clientHeight + 1 && e.clientHeight && getComputedStyle(e).overflowY !== 'visible' || i.right > b.right + 2 * one || i.left < b.left - 2 * one; })) out.push([p, 'clipped']);
+    });
+    return out;
+  };
+  var crosses = function (s) {
+    var ps = all('.p', s).map(function (p) { return [p, box(p)]; }), out = [], k = room(s).k;
+    ps.forEach(function (a, i) { ps.slice(i + 1).forEach(function (b) { if (Math.min(a[1].right, b[1].right) - Math.max(a[1].left, b[1].left) > 2 * k && Math.min(a[1].bottom, b[1].bottom) - Math.max(a[1].top, b[1].top) > 2 * k) out.push([a[0], 'over', b[0].dataset.part]); }); });
+    return out;
+  };
+  var fits = function (s) { return !spills(s).length && !crosses(s).length; };
+  var share = function (s) {
+    var low = 0, high = 1;
+    size(s, 1);
+    if (fits(s)) return 1;
+    for (var i = 0; i < 8; i++) { var mid = (low + high) / 2; size(s, mid); if (fits(s)) low = mid; else high = mid; }
+    // What it was that stopped the slide being larger, for whoever writes it.
+    size(s, low + 0.01);
+    var stopped = spills(s).concat(crosses(s))[0];
+    if (stopped) s.dataset.stopped = stopped[0].dataset.part;
+    size(s, low);
+    return low;
+  };
+  var fit = function () {
+    var shares = slides.map(function (s) { try { return share(s); } catch (e) { broken(s); return 1; } });
+    // Slides that are each other with a piece changed are one size, so nothing moves from one to the next.
+    slides.forEach(function (s, i) { var like = s.dataset.like; if (like) slides.forEach(function (o, k) { if (o.dataset.like === like && shares[k] < shares[i]) shares[i] = shares[k]; }); });
+    slides.forEach(function (s, i) { size(s, shares[i]); s.dataset.share = Math.round(shares[i] * 100) / 100; });
+  };
+
+  // ── what is wrong with a slide ──────────────────────────────────────────────
+  var canvas = document.createElement('canvas').getContext('2d', { willReadFrequently: true });
+  /** Any color CSS can write, as [red, green, blue, alpha]. */
+  var rgba = function (css) { canvas.canvas.width = canvas.canvas.height = 1; canvas.clearRect(0, 0, 1, 1); canvas.fillStyle = css; canvas.fillRect(0, 0, 1, 1); var d = canvas.getImageData(0, 0, 1, 1).data; return [d[0], d[1], d[2], d[3] / 255]; };
+  var upon = function (top, under) { return [0, 1, 2].map(function (i) { return top[i] * top[3] + under[i] * (1 - top[3]); }).concat(1); };
+  var light = function (c) { var v = c.slice(0, 3).map(function (x) { x /= 255; return x <= 0.03928 ? x / 12.92 : Math.pow((x + 0.055) / 1.055, 2.4); }); return 0.2126 * v[0] + 0.7152 * v[1] + 0.0722 * v[2]; };
+  var stands = function (a, b) { var x = light(a), y = light(b); return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05); };
+  var grounds = [rgba(given.ground)];
+  /** The lightest and the darkest of what is drawn behind the slides: of a picture, of blocks as large as a letter; of a gradient, its own colors. */
+  var behind = function () {
+    var picture = given.picture && document.getElementById('behind'), css = getComputedStyle(stage).backgroundImage;
+    if (picture && picture.naturalWidth) {
+      // Blocks as large as a few letters: a star behind one letter takes nothing from a word.
+      var across = 480, down = 270, block = 15, sums = {};
+      canvas.canvas.width = across; canvas.canvas.height = down; canvas.drawImage(picture, 0, 0, across, down);
+      var d = canvas.getImageData(0, 0, across, down).data, list = [];
+      for (var i = 0; i < d.length; i += 4) { var n = Math.floor(i / 4 / across / block) * across + Math.floor(i / 4 % across / block), s = sums[n] = sums[n] || [0, 0, 0]; s[0] += d[i]; s[1] += d[i + 1]; s[2] += d[i + 2]; }
+      Object.keys(sums).forEach(function (n) { list.push(sums[n].map(function (v) { return v / block / block; }).concat(1)); });
+      list.sort(function (a, b) { return light(a) - light(b); }); grounds = [list[0], list[list.length - 1]];
+    } else (css.match(/rgba?\([^)]*\)/g) || []).forEach(function (c) { grounds.push(upon(rgba(c), rgba(given.ground))); });
+  };
+  // A drawing with nothing behind it was made for some ground. Where its lines would be lost on this look's, it is set on
+  // a plate of the color the look writes in, which is as far from the ground as the look goes.
+  var plates = function () {
+    var plate = rgba(given.colors.words);
+    all('figure img', stage).forEach(function (i) {
+      if (!i.naturalWidth) return;
+      canvas.canvas.width = 240; canvas.canvas.height = 135; canvas.clearRect(0, 0, 240, 135); canvas.drawImage(i, 0, 0, 240, 135);
+      var d = canvas.getImageData(0, 0, 240, 135).data, drawn = 0, clear = 0, lost = 0, lostOnPlate = 0;
+      for (var p = 0; p < d.length; p += 4) {
+        if (d[p + 3] < 20) { clear++; continue; }
+        if (d[p + 3] < 100) continue;
+        var c = [d[p], d[p + 1], d[p + 2], 1]; drawn++;
+        if (stands(c, grounds[0]) < 1.6) lost++;
+        if (stands(c, plate) < 1.6) lostOnPlate++;
+      }
+      if (clear > 0.1 * 240 * 135 && lost > 0.04 * drawn && lostOnPlate < lost / 2) i.classList.add('plate');
+    });
+  };
+  var under = function (e) { var over = []; for (var x = e; x && x !== stage; x = x.parentElement) { var c = getComputedStyle(x).backgroundColor, v = rgba(c); if (v[3] > 0) over.unshift(v); } return grounds.map(function (g) { return over.reduce(function (u, o) { return upon(o, u); }, g); }); };
+  /** Whether a typeface is on this computer: the same letters drawn in it, and in what stands in for it, are not one width. */
+  var has = function (face) {
+    var text = 'mmmwwwiiillWMQ@0789', wide = function (font) { canvas.font = given.least + 'px ' + font; return canvas.measureText(text).width; };
+    return given.stand_ins.some(function (f) { return Math.abs(wide('"' + face + '", ' + f) - wide(f)) > 0.5; });
+  };
+  var worded = function (p) { return all('*', p).concat(p).filter(function (e) { return !e.closest('math') && !e.closest('.x-hidden.off') && Array.prototype.some.call(e.childNodes, function (n) { return n.nodeType === 3 && n.data.trim(); }); }).concat(all('math', p)); };
+  /** Everything wrong with one slide as it stands: [{ slide, part, fault, more }]. A piece still to come is not hidden, and is measured where it will be. */
+  var wrong = function (s) {
+    var out = [], n = slides.indexOf(s) + 1, add = function (p, fault, more) { out.push({ slide: n, called: s.dataset.called, part: p.dataset.part || p, fault: fault, more: more || '' }); };
+    spills(s).concat(crosses(s)).forEach(function (f) { add(f[0], f[1], f[2]); });
+    all('.p', s).forEach(function (p) {
+      var b = box(p), c = getComputedStyle(p), clear = 1;
+      for (var x = p; x && x !== s; x = x.parentElement) clear *= Number(getComputedStyle(x).opacity);
+      if (b.width < 2 || b.height < 2 || c.display === 'none' || clear < 0.2 || c.visibility === 'hidden' && !p.closest('.off') && s.classList.contains('on')) return add(p, 'hidden');
+      all('img', p).forEach(function (i) { if (!i.naturalWidth) add(p, 'missing'); });
+      var said = {}, once = function (fault, more) { if (!said[fault]) { said[fault] = 1; add(p, fault, more); } }, meant = rgba(given.inks[s.dataset.kind + '.' + p.dataset.part] || given.colors.words);
+      // A part that a look zooms or scales is not the size its type says: what counts is what the class sees.
+      var drawn = p.offsetWidth ? b.width / p.offsetWidth / room(s).k : 1;
+      if (Math.abs(drawn - 1) < 0.03) drawn = 1;
+      worded(p).forEach(function (e) {
+        var c = getComputedStyle(e), type = parseFloat(c.fontSize) * drawn, color = rgba(c.color), need = type >= given.large ? given.contrast_large : given.contrast;
+        if (type < given.least - 0.5) once('small', Math.round(type) + ' under ' + given.least);
+        var least = Math.min.apply(null, under(e).map(function (g) { return stands(upon(color, g), g); }));
+        if (least < need) once('faint', Math.round(least * 10) / 10 + ':1 under ' + need + ':1');
+        if (!e.closest('[class*="x-"], math') && String(color) !== String(meant)) once('color');
+      });
+    });
+    return out;
+  };
+  var faults = function () {
+    var out = slides.reduce(function (list, s) { return list.concat(wrong(s)); }, []);
+    given.face.forEach(function (f) { if (!has(f)) out.push({ slide: 0, part: '', fault: 'typeface', more: f }); });
+    return out;
+  };
+
+  // ── opening ─────────────────────────────────────────────────────────────────
+  var scale = function () { var k = Math.min(innerWidth / given.wide, innerHeight / given.high) || 1; stage.style.transform = 'translate(' + (innerWidth - given.wide * k) / 2 + 'px,' + (innerHeight - given.high * k) / 2 + 'px) scale(' + k + ')'; };
+  /** What is no fault, and is worth a look: words much smaller than the look's own size, and a drawing set on a plate. */
+  var remarks = function () {
+    return slides.reduce(function (list, s, i) {
+      var add = function (part, fault, more) { list.push({ slide: i + 1, called: s.dataset.called, part: part, fault: fault, more: more }); }, k = Number(s.style.getPropertyValue('--k'));
+      // Past the first three turns of `size`, where the words give way with the figures.
+      if (Number(s.dataset.share) < 0.5) add(s.dataset.stopped || '', 'shrunk', Math.round(k * 100) + '%');
+      all('.plate', s).forEach(function (p) { add(p.closest('.p').dataset.part, 'plate', ''); });
+      return list;
+    }, []);
+  };
+  /** Every press as a slide of its own, one after another, for the Mac to print to a picture each. */
+  var spread = function () {
+    var made = [];
+    slides.forEach(function (s, n) { for (var to = 0; to <= many(s); to++) { var c = s.cloneNode(true); c.classList.add('on'); reveal(c, to); made.push(c); } });
+    document.documentElement.className = 'seen'; all('.said').concat(slides).forEach(function (e) { e.remove(); });
+    made.forEach(function (c, i) { c.classList.toggle('last', i === made.length - 1); stage.appendChild(c); });
+  };
+  /** What the Mac asks of a deck it opened with no window (slides/see.js): each part of the answer stands in the page's title until the next is asked for. */
+  var answer = function () {
+    var stops = slides.map(function (s) { return many(s) + 1; }), said = encodeURIComponent(JSON.stringify({ faults: faults(), remarks: remarks(), stops: stops })), long = 900;
+    spread();
+    var tell = function () { var n = Number(location.hash.split('=')[1] || 0); document.title = 'seen ' + n + '/' + Math.ceil(said.length / long) + ' ' + said.slice(n * long, (n + 1) * long); };
+    addEventListener('hashchange', tell); tell();
+  };
+  // ── a deck published again ──────────────────────────────────────────────────
+  // A site may hand out an old copy for some minutes, so what is put in this deck's place is only a copy that carries the
+  // new stamp. When nothing answers, the board carries on and asks again.
+  var fetched = function (url) { return fetch(url, { cache: 'reload' }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.text(); }); };
+  var changed = function () {
+    fetched('stamp.json?' + Date.now()).then(function (t) {
+      var stamp = JSON.parse(t).stamp;
+      if (stamp === given.stamp) return;
+      return fetched(location.pathname + '?' + stamp).then(function (html) {
+        var next = new DOMParser().parseFromString(html, 'text/html'), record = next.getElementById('board');
+        if (!record || JSON.parse(record.textContent).stamp !== stamp || gone.signal.aborted) return;
+        var was = isDark(), program = next.querySelector('body > script:not([type])');
+        gone.abort(); clearInterval(following); clearInterval(asking); program.remove();
+        window.slidesHeld = { notes: notes, dark: was };
+        document.title = next.title; document.head.innerHTML = next.head.innerHTML; document.body.innerHTML = next.body.innerHTML;
+        document.body.appendChild(document.createElement('script')).textContent = program.textContent;
+      });
+    }).catch(function () {});
+  };
+  var asking = given.stamp && /^http/.test(location.protocol) ? setInterval(changed, given.asks) : 0;
+
+  stage.style.width = given.wide + 'px'; stage.style.height = given.high + 'px';
+  addEventListener('resize', scale, until); scale();
+  var begin = function () {
+    behind(); plates(); fit();
+    if (/^#see/.test(location.hash)) return answer();
+    var place = /^#(\d+)(?:\.(\d+))?$/.exec(location.hash);
+    show(place ? place[1] - 1 : 0, place ? Number(place[2] || 0) : 0);
+    dark(!!held.dark);
+    setTimeout(function () { found = faults(); follow(); }, 0);
+  };
+  window.board = { next: next, back: back, show: show, faults: faults, place: function () { return [at, step, isDark()]; }, many: function () { return slides.map(many); } };
+  document.querySelector('.bar').addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) { ({ notes: openNotes, full: full, print: function () { print(); } })[b.name](); b.blur(); } });
+  // Every picture is ready, and held, before the first slide is shown.
+  var ready = all('img').map(function (i) { return i.decode ? i.decode().catch(function () {}) : null; });
+  var faces = document.fonts ? given.face.map(function (f) { return document.fonts.load(given.least + 'px "' + f + '"').catch(function () {}); }).concat(document.fonts.ready) : [];
+  Promise.all(ready.concat(faces)).then(begin);
+})();
+</script></body></html>
+<!-- two -->
