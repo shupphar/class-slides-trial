@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="780" height="300" viewBox="15 255 780 300" font-family="Helvetica, Arial, sans-serif">
+<line x1="30.0" y1="423.0" x2="320.0" y2="423.0" stroke="#c98a4b" stroke-width="6"/>
+<line x1="159.4" y1="424.0" x2="200.0" y2="424.0" stroke="#8fa3bb" stroke-width="16"/>
+<line x1="200.0" y1="420.0" x2="200.0" y2="295.0" stroke="#ffffff" stroke-width="10"/>
+<text x="153.7" y="470.0" font-size="42" text-anchor="middle" font-weight="normal" fill="#c3d0de">shadow</text>
+<text x="175.0" y="528.0" font-size="48" text-anchor="middle" font-weight="bold" fill="#ffffff">Day A</text>
+<line x1="360.0" y1="423.0" x2="780.0" y2="423.0" stroke="#c98a4b" stroke-width="6"/>
+<line x1="431.9" y1="424.0" x2="700.0" y2="424.0" stroke="#8fa3bb" stroke-width="16"/>
+<line x1="700.0" y1="420.0" x2="700.0" y2="295.0" stroke="#ffffff" stroke-width="10"/>
+<text x="566.0" y="470.0" font-size="42" text-anchor="middle" font-weight="normal" fill="#c3d0de">shadow</text>
+<text x="570.0" y="528.0" font-size="48" text-anchor="middle" font-weight="bold" fill="#ffffff">Day B</text>
+</svg>

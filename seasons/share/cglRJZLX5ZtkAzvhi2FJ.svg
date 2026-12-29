@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1150" height="590" viewBox="165 0 1150 590" font-family="Helvetica, Arial, sans-serif">
+<line x1="1290.0" y1="207.0" x2="744.7" y2="207.0" stroke="#ffd21f" stroke-width="5"/><polygon points="726.7,207.0 744.7,198.0 744.7,216.0" fill="#ffd21f"/><line x1="1290.0" y1="269.0" x2="764.6" y2="269.0" stroke="#ffd21f" stroke-width="5"/><polygon points="746.6,269.0 764.6,260.0 764.6,278.0" fill="#ffd21f"/><line x1="1290.0" y1="331.0" x2="764.6" y2="331.0" stroke="#ffd21f" stroke-width="5"/><polygon points="746.6,331.0 764.6,322.0 764.6,340.0" fill="#ffd21f"/><line x1="1290.0" y1="393.0" x2="744.7" y2="393.0" stroke="#ffd21f" stroke-width="5"/><polygon points="726.7,393.0 744.7,384.0 744.7,402.0" fill="#ffd21f"/>
+<circle cx="520" cy="300" r="205" fill="#bcd7ff"/><path d="M 332.0,218.3 A 205 205 0 0 1 708.0,381.7 Z" fill="#3d8bff"/><path d="M 520,95 A 205 205 0 0 0 520,505 Z" fill="#050b1a" fill-opacity="0.68"/><line x1="332.0" y1="218.3" x2="708.0" y2="381.7" stroke="#0b2a5c" stroke-width="4"/><circle cx="520" cy="300" r="205" fill="none" stroke="#ffffff" stroke-width="4"/><line x1="413.7" y1="544.4" x2="619.2" y2="71.7" stroke="#06122b" stroke-width="15"/><line x1="413.7" y1="544.4" x2="619.2" y2="71.7" stroke="#ffffff" stroke-width="7"/><polygon points="626.3,55.6 627.8,84.6 604.0,74.3" fill="#ffffff"/>
+<circle cx="714.4" cy="235.0" r="16" fill="#ff9f1a" stroke="#ffffff" stroke-width="4"/>
+<text x="744.4" y="249.0" font-size="42" text-anchor="start" font-weight="bold" fill="#ff9f1a">Chicago</text>
+<circle cx="630.1" cy="472.9" r="16" fill="#ff9f1a" stroke="#ffffff" stroke-width="4"/>
+<text x="660.1" y="486.9" font-size="42" text-anchor="start" font-weight="bold" fill="#ff9f1a">Sydney</text>
+<text x="652.3" y="77.6" font-size="42" text-anchor="start" font-weight="bold" fill="#ffffff">North Pole</text>
+<text x="387.7" y="554.4" font-size="42" text-anchor="end" font-weight="bold" fill="#ffffff">South Pole</text>
+<text x="1130.0" y="500.0" font-size="38" text-anchor="middle" font-weight="bold" fill="#ffd21f">sunlight, in June</text>
+</svg>

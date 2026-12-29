@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="610" viewBox="0 0 1400 610" font-family="Helvetica, Arial, sans-serif">
+<ellipse cx="700" cy="300" rx="500" ry="150" fill="none" stroke="#c3d0de" stroke-width="4"/>
+<polygon points="720.0,450.0 690.0,465.0 690.0,435.0" fill="#c3d0de"/>
+<polygon points="680.0,150.0 710.0,135.0 710.0,165.0" fill="#c3d0de"/>
+<circle cx="700" cy="300" r="62" fill="#ffd21f" stroke="#ff9f1a" stroke-width="4"/><text x="700.0" y="313.0" font-size="36" text-anchor="middle" font-weight="bold" fill="#1a1300">Sun</text>
+<text x="700.0" y="418.0" font-size="36" text-anchor="middle" font-weight="normal" fill="#c3d0de">path seen at a slant</text>
+<line x1="622.0" y1="268.0" x2="326.7" y2="268.0" stroke="#ffd21f" stroke-width="5"/><polygon points="308.7,268.0 326.7,259.0 326.7,277.0" fill="#ffd21f"/><line x1="622.0" y1="300.0" x2="332.0" y2="300.0" stroke="#ffd21f" stroke-width="5"/><polygon points="314.0,300.0 332.0,291.0 332.0,309.0" fill="#ffd21f"/><line x1="622.0" y1="332.0" x2="326.7" y2="332.0" stroke="#ffd21f" stroke-width="5"/><polygon points="308.7,332.0 326.7,323.0 326.7,341.0" fill="#ffd21f"/>
+<circle cx="200" cy="300" r="100" fill="#bcd7ff"/><path d="M 108.3,260.1 A 100 100 0 0 1 291.7,339.9 Z" fill="#3d8bff"/><line x1="108.3" y1="260.1" x2="291.7" y2="339.9" stroke="#0b2a5c" stroke-width="4"/><circle cx="200" cy="300" r="100" fill="none" stroke="#ffffff" stroke-width="4"/><line x1="147.4" y1="421.1" x2="245.6" y2="195.1" stroke="#06122b" stroke-width="15"/><line x1="147.4" y1="421.1" x2="245.6" y2="195.1" stroke="#ffffff" stroke-width="7"/><polygon points="252.6,178.9 254.2,208.0 230.3,197.6" fill="#ffffff"/><line x1="255.8" y1="171.6" x2="288.5" y2="96.4" stroke="#ffffff" stroke-width="3" stroke-dasharray="10 9"/>
+<text x="200.0" y="490.0" font-size="44" text-anchor="middle" font-weight="bold" fill="#ffffff">June</text>
+<text x="200.0" y="540.0" font-size="38" text-anchor="middle" font-weight="normal" fill="#ffffff">North Pole leans</text>
+<text x="200.0" y="586.0" font-size="38" text-anchor="middle" font-weight="normal" fill="#ffffff">toward the Sun</text>
+<line x1="778.0" y1="268.0" x2="1073.3" y2="268.0" stroke="#ffd21f" stroke-width="5"/><polygon points="1091.3,268.0 1073.3,277.0 1073.3,259.0" fill="#ffd21f"/><line x1="778.0" y1="300.0" x2="1068.0" y2="300.0" stroke="#ffd21f" stroke-width="5"/><polygon points="1086.0,300.0 1068.0,309.0 1068.0,291.0" fill="#ffd21f"/><line x1="778.0" y1="332.0" x2="1073.3" y2="332.0" stroke="#ffd21f" stroke-width="5"/><polygon points="1091.3,332.0 1073.3,341.0 1073.3,323.0" fill="#ffd21f"/>
+<circle cx="1200" cy="300" r="100" fill="#bcd7ff"/><path d="M 1108.3,260.1 A 100 100 0 0 1 1291.7,339.9 Z" fill="#3d8bff"/><line x1="1108.3" y1="260.1" x2="1291.7" y2="339.9" stroke="#0b2a5c" stroke-width="4"/><circle cx="1200" cy="300" r="100" fill="none" stroke="#ffffff" stroke-width="4"/><line x1="1147.4" y1="421.1" x2="1245.6" y2="195.1" stroke="#06122b" stroke-width="15"/><line x1="1147.4" y1="421.1" x2="1245.6" y2="195.1" stroke="#ffffff" stroke-width="7"/><polygon points="1252.6,178.9 1254.2,208.0 1230.3,197.6" fill="#ffffff"/><line x1="1255.8" y1="171.6" x2="1288.5" y2="96.4" stroke="#ffffff" stroke-width="3" stroke-dasharray="10 9"/>
+<text x="1200.0" y="490.0" font-size="44" text-anchor="middle" font-weight="bold" fill="#ffffff">December</text>
+<text x="1200.0" y="540.0" font-size="38" text-anchor="middle" font-weight="normal" fill="#ffffff">North Pole leans</text>
+<text x="1200.0" y="586.0" font-size="38" text-anchor="middle" font-weight="normal" fill="#ffffff">away from the Sun</text>
+<text x="310.5" y="72.0" font-size="36" text-anchor="start" font-weight="normal" fill="#c3d0de">toward the North Star</text>
+<text x="1268.5" y="72.0" font-size="36" text-anchor="end" font-weight="normal" fill="#c3d0de">toward the North Star</text>
+</svg>

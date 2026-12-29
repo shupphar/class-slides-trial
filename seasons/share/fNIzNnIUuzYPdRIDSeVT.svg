@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="660" viewBox="0 0 1400 660" font-family="Helvetica, Arial, sans-serif">
+<circle cx="700" cy="330" r="190" fill="#bcd7ff"/><path d="M 525.8,254.2 A 190 190 0 0 1 874.2,405.8 Z" fill="#3d8bff"/><line x1="525.8" y1="254.2" x2="874.2" y2="405.8" stroke="#0b2a5c" stroke-width="4"/><circle cx="700" cy="330" r="190" fill="none" stroke="#ffffff" stroke-width="4"/><line x1="592.4" y1="577.4" x2="800.6" y2="98.7" stroke="#06122b" stroke-width="15"/><line x1="592.4" y1="577.4" x2="800.6" y2="98.7" stroke="#ffffff" stroke-width="7"/><polygon points="807.6,82.6 809.1,111.6 785.3,101.2" fill="#ffffff"/>
+<text x="833.6" y="112.6" font-size="40" text-anchor="start" font-weight="bold" fill="#ffffff">North Pole</text>
+<text x="566.4" y="583.4" font-size="40" text-anchor="end" font-weight="bold" fill="#ffffff">South Pole</text>
+<text x="892.2" y="425.8" font-size="40" text-anchor="start" font-weight="bold" fill="#40e8ff">equator</text>
+<text x="460.0" y="240.0" font-size="40" text-anchor="end" font-weight="bold" fill="#7fb4ff">Northern Hemisphere</text>
+<text x="460.0" y="390.0" font-size="40" text-anchor="end" font-weight="bold" fill="#bcd7ff">Southern Hemisphere</text>
+</svg>

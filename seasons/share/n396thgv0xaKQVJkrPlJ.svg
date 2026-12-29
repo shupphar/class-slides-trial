@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="740" height="635" viewBox="405 0 740 635" font-family="Helvetica, Arial, sans-serif">
+<circle cx="700" cy="300" r="265" fill="#1b2b45" stroke="#c3d0de" stroke-width="4"/>
+<circle cx="700" cy="300" r="34" fill="#ff9f1a"/>
+<text x="700.0" y="380.0" font-size="34" text-anchor="middle" font-weight="normal" fill="#c3d0de">middle</text>
+<circle cx="700.0" cy="85.0" r="40" fill="#07101f" stroke="#ffffff" stroke-width="4"/>
+<line x1="700.0" y1="112.0" x2="700.0" y2="77.0" stroke="#40e8ff" stroke-width="7"/><polygon points="700.0,55.0 711.0,77.0 689.0,77.0" fill="#40e8ff"/>
+<polygon points="852.0,148.0 881.7,157.9 861.9,177.7" fill="#c3d0de"/>
+<circle cx="915.0" cy="300.0" r="40" fill="#07101f" stroke="#ffffff" stroke-width="4"/>
+<line x1="915.0" y1="327.0" x2="915.0" y2="292.0" stroke="#40e8ff" stroke-width="7"/><polygon points="915.0,270.0 926.0,292.0 904.0,292.0" fill="#40e8ff"/>
+<polygon points="852.0,452.0 842.1,481.7 822.3,461.9" fill="#c3d0de"/>
+<circle cx="700.0" cy="515.0" r="40" fill="#07101f" stroke="#ffffff" stroke-width="4"/>
+<line x1="700.0" y1="542.0" x2="700.0" y2="507.0" stroke="#40e8ff" stroke-width="7"/><polygon points="700.0,485.0 711.0,507.0 689.0,507.0" fill="#40e8ff"/>
+<polygon points="548.0,452.0 518.3,442.1 538.1,422.3" fill="#c3d0de"/>
+<circle cx="485.0" cy="300.0" r="40" fill="#07101f" stroke="#ffffff" stroke-width="4"/>
+<line x1="485.0" y1="327.0" x2="485.0" y2="292.0" stroke="#40e8ff" stroke-width="7"/><polygon points="485.0,270.0 496.0,292.0 474.0,292.0" fill="#40e8ff"/>
+<polygon points="548.0,148.0 557.9,118.3 577.7,138.1" fill="#c3d0de"/>
+<line x1="1060.0" y1="385.0" x2="1060.0" y2="243.0" stroke="#ffffff" stroke-width="7"/><polygon points="1060.0,215.0 1074.0,243.0 1046.0,243.0" fill="#ffffff"/>
+<text x="1060.0" y="195.0" font-size="40" text-anchor="middle" font-weight="bold" fill="#ffffff">north</text>
+<text x="700.0" y="615.0" font-size="36" text-anchor="middle" font-weight="normal" fill="#c3d0de">seen from above</text>
+</svg>

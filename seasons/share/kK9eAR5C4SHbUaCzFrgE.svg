@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1180" height="590" viewBox="60 0 1180 590" font-family="Helvetica, Arial, sans-serif">
+<line x1="110.0" y1="176.0" x2="674.8" y2="176.0" stroke="#ffd21f" stroke-width="5"/><polygon points="692.8,176.0 674.8,185.0 674.8,167.0" fill="#ffd21f"/><line x1="110.0" y1="238.0" x2="642.6" y2="238.0" stroke="#ffd21f" stroke-width="5"/><polygon points="660.6,238.0 642.6,247.0 642.6,229.0" fill="#ffd21f"/><line x1="110.0" y1="300.0" x2="633.0" y2="300.0" stroke="#ffd21f" stroke-width="5"/><polygon points="651.0,300.0 633.0,309.0 633.0,291.0" fill="#ffd21f"/><line x1="110.0" y1="362.0" x2="642.6" y2="362.0" stroke="#ffd21f" stroke-width="5"/><polygon points="660.6,362.0 642.6,371.0 642.6,353.0" fill="#ffd21f"/><line x1="110.0" y1="424.0" x2="674.8" y2="424.0" stroke="#ffd21f" stroke-width="5"/><polygon points="692.8,424.0 674.8,433.0 674.8,415.0" fill="#ffd21f"/>
+<circle cx="880" cy="300" r="205" fill="#bcd7ff"/><path d="M 692.0,218.3 A 205 205 0 0 1 1068.0,381.7 Z" fill="#3d8bff"/><path d="M 880,95 A 205 205 0 0 1 880,505 Z" fill="#050b1a" fill-opacity="0.68"/><line x1="692.0" y1="218.3" x2="1068.0" y2="381.7" stroke="#0b2a5c" stroke-width="4"/><circle cx="880" cy="300" r="205" fill="none" stroke="#ffffff" stroke-width="4"/><line x1="773.7" y1="544.4" x2="979.2" y2="71.7" stroke="#06122b" stroke-width="15"/><line x1="773.7" y1="544.4" x2="979.2" y2="71.7" stroke="#ffffff" stroke-width="7"/><polygon points="986.3,55.6 987.8,84.6 964.0,74.3" fill="#ffffff"/>
+<circle cx="795.0" cy="113.5" r="16" fill="#ff9f1a" stroke="#ffffff" stroke-width="4"/>
+<text x="765.0" y="119.5" font-size="42" text-anchor="end" font-weight="bold" fill="#ff9f1a">Chicago</text>
+<circle cx="678.4" cy="337.4" r="16" fill="#ff9f1a" stroke="#ffffff" stroke-width="4"/>
+<text x="648.4" y="343.4" font-size="42" text-anchor="end" font-weight="bold" fill="#ff9f1a">Sydney</text>
+<text x="1012.3" y="77.6" font-size="42" text-anchor="start" font-weight="bold" fill="#ffffff">North Pole</text>
+<text x="747.7" y="554.4" font-size="42" text-anchor="end" font-weight="bold" fill="#ffffff">South Pole</text>
+<text x="270.0" y="500.0" font-size="38" text-anchor="middle" font-weight="bold" fill="#ffd21f">sunlight, in December</text>
+</svg>

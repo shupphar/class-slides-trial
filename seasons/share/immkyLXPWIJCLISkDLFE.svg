@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1170" height="550" viewBox="90 0 1170 550" font-family="Helvetica, Arial, sans-serif">
+<rect x="470" y="332" width="340" height="188" fill="#22344f" stroke="#ffffff" stroke-width="4"/>
+<line x1="110.0" y1="523.0" x2="1240.0" y2="523.0" stroke="#c98a4b" stroke-width="6"/>
+<line x1="963.7" y1="19.9" x2="693.6" y2="145.8" stroke="#ffd21f" stroke-width="6"/><polygon points="677.3,153.4 689.8,137.6 697.4,154.0" fill="#ffd21f"/>
+<line x1="1014.9" y1="80.9" x2="744.9" y2="206.9" stroke="#ffd21f" stroke-width="6"/><polygon points="728.5,214.5 741.0,198.7 748.7,215.0" fill="#ffd21f"/>
+<line x1="1066.2" y1="142.0" x2="796.1" y2="267.9" stroke="#ffd21f" stroke-width="6"/><polygon points="779.8,275.6 792.3,259.8 799.9,276.1" fill="#ffd21f"/>
+<line x1="1117.4" y1="203.1" x2="847.4" y2="329.0" stroke="#ffd21f" stroke-width="6"/><polygon points="831.0,336.6 843.5,320.9 851.2,337.2" fill="#ffd21f"/>
+<line x1="640.0" y1="130.0" x2="845.0" y2="374.3" stroke="#ffffff" stroke-width="22"/>
+<line x1="640.0" y1="130.0" x2="435.0" y2="374.3" stroke="#ffffff" stroke-width="22"/>
+<text x="415.0" y="334.3" font-size="42" text-anchor="end" font-weight="bold" fill="#ffffff">north side</text>
+<text x="885.0" y="438.3" font-size="42" text-anchor="start" font-weight="bold" fill="#ffffff">south side</text>
+<text x="1040.0" y="292.0" font-size="40" text-anchor="start" font-weight="bold" fill="#ffd21f">noon Sun,</text>
+<text x="1040.0" y="340.0" font-size="40" text-anchor="start" font-weight="bold" fill="#ffd21f">25° up</text>
+<text x="415.0" y="384.3" font-size="36" text-anchor="end" font-weight="normal" fill="#c3d0de">in its own shade</text>
+<text x="885.0" y="486.3" font-size="36" text-anchor="start" font-weight="normal" fill="#ffd21f">nearly straight on</text>
+</svg>
