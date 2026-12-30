@@ -1,0 +1,897 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>The magnetic force on a moving charge and its circular path</title>
+<style>
+@font-face { font-family: "Inter"; font-weight: 400; src: url(../../share/RQL4PamYHfyy8LUaZSLi.otf) }
+@font-face { font-family: "Inter"; font-weight: 500; src: url(../../share/631RcdfhJ5yZvT6dCEha.otf) }
+@font-face { font-family: "Inter"; font-weight: 700; src: url(../../share/qKS5wCHuXzu4W5ytq9KX.otf) }
+/* The board's own style: how a slide is laid out and moved through. It names no color of a look and no size of type. */
+* { box-sizing: border-box; margin: 0; padding: 0 }
+html, body { height: 100%; overflow: hidden; background: #000 }
+.stage { position: absolute; transform-origin: 0 0; overflow: hidden; --k: 1; --p: 1; --f: 1 }
+.slide { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; visibility: hidden }
+.slide.on { visibility: visible }
+.in, .column { display: flex; flex-direction: column; align-items: center; gap: inherit; min-width: 0 }
+.in { width: 100%; max-height: 100% }
+.columns { display: flex; row-gap: inherit; align-items: center; justify-content: center; width: 100%; --w: var(--half) }
+.c-rest { flex: 1 1 0 } .c-own { flex: 0 1 auto; max-width: 62% }
+.p { flex: 0 0 auto; max-width: 100%; overflow-wrap: break-word }
+.p-keep, .p-steps { display: flex; flex-direction: column; align-items: center }
+figure, .film { line-height: 0; width: min(var(--w, var(--whole)), var(--h) * var(--r, 1.7778)) }
+figure img { display: block; width: calc(min(var(--w, var(--whole)), var(--h) * var(--s, 1) * var(--r)) * var(--f)); max-width: 100%; aspect-ratio: var(--r); margin: auto }
+figure img.plate { padding: 14px; border-radius: 12px; background: var(--plate); object-fit: contain }
+figure { width: auto; --h: 560px }
+.x-film { line-height: 1.3; height: calc(var(--h) * var(--f)); aspect-ratio: 16 / 9; max-width: 100%; display: flex; align-items: center; justify-content: center; border: 3px solid currentColor; cursor: pointer; padding: 40px }
+.x-film:has(iframe) { padding: 0; border: 0 }
+.x-film iframe { width: 100%; height: 100%; border: 0 }
+table { border-collapse: collapse; margin: auto } td { vertical-align: middle } tr[data-link] { cursor: pointer } tr[data-link] td:last-child::after { content: " \2197" }
+.p-equations, .p-working { display: flex; flex-direction: column; align-items: center } .x-beside { margin: 0 .5em }
+.x-kept { white-space: nowrap } .x-boxed { display: inline-block } .x-blank { border-bottom: .06em solid currentColor }
+.x-sign { width: 1em; height: 1em; margin-right: .3em; vertical-align: -.12em; fill: none; stroke: currentColor; stroke-width: 2; stroke-linejoin: round }
+.math-box { border: .05em solid; padding: .1em .2em }
+.math-strike-up { background: linear-gradient(to bottom right, transparent calc(50% - .04em), currentColor 0 calc(50% + .04em), transparent 0) }
+.math-strike-down { background: linear-gradient(to top right, transparent calc(50% - .04em), currentColor 0 calc(50% + .04em), transparent 0) }
+.math-strike-both { background: linear-gradient(to bottom right, transparent calc(50% - .04em), currentColor 0 calc(50% + .04em), transparent 0), linear-gradient(to top right, transparent calc(50% - .04em), currentColor 0 calc(50% + .04em), transparent 0) }
+.p-time { cursor: pointer; font-variant-numeric: tabular-nums } .p-time.done { outline: 6px solid currentColor; outline-offset: 6px }
+.p-tones { display: flex; justify-content: center; flex-wrap: wrap; gap: 24px } .x-tone { all: unset; cursor: pointer; border: 3px solid currentColor; border-radius: 99px; padding: 12px 34px; visibility: hidden } .teacher .on .p:not(.off) .x-tone { visibility: visible }
+.x-moments { display: flex; justify-content: center; flex-wrap: wrap; gap: 12px 24px; margin-top: 18px; font-size: var(--least); line-height: 1.2 } .x-moment { all: unset; cursor: pointer; border: 3px solid currentColor; border-radius: 99px; padding: 6px 28px }
+.x-tone[aria-pressed=true], .x-moment[aria-pressed=true] { background: var(--plate); color: var(--ground) } .x-tone.held::after { content: " " attr(data-held); font-size: .6em }
+.bell { position: absolute; left: 0; right: 0; bottom: 12px; text-align: center; font-size: 52px; line-height: 1; font-weight: 700; font-variant-numeric: tabular-nums; pointer-events: none }
+.p-pace { display: grid; justify-items: center; align-items: center; text-align: center; font-variant-numeric: tabular-nums } .p-pace > * { grid-area: 1 / 1; visibility: hidden }
+.teacher .on .waits > .x-waits, .teacher .on .runs > .x-runs, .teacher .on .over > .x-up { visibility: visible }
+.p-seats { width: 100% } .x-room { display: grid; gap: 6px 10px; width: 100%; line-height: 1.1 }
+.x-room::before { content: ""; grid-column: 1 / -1; grid-row: 1; align-self: start; height: 5px; margin-top: -14px; border-radius: 3px; background: currentColor; opacity: .5 }
+.x-seat, .x-empty { position: relative; display: flex; flex-direction: column; align-items: center; min-width: 0 } .x-empty { align-self: center; height: calc(90px * var(--f)); width: calc(90px * var(--f)); justify-self: center; border: 3px dashed currentColor; border-radius: 16px; opacity: .25 }
+.x-seat img, .x-face { width: calc(124px * var(--f)); height: calc(124px * var(--f)) } .x-face { display: flex; align-items: center; justify-content: center; border-radius: 50%; border: 4px solid currentColor; font-size: max(1em, calc(46px * var(--f))); line-height: 1 }
+/* Groups, and lists of names. */
+.p-shown_names { width: 100% } .x-groups { display: flex; flex-wrap: wrap; justify-content: center; row-gap: 34px; margin-top: 22px; line-height: 1.24 } .x-group { flex: 0 0 calc(100% / var(--across)); box-sizing: border-box; padding: 0 20px } .x-group .x-name { text-wrap: balance }
+.x-name { max-width: 100%; text-align: center } .x-seat .x-number { position: absolute; left: 4px; top: 0 } .x-says { align-self: center; text-align: center } .x-says .x-line { margin-top: 8px; line-height: 1.2 }
+.off { visibility: hidden !important }
+/* Calling on a student (slides/picker.js), over the slides and over a black board. */
+.classes { position: fixed; right: calc(14px + var(--beside, 0px)); bottom: 12px; z-index: 9; display: flex; gap: 6px }
+.classes button, .picker button, .asks button { all: unset; cursor: pointer; font: 15px -apple-system, sans-serif; color: #fff; padding: 7px 14px; border-radius: 99px; background: rgba(0, 0, 0, .62); box-shadow: 0 0 0 1px rgba(255, 255, 255, .22) }
+.classes button { opacity: .55 } .classes button:hover, .classes button:focus-visible { opacity: 1 } .picker button:hover, .picker button:focus-visible, .asks button:focus-visible { background: rgba(255, 255, 255, .25) }
+.picker, .asks { position: fixed; inset: 0; z-index: 20; overflow: hidden; color: #fff; background: rgba(8, 12, 22, .96); font-family: -apple-system, sans-serif }
+.picker .of { position: absolute; top: 18px; left: 0; right: 0; text-align: center; font-size: 22px; z-index: 2 }
+.face { position: relative; container-type: size; overflow: visible } .face img { width: 100%; height: 100%; object-fit: contain; display: block }
+.face b { background: hsl(var(--hue), 52%, 34%); display: flex; width: 80%; height: 80%; margin: 10%; align-items: center; justify-content: center; border-radius: 50%; color: #fff; font-size: 32cqw; font-weight: 700 }
+.hat { position: absolute; left: 29cqw; width: 42cqw; bottom: 71cqh; transform-origin: 50% 100% } .hat.on-initials { bottom: 82cqh } .hat svg { display: block; width: 100%; overflow: visible }
+.picker > .face { position: absolute; left: 0; top: 0; will-change: transform } .picker .chosen { z-index: 1 }
+.picker .foot { position: absolute; left: 0; right: 0; top: 74%; text-align: center; z-index: 2 } .picker .name { font-size: min(9vh, 7vw); line-height: 1.1; font-weight: 700; min-height: 1.1em; margin-bottom: 2vh } .picker .foot button { margin: 0 6px; font-size: 18px }
+.asks { display: flex; align-items: center; justify-content: center; font-size: 20px; line-height: 1.5 } .asks label { display: block; margin-bottom: 14px } .asks .code { display: block; width: 24em; max-width: 80vw; margin-top: 6px; padding: 8px 12px; font: 22px ui-monospace, monospace; -webkit-text-security: disc }
+.dark .stage, .dark .bar, .dark > button, html:has(> .dark) > .calculator { display: none }
+/* The buttons stand on a dark plate of their own, so they are seen on a light look and on a dark one. */
+/* They stand in one row in the space a look leaves above its words, and are drawn smaller where a window leaves less of it (board.js, `scale`). */
+.bar { position: fixed; left: 14px; top: 12px; z-index: 9; display: flex; align-items: center; gap: 6px; zoom: var(--bar, 1); user-select: none; color: #fff }
+.bar div, .count, body > button { background: rgba(0, 0, 0, .62); box-shadow: 0 0 0 1px rgba(255, 255, 255, .22) }
+.bar div { display: flex; border-radius: 10px; padding: 3px } .count { border-radius: 99px; padding: 3px 12px; font: 13px -apple-system, sans-serif; font-variant-numeric: tabular-nums }
+.bar button, body > button { all: unset; cursor: pointer; line-height: 0; color: #fff } .bar button { padding: 7px; border-radius: 8px }
+.bar button:hover, .bar [aria-pressed=true] { background: rgba(255, 255, 255, .25) } .bar button:focus-visible, body > button:focus-visible { outline: 2px solid #fff }
+.bar .x-sign, body > button .x-sign { width: 20px; height: 20px; margin: 0 }
+.is-small, :fullscreen .is-full { display: none } :fullscreen .is-small { display: inline }
+body > button { position: fixed; top: 50%; transform: translateY(-50%); z-index: 9; padding: 12px; border-radius: 99px; background: rgba(0, 0, 0, .62); box-shadow: 0 0 0 1px rgba(255, 255, 255, .22); opacity: 0; transition: opacity .3s }
+.moving > button, body > button:focus-visible { opacity: 1 }
+body > button[name=back] { left: 14px } .first > button[name=back] { visibility: hidden } body > button[name=next] { right: calc(14px + var(--beside, 0px)) }
+.calculator { position: fixed; top: 0; bottom: 0; right: 0; z-index: 10; background: #000; border-left: 1px solid #444; transition: transform .3s ease-out }
+.calculator[inert] { transform: translateX(100%) } .calculator iframe { width: 100%; height: 100%; border: 0 }
+.said, .seen .bell, .seen .classes { display: none }
+.broken { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font: 44px -apple-system, sans-serif; color: #fff; background: #333 }
+@page { size: 1440pt 810pt; margin: 0 }
+/* A function's name stands a thin space from what is around it. */
+.x-before { margin-left: .17em } .x-after { margin-right: .17em }
+@media print {
+  html, body { height: auto; overflow: visible; background: none; -webkit-print-color-adjust: exact; print-color-adjust: exact }
+  .bar, body > button, .calculator, .bell, .classes, .picker, .asks { display: none } .stage { position: static; transform: none !important; height: auto !important; overflow: visible; background: none !important }
+  .slide { position: relative; inset: auto; width: 1920px; height: 1080px; visibility: visible; break-after: page; break-inside: avoid; overflow: hidden; background: var(--behind); background-size: cover }
+  .slide.last { break-after: auto }
+  .said { display: block; width: 1920px; height: 1080px; padding: 90px; break-after: page; overflow: hidden; background: #fff; color: #111; font: 34px/1.4 -apple-system, sans-serif }
+  .said h2 { font-size: 40px; margin-bottom: 24px } .seen .said, .seen .bell { display: none }
+}
+
+:root { --behind: url(../../share/I9NQrRgFb8K7Y1pAIHhG.jpg) center / cover, linear-gradient(#000000, #000000); --plate: #ffffff; --ground: #000000; --least: 22px; --whole: 1740px; --half: 1000px }
+.stage { background: var(--behind); background-size: cover; color: #ffffff; font-family: "Inter", "Helvetica Neue", -apple-system,sans-serif }
+.slide { padding: 80px; gap: calc(32px * var(--p)); text-align: center; line-height: 1.15; letter-spacing: -.01em; font-weight: 500 }
+.slide .p-big { font-size: max(22px, calc(180px * var(--k))); font-weight: 700 }
+.slide .p-under { font-size: max(22px, calc(60px * var(--k))); font-weight: 700; color: #40e8ff }
+.slide .p-label { font-size: max(22px, calc(38px * var(--k))); font-weight: 700; color: #40e8ff }
+.slide .p-heading { font-size: max(22px, calc(52px * var(--k))); font-weight: 700; color: #40e8ff; padding-bottom: 20px }
+.slide .p-scenario { font-size: max(22px, calc(44px * var(--k))) }
+.slide .p-figure { --h: 760px }
+.slide .p-ask { font-size: max(22px, calc(52px * var(--k))); color: #ff4fd8 }
+.slide .p-choices { font-size: max(22px, calc(44px * var(--k))); text-align: left; font-weight: 400 }
+.slide .p-time { font-size: max(22px, calc(28px * var(--k))); border: 2px solid #ffffff33; border-radius: 40px; padding: 10px 24px }
+.slide .p-equations { font-size: max(22px, calc(56px * var(--k))); gap: calc(60px * var(--p)); font-weight: 400 }
+.slide .p-givens { font-size: max(22px, calc(34px * var(--k))); text-align: left }
+.slide .p-working { font-size: max(22px, calc(48px * var(--k))); gap: calc(40px * var(--p)) }
+.slide .p-result { font-size: max(22px, calc(64px * var(--k))); color: #39ff8f }
+.slide .p-reason { font-size: max(22px, calc(42px * var(--k))) }
+.slide .p-keep { font-size: max(22px, calc(48px * var(--k))); gap: calc(16px * var(--p)) }
+.slide .p-rows { font-size: max(22px, calc(44px * var(--k))); text-align: left; font-weight: 400 }
+.slide .p-steps { font-size: max(22px, calc(60px * var(--k))); text-align: left; gap: calc(26px * var(--p)); font-weight: 400 }
+.slide .p-last { font-size: max(22px, calc(40px * var(--k))); color: #9fb3c8 }
+.slide .p-film { --h: 760px; font-size: max(22px, calc(24px * var(--k))) }
+.slide .columns { column-gap: 40px }
+.slide .p-tones { font-size: max(22px, calc(36px * var(--k))); font-weight: 500; color: #ffffff }
+.slide .p-seats { font-size: max(22px, calc(32px * var(--k))); font-weight: 600 }
+.slide .p-pace { font-size: max(22px, calc(52px * var(--k))); font-weight: 600; color: #40e8ff }
+.slide .p-shown_names { font-size: max(22px, calc(52px * var(--k))); font-weight: 600 }
+.slide .p-choices .x-cell { padding: calc(14px * var(--p)) calc(32px * var(--p)) }
+.slide .p-givens .x-cell { padding: calc(14px * var(--p)) calc(24px * var(--p)) }
+.slide .p-rows .x-cell { padding: calc(18px * var(--p)) calc(32px * var(--p)) }
+.slide .p-steps .x-cell { padding: calc(13px * var(--p)) calc(12px * var(--p)) }
+.k-worked .p-figure { --h: 760px }
+.k-prompt .p-ask { font-size: max(22px, calc(72px * var(--k))); max-width: 1720px }
+.slide .p-choices .x-letter { color: #40e8ff }
+.slide .p-givens .x-odd { background: #ffffff21 }
+.slide .p-working .x-boxed { border: 3px solid; border-radius: 6px; padding: 12px 20px }
+.slide .p-keep .x-over { font-size: max(22px, calc(32px * var(--k))); font-weight: 700; color: #40e8ff }
+.slide .p-keep .x-line { border: 2px solid #40e8ff; border-radius: 8px; padding: 10px 29px; max-width: 1584px }
+.slide .p-rows .x-head { font-weight: 700 }
+.slide .p-rows .x-first {  }
+.slide .p-rows .x-odd { background: #ffffff21 }
+.slide .p-steps .x-number { display: none }
+.slide .p-equations .x-boxed { border: 3px solid; border-radius: 6px; padding: 12px 20px }
+.slide .p-seats .x-number { font-size: max(22px, calc(30px * var(--k))); color: #9fb3c8 }
+.slide .p-seats .x-called { font-size: max(22px, calc(40px * var(--k))); font-weight: 700; color: #40e8ff }
+.slide .p-pace .x-left { font-size: max(22px, calc(110px * var(--k))); font-weight: 700; color: #ffffff; line-height: 1.1 }
+.slide .p-pace .x-up { font-size: max(22px, calc(96px * var(--k))); font-weight: 700; color: #ff4fd8 }
+.slide .p-shown_names .x-number { font-size: max(22px, calc(40px * var(--k))); font-weight: 700; color: #40e8ff }
+.slide .p-shown_names .x-called { font-size: max(22px, calc(40px * var(--k))); font-weight: 700; color: #40e8ff }
+.slide .p-rows .x-tight { padding: calc(7px * var(--p)) calc(24px * var(--p)) }
+.slide .p-rows .x-lined { border-left: 2px solid #ffffff33 }
+.k-prompt .p-label { font-size: max(22px, calc(40px * var(--k))); padding-bottom: 16px }
+.k-closing .p-heading { font-size: max(22px, calc(60px * var(--k))) }
+.k-big_question .p-ask { font-size: max(22px, calc(64px * var(--k))) }
+.slide .p-choices .x-odd { background: #ffffff21 }
+.k-question .p-equations { font-size: max(22px, calc(48px * var(--k))); gap: calc(90px * var(--p)); padding-top: 40px }
+.slide .p-givens .x-first {  }
+.k-closing .p-scenario { font-size: max(22px, calc(40px * var(--k))) }
+.k-closing .p-result { font-size: max(22px, calc(44px * var(--k))) }
+.k-new_today .p-big { font-size: max(22px, calc(110px * var(--k))) }
+.k-question .p-figure { --h: 760px }
+.k-answer .p-figure { --h: 760px }
+.k-test_welcome .p-under { font-size: max(22px, calc(110px * var(--k))) }
+.k-test_welcome .p-steps { font-size: max(22px, calc(60px * var(--k))) }
+.k-test_rules .p-heading { font-size: max(22px, calc(56px * var(--k))) }
+.k-test_rules .p-steps { font-size: max(22px, calc(36px * var(--k))); gap: calc(14px * var(--p)) }
+.k-test_rules .p-label { font-size: max(22px, calc(36px * var(--k))); color: #ff4fd8; padding-bottom: 0 }
+.k-test_rules .p-ask { font-size: max(22px, calc(40px * var(--k))) }
+.k-idea .p-equations { font-size: max(22px, calc(64px * var(--k))) }
+</style></head>
+<body><div class="stage"><section class="slide k-words" data-kind="words" data-called="the segment &quot;welcome&quot;" data-n="1"><div class="in"><div class="p p-big" data-part="big">Welcome</div></div></section>
+<section class="slide k-prompt" data-kind="prompt" data-called="the segment &quot;partner&quot;, number 1" data-n="2"><div class="in"><div class="p p-label" data-part="label">TALK TO YOUR ELBOW PARTNER</div><div class="p p-ask" data-part="ask">What smell takes you straight back to a place?</div></div></section>
+<section class="slide k-question" data-kind="question" data-called="`review`, number 1, its question" data-n="3"><div class="in"><div class="columns"><div class="column c-rest"><div class="p p-scenario" data-part="scenario">An old oscilloscope steers its electrons between two charged plates.</div><figure class="p p-figure" data-part="figure"><img src="../../share/N4fFsymZwvCAU5rHk4Fp.svg" alt="Electrons go in between two plates of unknown sign. The target is at the top of a screen." style="--r: 3.132;"></figure><div class="p p-ask" data-part="ask">Which plate must be positive to hit the target?</div><div class="p p-choices" data-part="choices"><table class=""><tbody class=""><tr class="x-odd"><td class="x-letter x-cell">A.</td><td class="x-cell">The top plate</td></tr><tr class="x-even"><td class="x-letter x-cell">B.</td><td class="x-cell">The bottom plate</td></tr></tbody></table></div></div><div class="column c-own"><div class="p p-time" data-part="time"><svg class="x-sign" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12M6 21h12M7 3c0 5 3 6 5 9 2-3 5-4 5-9M7 21c0-5 3-6 5-9 2 3 5 4 5 9"></path></svg><span class="x-clock" data-seconds="45">0:45</span></div></div></div></div></section>
+<section class="slide k-answer" data-kind="answer" data-called="`review`, number 1, its answer" data-n="4"><div class="in"><figure class="p p-figure" data-part="figure"><img src="../../share/hRXgUNA0KkihtTE1gjsb.svg" alt="The top plate is positive. The electron is pushed up, curves, and then goes straight to the target." style="--r: 3.132;"></figure><div class="p p-result" data-part="result">The top plate</div><div class="p p-reason" data-part="reason">An electron is negative, so it is pushed toward the positive plate.</div></div></section>
+<section class="slide k-question" data-kind="question" data-called="`review`, number 2, its question" data-n="5"><div class="in"><div class="columns"><div class="column c-rest"><div class="p p-scenario" data-part="scenario">The potential difference across the plates is <span class="x-mark" style="color: #ff4fd8;">doubled</span>. The electrons come in at the same speed.</div><figure class="p p-figure" data-part="figure"><img src="../../share/6O6FkaUI9yzAAhq2KSlO.png" alt="An electron curves up between two plates. Its deflection is marked y." data-letters="0.04604" style="--r: 2.161;"></figure><div class="p p-ask" data-part="ask">What happens to the deflection <span class="x-kept"><math xmlns="http://www.w3.org/1998/Math/MathML" class="math"><mrow><mi>y</mi></mrow></math>?</span></div><div class="p p-choices" data-part="choices"><table class=""><tbody class=""><tr class="x-odd"><td class="x-letter x-cell">A.</td><td class="x-cell">It stays the same</td></tr><tr class="x-even"><td class="x-letter x-cell">B.</td><td class="x-cell">It doubles</td></tr><tr class="x-odd"><td class="x-letter x-cell">C.</td><td class="x-cell">It becomes four times as large</td></tr></tbody></table></div></div><div class="column c-own"><div class="p p-time" data-part="time"><svg class="x-sign" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12M6 21h12M7 3c0 5 3 6 5 9 2-3 5-4 5-9M7 21c0-5 3-6 5-9 2 3 5 4 5 9"></path></svg><span class="x-clock" data-seconds="60">1:00</span></div></div></div></div></section>
+<section class="slide k-answer" data-kind="answer" data-called="`review`, number 2, its answer" data-n="6"><div class="in"><figure class="p p-figure" data-part="figure"><img src="../../share/9wmywZmKdLApXpV1ceU9.png" alt="The electron now curves up twice as far, marked 2y." data-letters="0.03099" style="--r: 2.255; --s: 0.998;"></figure><div class="p p-result" data-part="result">It doubles</div><div class="p p-reason" data-part="reason">Twice the potential difference gives twice the force and twice the acceleration, for the same time.</div></div></section>
+<section class="slide k-question" data-kind="question" data-called="`review`, number 3, its question" data-n="7"><div class="in"><div class="columns"><div class="column c-rest"><div class="p p-scenario" data-part="scenario">An electron is let go at rest at the negative plate.</div><figure class="p p-figure" data-part="figure"><img src="../../share/y81ob8tugTCQg759dCdm.png" alt="An electron at rest at a negative plate on the left. The positive plate is 20 mm away, and the potential difference is 400 V." data-letters="0.0773" style="--r: 0.82;"></figure><div class="p p-ask" data-part="ask">What is its kinetic energy at the positive plate?</div></div><div class="column c-own"><div class="p p-time" data-part="time"><svg class="x-sign" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12M6 21h12M7 3c0 5 3 6 5 9 2-3 5-4 5-9M7 21c0-5 3-6 5-9 2 3 5 4 5 9"></path></svg><span class="x-clock" data-seconds="90">1:30</span></div><div class="p p-equations" data-part="equations"><div class="x-line"><math xmlns="http://www.w3.org/1998/Math/MathML" class="math"><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>E</mi><mo>=</mo><mstyle scriptlevel="0" displaystyle="true"><mfrac><mi>V</mi><mi>d</mi></mfrac></mstyle></mstyle></mrow></math></div><div class="x-line"><math xmlns="http://www.w3.org/1998/Math/MathML" class="math"><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>F</mi><mo>=</mo><mi>q</mi><mi>E</mi></mstyle></mrow></math></div><div class="x-line"><math xmlns="http://www.w3.org/1998/Math/MathML" class="math"><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>q</mi><mi>V</mi><mo>=</mo><mstyle scriptlevel="0" displaystyle="false"><mfrac><mn>1</mn><mn>2</mn></mfrac></mstyle><mi>m</mi><msup><mi>v</mi><mn>2</mn></msup></mstyle></mrow></math></div></div></div></div></div></section>
+<section class="slide k-worked" data-kind="worked" data-called="`review`, number 3, its worked" data-n="8"><div class="in"><div class="columns"><div class="column c-own"><figure class="p p-figure" data-part="figure"><img src="../../share/y81ob8tugTCQg759dCdm.png" alt="An electron at rest at a negative plate on the left. The positive plate is 20 mm away, and the potential difference is 400 V." data-letters="0.0773" style="--r: 0.82;"></figure></div><div class="column c-rest"><div class="p p-working" data-part="working"><div class="x-line"><math xmlns="http://www.w3.org/1998/Math/MathML" class="math"><mrow><mstyle scriptlevel="0" displaystyle="true"><msub><mi>E</mi><mtext>k</mtext></msub><mo>=</mo><mi>q</mi><mi>V</mi></mstyle></mrow></math></div><div class="x-line"><math xmlns="http://www.w3.org/1998/Math/MathML" class="math"><mrow><mstyle scriptlevel="0" displaystyle="true"><msub><mi>E</mi><mtext>k</mtext></msub><mo>=</mo><mo stretchy="false">(</mo><mn>1.60</mn><mo>×</mo><msup><mn>10</mn><mrow><mo>−</mo><mn>19</mn></mrow></msup><mtext>&nbsp;C</mtext><mo stretchy="false">)</mo><mo stretchy="false">(</mo><mn>400</mn><mtext>&nbsp;V</mtext><mo stretchy="false">)</mo></mstyle></mrow></math></div><div class="x-line"><span class="x-boxed" style="color: #39ff8f;"><math xmlns="http://www.w3.org/1998/Math/MathML" class="math"><mrow><mstyle scriptlevel="0" displaystyle="true"><msub><mi>E</mi><mtext>k</mtext></msub><mo>=</mo><mn>6.4</mn><mo>×</mo><msup><mn>10</mn><mrow><mo>−</mo><mn>17</mn></mrow></msup><mtext>&nbsp;J</mtext></mstyle></mrow></math></span></div></div></div></div><div class="p p-reason" data-part="reason">An electric field can start an electron from rest. Can a magnetic field?</div></div></section>
+<section class="slide k-new_today" data-kind="new_today" data-called="the segment &quot;new_today&quot;" data-n="9"><div class="in"><div class="p p-big" data-part="big">NEW TODAY</div><div class="p p-under" data-part="under">The magnetic force on a moving charge and its circular path</div></div></section>
+<section class="slide k-big_question" data-kind="big_question" data-called="the segment &quot;big_question&quot;" data-n="10"><div class="in"><div class="p p-heading" data-part="heading">BIG QUESTION</div><div class="p p-ask" data-part="ask">What does Earth’s magnetic field do to the fast charged particles that come from the Sun?</div></div></section>
+<section class="slide k-table" data-kind="table" data-called="the segment &quot;on_the_way&quot;" data-n="11"><div class="in"><div class="p p-heading" data-part="heading">ON THE WAY</div><div class="p p-rows" data-part="rows"><table class=""><tbody class=""><tr class="x-odd"><td class="x-cell x-first">The right-hand rule</td><td class="x-cell">Which way does a magnetic field push a charge that moves through it?</td></tr><tr class="x-even"><td class="x-cell x-first">The size of the magnetic force</td><td class="x-cell">What makes this push large, and when is there none?</td></tr><tr class="x-odd"><td class="x-cell x-first">The circular path</td><td class="x-cell">Where does a charge go when it is always pushed sideways?</td></tr></tbody></table></div></div></section>
+<section class="slide k-idea" data-kind="idea" data-called="`ideas`, number 1" data-n="12"><div class="in"><div class="p p-heading" data-part="heading">Magnetic field lines</div><figure class="p p-figure" data-part="figure"><img src="../../share/QizYMn6CCGLgLyTP2QkN.png" alt="A bar magnet with its field lines, which leave the north pole and come back to the south pole." data-letters="0.04356" style="--r: 1.504;"></figure><div class="p p-keep" data-part="keep"><div class="x-over"><svg class="x-sign" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-5L16 4l4 4L9 19z M12 21h9"></path></svg>IN YOUR NOTES</div><div class="x-line">Outside a magnet, the field points from north to south.</div></div></div></section>
+<section class="slide k-question" data-kind="question" data-called="`ideas`, number 2" data-n="13"><div class="in"><div class="columns"><div class="column c-rest"><div class="p p-scenario" data-part="scenario">You hold a charged balloon still, move it straight toward the magnet, and then move it sideways.</div><figure class="p p-figure" data-part="figure"><img src="../../share/LfNDGI0VJd0iFrdPOMbA.svg" alt="A magnet with its north face to the right and even field lines. Balloon 1 is held still, balloon 2 moves toward the magnet, balloon 3 moves sideways." style="--r: 3.101;"></figure><div class="p p-ask" data-part="ask">When does the magnetic field push on the charge?</div><div class="p p-choices" data-part="choices"><table class=""><tbody class=""><tr class="x-odd"><td class="x-letter x-cell">A.</td><td class="x-cell">In 1 only</td><td class="x-letter x-cell">B.</td><td class="x-cell">In 3 only</td></tr><tr class="x-even"><td class="x-letter x-cell">C.</td><td class="x-cell">In 2 and 3</td><td class="x-letter x-cell">D.</td><td class="x-cell">In 1, 2, and 3</td></tr></tbody></table></div></div><div class="column c-own"><div class="p p-time" data-part="time"><svg class="x-sign" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12M6 21h12M7 3c0 5 3 6 5 9 2-3 5-4 5-9M7 21c0-5 3-6 5-9 2 3 5 4 5 9"></path></svg><span class="x-clock" data-seconds="60">1:00</span></div></div></div></div></section>
+<section class="slide k-answer" data-kind="answer" data-called="`ideas`, number 3" data-n="14"><div class="in"><figure class="p p-figure" data-part="figure"><img src="../../share/CLXhcBBGzspmOW3GEtil.svg" alt="No force on balloon 1 or 2. A force on balloon 3." style="--r: 2.695;"></figure><div class="p p-result" data-part="result">In 3 only</div><div class="p p-reason" data-part="reason">Only the sideways motion goes across the field lines.</div></div></section>
+<section class="slide k-idea" data-kind="idea" data-called="`ideas`, number 4" data-n="15"><div class="in"><div class="p p-heading" data-part="heading">When a magnetic field pushes a charge</div><figure class="p p-figure" data-part="figure"><img src="../../share/YiY3rileI8aG12eEYYnm.svg" alt="A positive charge in a field: at rest, no force. Moving along the field, no force. Moving across the field, a force." style="--r: 2.917;"></figure><div class="p p-keep" data-part="keep"><div class="x-over"><svg class="x-sign" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-5L16 4l4 4L9 19z M12 21h9"></path></svg>IN YOUR NOTES</div><div class="x-line">A magnetic field pushes a charge only while the charge moves across the field lines.</div></div></div></section>
+<section class="slide k-idea" data-kind="idea" data-called="`ideas`, number 5" data-n="16"><div class="in"><div class="p p-heading" data-part="heading">Arrows into and out of the page</div><figure class="p p-figure" data-part="figure"><img src="../../share/m99HeLUQtcvLeGmtHDGO.svg" alt="An arrow that flies away from you, into the page, is drawn as a cross. An arrow that comes toward you is drawn as a dot." style="--r: 3.333;"></figure><div class="p p-keep" data-part="keep"><div class="x-over"><svg class="x-sign" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-5L16 4l4 4L9 19z M12 21h9"></path></svg>IN YOUR NOTES</div><div class="x-line">A cross is into the page. A dot is out of the page.</div></div></div></section>
+<section class="slide k-composed" data-kind="composed" data-called="`ideas`, number 6" data-n="17"><div class="in"><div class="p p-heading" data-part="heading">The right-hand rule</div><div class="columns"><div class="column c-rest"><figure class="p p-figure" data-part="figure"><img src="../../share/WudwQyqA8dQyLDzGjAZB.png" alt="A right hand. The index finger points left along the velocity, the middle finger out of the page along the field, and the thumb up along the force." data-letters="0.04807" style="--r: 1.396;"></figure></div><div class="column c-rest"><div class="p p-scenario" data-part="scenario">The force is at right angles to the velocity and to the field.</div><div class="p p-keep" data-part="keep"><div class="x-over"><svg class="x-sign" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-5L16 4l4 4L9 19z M12 21h9"></path></svg>IN YOUR NOTES</div><div class="x-line">Index finger: velocity</div><div class="x-line" data-at="1">Middle finger: field</div><div class="x-line" data-at="2">Thumb: force on a positive charge</div></div></div></div></div></section>
+<section class="slide k-question" data-kind="question" data-called="`ideas`, number 7" data-n="18"><div class="in"><div class="columns"><div class="column c-rest"><div class="p p-scenario" data-part="scenario">A proton moves to the left. The field is into the page.</div><figure class="p p-figure" data-part="figure"><img src="../../share/Y1pwpQ8GumUEOajzmSwk.png" alt="A proton in a field of crosses, with its velocity to the left." data-letters="0.04899" style="--r: 1.977;"></figure><div class="p p-ask" data-part="ask">Which way is the magnetic force?</div><div class="p p-choices" data-part="choices"><table class=""><tbody class=""><tr class="x-odd"><td class="x-letter x-cell">A.</td><td class="x-cell">Up the page</td><td class="x-letter x-cell">B.</td><td class="x-cell">Down the page</td></tr><tr class="x-even"><td class="x-letter x-cell">C.</td><td class="x-cell">Into the page</td><td class="x-letter x-cell">D.</td><td class="x-cell">Out of the page</td></tr></tbody></table></div></div><div class="column c-own"><div class="p p-time" data-part="time"><svg class="x-sign" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12M6 21h12M7 3c0 5 3 6 5 9 2-3 5-4 5-9M7 21c0-5 3-6 5-9 2 3 5 4 5 9"></path></svg><span class="x-clock" data-seconds="45">0:45</span></div></div></div></div></section>
+<section class="slide k-composed" data-kind="composed" data-called="`ideas`, number 8" data-n="19"><div class="in"><div class="columns"><div class="column c-rest"><figure class="p p-figure" data-part="figure"><img src="../../share/nVDrW8tL9IiO8X6d1lET.png" alt="The force on the proton is down the page." data-letters="0.04899" style="--r: 1.977;"></figure></div><div class="column c-rest"><figure class="p p-figure" data-part="figure"><img src="../../share/h01kp4tIT9gPipP5gLLc.png" alt="A right hand with the index finger to the left, the middle finger into the page, and the thumb down." data-letters="0.04674" style="--r: 1.839;"></figure></div></div><div class="p p-result" data-part="result">Down the page</div></div></section>
+<section class="slide k-question" data-kind="question" data-called="`ideas`, number 9" data-n="20"><div class="in"><div class="columns"><div class="column c-rest"><div class="p p-scenario" data-part="scenario">A proton moves down the page. The field points to the right.</div><figure class="p p-figure" data-part="figure"><img src="../../share/B3MjJvU6tJYCMe0IbFz3.png" alt="A proton in a field to the right, with its velocity down the page." data-letters="0.04714" style="--r: 1.948;"></figure><div class="p p-ask" data-part="ask">Which way is the magnetic force?</div><div class="p p-choices" data-part="choices"><table class=""><tbody class=""><tr class="x-odd"><td class="x-letter x-cell">A.</td><td class="x-cell">Up the page</td><td class="x-letter x-cell">B.</td><td class="x-cell">Down the page</td></tr><tr class="x-even"><td class="x-letter x-cell">C.</td><td class="x-cell">Into the page</td><td class="x-letter x-cell">D.</td><td class="x-cell">Out of the page</td></tr></tbody></table></div></div><div class="column c-own"><div class="p p-time" data-part="time"><svg class="x-sign" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12M6 21h12M7 3c0 5 3 6 5 9 2-3 5-4 5-9M7 21c0-5 3-6 5-9 2 3 5 4 5 9"></path></svg><span class="x-clock" data-seconds="60">1:00</span></div></div></div></div></section>
+<section class="slide k-composed" data-kind="composed" data-called="`ideas`, number 10" data-n="21"><div class="in"><div class="columns"><div class="column c-rest"><figure class="p p-figure" data-part="figure"><img src="../../share/WDqHuMjKXwBpd52n8UbN.png" alt="The force on the proton is a dot, out of the page." data-letters="0.04714" style="--r: 1.948;"></figure></div><div class="column c-rest"><figure class="p p-figure" data-part="figure"><img src="../../share/EqkrnWR2zu2oMYfHVKTZ.png" alt="A right hand with the index finger down, the middle finger to the right, and the thumb out of the page." data-letters="0.04685" style="--r: 1.672;"></figure></div></div><div class="p p-result" data-part="result">Out of the page</div></div></section>
+<section class="slide k-composed" data-kind="composed" data-called="`ideas`, number 11" data-n="22"><div class="in"><div class="p p-heading" data-part="heading">Positive and negative charges</div><div class="columns"><div class="column c-rest"><div class="p p-label" data-part="label">Proton</div><figure class="p p-figure" data-part="figure"><img src="../../share/1wFL3KIMsz9OsIJtUBPq.png" alt="The force on a proton that moves to the right in a field into the page is up the page." data-letters="0.04899" style="--r: 1.977;"></figure></div><div class="column c-rest"><div class="p p-label" data-part="label">Electron</div><figure class="p p-figure" data-part="figure"><img src="../../share/3JVX4aYYjYpLuIOAXiQJ.png" alt="The force on an electron with the same velocity in the same field is down the page." data-letters="0.04899" style="--r: 1.977;"></figure></div></div><div class="p p-keep" data-part="keep"><div class="x-over"><svg class="x-sign" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-5L16 4l4 4L9 19z M12 21h9"></path></svg>IN YOUR NOTES</div><div class="x-line">For a negative charge, take the opposite direction to the thumb.</div></div></div></section>
+<section class="slide k-question" data-kind="question" data-called="`ideas`, number 12" data-n="23"><div class="in"><div class="columns"><div class="column c-rest"><div class="p p-scenario" data-part="scenario">An electron moves down the page. The field is out of the page.</div><figure class="p p-figure" data-part="figure"><img src="../../share/q2qUxNcWakjyrG6YeHnT.png" alt="An electron in a field of dots, with its velocity down the page." data-letters="0.04934" style="--r: 1.946;"></figure><div class="p p-ask" data-part="ask">Which way is the magnetic force?</div><div class="p p-choices" data-part="choices"><table class=""><tbody class=""><tr class="x-odd"><td class="x-letter x-cell">A.</td><td class="x-cell">To the left</td><td class="x-letter x-cell">B.</td><td class="x-cell">To the right</td></tr><tr class="x-even"><td class="x-letter x-cell">C.</td><td class="x-cell">Up the page</td><td class="x-letter x-cell">D.</td><td class="x-cell">Into the page</td></tr></tbody></table></div></div><div class="column c-own"><div class="p p-time" data-part="time"><svg class="x-sign" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12M6 21h12M7 3c0 5 3 6 5 9 2-3 5-4 5-9M7 21c0-5 3-6 5-9 2 3 5 4 5 9"></path></svg><span class="x-clock" data-seconds="60">1:00</span></div></div></div></div></section>
+<section class="slide k-answer" data-kind="answer" data-called="`ideas`, number 13" data-n="24"><div class="in"><figure class="p p-figure" data-part="figure"><img src="../../share/qGw8BoyPvQ0oiwHEptDR.png" alt="The force on the electron is to the right." data-letters="0.03886" style="--r: 1.956; --s: 0.917;"></figure><div class="p p-result" data-part="result">To the right</div><div class="p p-reason" data-part="reason">The thumb points to the left. The electron is negative, so its force is the opposite way.</div></div></section>
+<section class="slide k-idea" data-kind="idea" data-called="`ideas`, number 14" data-n="25"><div class="in"><div class="p p-heading" data-part="heading">The part of the velocity across the field</div><figure class="p p-figure" data-part="figure"><img src="../../share/9VfHSK4anSI8wHzadwNt.svg" alt="A velocity v at an angle θ to the field B, split into a part along the field, which gives no force, and a part v sin θ across it." style="--r: 2.317;"></figure><div class="p p-keep" data-part="keep"><div class="x-over"><svg class="x-sign" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-5L16 4l4 4L9 19z M12 21h9"></path></svg>IN YOUR NOTES</div><div class="x-line">Only the part across the field, <span class="x-kept"><math xmlns="http://www.w3.org/1998/Math/MathML" class="math"><mrow><mi>v</mi><mtext>&nbsp;</mtext><mi class="x-before">sin</mi><mo class="x-after">⁡</mo><mtext>&nbsp;</mtext><mi>θ</mi></mrow></math>,</span> gives a force.</div><div class="x-line" data-at="1"><math xmlns="http://www.w3.org/1998/Math/MathML" class="math"><mrow><mi>θ</mi></mrow></math> is the angle between the velocity and the field.</div></div></div></section>
+<section class="slide k-idea" data-kind="idea" data-called="`ideas`, number 15" data-n="26"><div class="in"><div class="p p-heading" data-part="heading">The size of the magnetic force</div><div class="p p-rows" data-part="rows"><table class=""><tbody class=""><tr class="x-odd"><td class="x-cell x-first x-tight"><math xmlns="http://www.w3.org/1998/Math/MathML" class="math"><mrow><mi>F</mi></mrow></math></td><td class="x-cell x-tight">magnetic force</td><td class="x-cell x-tight">N</td></tr><tr class="x-even"><td class="x-cell x-first x-tight"><math xmlns="http://www.w3.org/1998/Math/MathML" class="math"><mrow><mi>q</mi></mrow></math></td><td class="x-cell x-tight">size of the charge</td><td class="x-cell x-tight">C</td></tr><tr class="x-odd"><td class="x-cell x-first x-tight"><math xmlns="http://www.w3.org/1998/Math/MathML" class="math"><mrow><mi>v</mi></mrow></math></td><td class="x-cell x-tight">speed</td><td class="x-cell x-tight">m s⁻¹</td></tr><tr class="x-even"><td class="x-cell x-first x-tight"><math xmlns="http://www.w3.org/1998/Math/MathML" class="math"><mrow><mi>B</mi></mrow></math></td><td class="x-cell x-tight">magnetic field strength</td><td class="x-cell x-tight">tesla, T</td></tr><tr class="x-odd"><td class="x-cell x-first x-tight"><math xmlns="http://www.w3.org/1998/Math/MathML" class="math"><mrow><mi>θ</mi></mrow></math></td><td class="x-cell x-tight">angle between velocity and field</td><td class="x-cell x-tight">°</td></tr></tbody></table></div><div class="p p-keep" data-part="keep"><div class="x-over"><svg class="x-sign" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-5L16 4l4 4L9 19z M12 21h9"></path></svg>IN YOUR NOTES</div><div class="x-line"><math xmlns="http://www.w3.org/1998/Math/MathML" class="math"><mrow><mi>F</mi><mo>=</mo><mi>q</mi><mi>v</mi><mi>B</mi><mtext>&nbsp;</mtext><mi class="x-before">sin</mi><mo class="x-after">⁡</mo><mtext>&nbsp;</mtext><mi>θ</mi></mrow></math></div><div class="x-line">In <span>1&nbsp;<span>T</span></span>, a charge of <span>1&nbsp;<span>C</span></span> crossing at right angles at <span>1&nbsp;<span>m s⁻¹</span></span> feels <span>1&nbsp;<span>N</span></span>.</div></div></div></section>
+<section class="slide k-idea" data-kind="idea" data-called="`ideas`, number 16" data-n="27"><div class="in"><div class="p p-heading" data-part="heading">How the force depends on the angle</div><figure class="p p-figure" data-part="figure"><img src="../../share/eqJg1eAwjaBIXJ4DoQoU.png" alt="The force against the angle is zero at 0°, half of qvB at 30°, greatest at 90°, where it is qvB, and zero again at 180°." data-letters="0.02942" style="--r: 2.131;"></figure><div class="p p-keep" data-part="keep"><div class="x-over"><svg class="x-sign" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-5L16 4l4 4L9 19z M12 21h9"></path></svg>IN YOUR NOTES</div><div class="x-line">At right angles to the field, <math xmlns="http://www.w3.org/1998/Math/MathML" class="math"><mrow><mi>sin</mi><mo class="x-after">⁡</mo><mtext>&nbsp;</mtext><mi>θ</mi><mo>=</mo><mn>1</mn></mrow></math> and <span class="x-kept"><math xmlns="http://www.w3.org/1998/Math/MathML" class="math"><mrow><mi>F</mi><mo>=</mo><mi>q</mi><mi>v</mi><mi>B</mi></mrow></math>.</span></div></div></div></section>
+<section class="slide k-question" data-kind="question" data-called="`ideas`, number 17" data-n="28"><div class="in"><div class="columns"><div class="column c-rest"><div class="p p-scenario" data-part="scenario">An alpha particle (<span class="x-kept"><math xmlns="http://www.w3.org/1998/Math/MathML" class="math"><mrow><mo>+</mo><mn>2</mn><mi>e</mi></mrow></math>)</span> crosses a field at right angles with speed <span class="x-kept"><math xmlns="http://www.w3.org/1998/Math/MathML" class="math"><mrow><mi>v</mi></mrow></math>.</span> A proton (<span class="x-kept"><math xmlns="http://www.w3.org/1998/Math/MathML" class="math"><mrow><mo>+</mo><mi>e</mi></mrow></math>)</span> crosses the same field at right angles with speed <span class="x-kept"><math xmlns="http://www.w3.org/1998/Math/MathML" class="math"><mrow><mn>2</mn><mi>v</mi></mrow></math>.</span></div><div class="p p-ask" data-part="ask">Which one feels the larger magnetic force?</div><div class="p p-choices" data-part="choices"><table class=""><tbody class=""><tr class="x-odd"><td class="x-letter x-cell">A.</td><td class="x-cell">The alpha particle</td></tr><tr class="x-even"><td class="x-letter x-cell">B.</td><td class="x-cell">The proton</td></tr><tr class="x-odd"><td class="x-letter x-cell">C.</td><td class="x-cell">The forces are the same size</td></tr></tbody></table></div></div><div class="column c-own"><div class="p p-time" data-part="time"><svg class="x-sign" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12M6 21h12M7 3c0 5 3 6 5 9 2-3 5-4 5-9M7 21c0-5 3-6 5-9 2 3 5 4 5 9"></path></svg><span class="x-clock" data-seconds="75">1:15</span></div><div class="p p-equations" data-part="equations"><div class="x-line"><math xmlns="http://www.w3.org/1998/Math/MathML" class="math"><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>F</mi><mo>=</mo><mi>q</mi><mi>E</mi></mstyle></mrow></math></div><div class="x-line"><math xmlns="http://www.w3.org/1998/Math/MathML" class="math"><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>F</mi><mo>=</mo><mi>q</mi><mi>v</mi><mi>B</mi><mtext>&nbsp;</mtext><mi class="x-before">sin</mi><mo class="x-after">⁡</mo><mtext>&nbsp;</mtext><mi>θ</mi></mstyle></mrow></math></div><div class="x-line"><math xmlns="http://www.w3.org/1998/Math/MathML" class="math"><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>F</mi><mo>=</mo><mi>m</mi><mi>a</mi></mstyle></mrow></math></div></div></div></div></div></section>
+<section class="slide k-answer" data-kind="answer" data-called="`ideas`, number 18" data-n="29"><div class="in"><div class="p p-rows" data-part="rows"><table class=""><tbody class=""><tr class="x-head"><td class="x-cell"></td><td class="x-cell">Alpha particle</td><td class="x-cell">Proton</td></tr><tr class="x-odd"><td class="x-cell x-first">Charge</td><td class="x-cell"><math xmlns="http://www.w3.org/1998/Math/MathML" class="math"><mrow><mn>2</mn><mi>e</mi></mrow></math></td><td class="x-cell"><math xmlns="http://www.w3.org/1998/Math/MathML" class="math"><mrow><mi>e</mi></mrow></math></td></tr><tr class="x-even"><td class="x-cell x-first">Speed</td><td class="x-cell"><math xmlns="http://www.w3.org/1998/Math/MathML" class="math"><mrow><mi>v</mi></mrow></math></td><td class="x-cell"><math xmlns="http://www.w3.org/1998/Math/MathML" class="math"><mrow><mn>2</mn><mi>v</mi></mrow></math></td></tr><tr class="x-odd"><td class="x-cell x-first">Force</td><td class="x-cell"><math xmlns="http://www.w3.org/1998/Math/MathML" class="math"><mrow><mo stretchy="false">(</mo><mn>2</mn><mi>e</mi><mo stretchy="false">)</mo><mi>v</mi><mi>B</mi></mrow></math></td><td class="x-cell"><math xmlns="http://www.w3.org/1998/Math/MathML" class="math"><mrow><mi>e</mi><mo stretchy="false">(</mo><mn>2</mn><mi>v</mi><mo stretchy="false">)</mo><mi>B</mi></mrow></math></td></tr></tbody></table></div><div class="p p-result" data-part="result">The forces are the same size</div><div class="p p-reason" data-part="reason">Twice the charge and half the speed give the same force.</div></div></section>
+<section class="slide k-question" data-kind="question" data-called="`ideas`, number 19" data-n="30"><div class="in"><div class="columns"><div class="column c-rest"><div class="p p-scenario" data-part="scenario">A proton from the Sun moves at <span class="x-kept"><math xmlns="http://www.w3.org/1998/Math/MathML" class="math"><mrow><mn>4.0</mn><mo>×</mo><msup><mn>10</mn><mn>5</mn></msup><mtext>&nbsp;</mtext><msup><mtext>m&nbsp;s</mtext><mrow><mo>−</mo><mn>1</mn></mrow></msup></mrow></math>,</span> at <span>30<span>°</span></span> to Earth’s field of <span class="x-kept"><math xmlns="http://www.w3.org/1998/Math/MathML" class="math"><mrow><mn>3.0</mn><mo>×</mo><msup><mn>10</mn><mrow><mo>−</mo><mn>5</mn></mrow></msup><mtext>&nbsp;T</mtext></mrow></math>.</span></div><figure class="p p-figure" data-part="figure"><img src="../../share/VbbzezSjxt1HHlYBavk6.png" alt="A proton in a field to the right, with its velocity at 30° to the field." data-letters="0.04714" style="--r: 1.948;"></figure><div class="p p-ask" data-part="ask">What is the size of the magnetic force on it?</div></div><div class="column c-own"><div class="p p-time" data-part="time"><svg class="x-sign" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12M6 21h12M7 3c0 5 3 6 5 9 2-3 5-4 5-9M7 21c0-5 3-6 5-9 2 3 5 4 5 9"></path></svg><span class="x-clock" data-seconds="150">2:30</span></div><div class="p p-equations" data-part="equations"><div class="x-line"><math xmlns="http://www.w3.org/1998/Math/MathML" class="math"><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>F</mi><mo>=</mo><mi>q</mi><mi>E</mi></mstyle></mrow></math></div><div class="x-line"><math xmlns="http://www.w3.org/1998/Math/MathML" class="math"><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>F</mi><mo>=</mo><mi>q</mi><mi>v</mi><mi>B</mi><mtext>&nbsp;</mtext><mi class="x-before">sin</mi><mo class="x-after">⁡</mo><mtext>&nbsp;</mtext><mi>θ</mi></mstyle></mrow></math></div><div class="x-line"><math xmlns="http://www.w3.org/1998/Math/MathML" class="math"><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>E</mi><mo>=</mo><mstyle scriptlevel="0" displaystyle="true"><mfrac><mi>V</mi><mi>d</mi></mfrac></mstyle></mstyle></mrow></math></div></div></div></div></div></section>
+<section class="slide k-worked" data-kind="worked" data-called="`ideas`, number 20" data-n="31"><div class="in"><div class="columns"><div class="column c-own"><figure class="p p-figure" data-part="figure"><img src="../../share/QCmv1rlYBHSEdr8pkc7B.png" alt="The proton, with its velocity at 30° to the field and the force on it into the page." data-letters="0.04714" style="--r: 1.948;"></figure></div><div class="column c-rest"><div class="p p-working" data-part="working"><div class="x-line"><math xmlns="http://www.w3.org/1998/Math/MathML" class="math"><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>F</mi><mo>=</mo><mi>q</mi><mi>v</mi><mi>B</mi><mtext>&nbsp;</mtext><mi class="x-before">sin</mi><mo class="x-after">⁡</mo><mtext>&nbsp;</mtext><mi>θ</mi></mstyle></mrow></math></div><div class="x-line" data-at="1"><math xmlns="http://www.w3.org/1998/Math/MathML" class="math"><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>F</mi><mo>=</mo><mo stretchy="false">(</mo><mn>1.60</mn><mo>×</mo><msup><mn>10</mn><mrow><mo>−</mo><mn>19</mn></mrow></msup><mo stretchy="false">)</mo><mo stretchy="false">(</mo><mn>4.0</mn><mo>×</mo><msup><mn>10</mn><mn>5</mn></msup><mo stretchy="false">)</mo><mo stretchy="false">(</mo><mn>3.0</mn><mo>×</mo><msup><mn>10</mn><mrow><mo>−</mo><mn>5</mn></mrow></msup><mo stretchy="false">)</mo><mtext>&nbsp;</mtext><mi class="x-before">sin</mi><mo class="x-after">⁡</mo><mtext>&nbsp;</mtext><mn>30</mn><mi mathvariant="normal">°</mi></mstyle></mrow></math></div><div class="x-line" data-at="2"><span class="x-boxed" style="color: #39ff8f;"><math xmlns="http://www.w3.org/1998/Math/MathML" class="math"><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>F</mi><mo>=</mo><mn>9.6</mn><mo>×</mo><msup><mn>10</mn><mrow><mo>−</mo><mn>19</mn></mrow></msup><mtext>&nbsp;N</mtext></mstyle></mrow></math></span></div></div></div></div></div></section>
+<section class="slide k-question" data-kind="question" data-called="`ideas`, number 21" data-n="32"><div class="in"><div class="columns"><div class="column c-rest"><div class="p p-scenario" data-part="scenario">A proton moves to the right. You may point a magnetic field any way.</div><div class="p p-ask" data-part="ask">Can the magnetic field push the proton to the right?</div><div class="p p-choices" data-part="choices"><table class=""><tbody class=""><tr class="x-odd"><td class="x-letter x-cell">A.</td><td class="x-cell">Possible</td></tr><tr class="x-even"><td class="x-letter x-cell">B.</td><td class="x-cell">Not possible</td></tr></tbody></table></div></div><div class="column c-own"><div class="p p-time" data-part="time"><svg class="x-sign" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12M6 21h12M7 3c0 5 3 6 5 9 2-3 5-4 5-9M7 21c0-5 3-6 5-9 2 3 5 4 5 9"></path></svg><span class="x-clock" data-seconds="45">0:45</span></div></div></div></div></section>
+<section class="slide k-answer" data-kind="answer" data-called="`ideas`, number 22" data-n="33"><div class="in"><figure class="p p-figure" data-part="figure"><img src="../../share/n2d2LefanxBQlUmDtXhB.png" alt="The velocity of the proton is to the right, and the force on it is at right angles, up the page." data-letters="0.03858" style="--r: 1.948; --s: 0.928;"></figure><div class="p p-result" data-part="result">Not possible</div><div class="p p-reason" data-part="reason">The magnetic force is always at right angles to the velocity.</div></div></section>
+<section class="slide k-idea" data-kind="idea" data-called="`ideas`, number 23" data-n="34"><div class="in"><div class="p p-heading" data-part="heading">The magnetic force does no work</div><div class="p p-rows" data-part="rows"><table class=""><tbody class=""><tr class="x-head"><td class="x-cell">Changes</td><td class="x-cell x-lined">Stays the same</td></tr><tr class="x-odd"><td class="x-cell x-first">the direction of the velocity</td><td class="x-cell x-lined">the speed</td></tr><tr class="x-even"><td class="x-cell x-first"></td><td class="x-cell x-lined">the kinetic energy</td></tr></tbody></table></div><div class="p p-equations" data-part="equations"><div class="x-line"><math xmlns="http://www.w3.org/1998/Math/MathML" class="math"><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>W</mi><mo>=</mo><mi>F</mi><mi>s</mi><mi class="x-before">cos</mi><mo class="x-after">⁡</mo><mi>θ</mi><mo>=</mo><mi>F</mi><mi>s</mi><mi class="x-before">cos</mi><mo class="x-after">⁡</mo><mn>90</mn><mi mathvariant="normal">°</mi><mo>=</mo><mn>0</mn></mstyle></mrow></math></div></div><div class="p p-reason" data-part="reason">Here <math xmlns="http://www.w3.org/1998/Math/MathML" class="math"><mrow><mi>θ</mi></mrow></math> is the angle between the force and the motion.</div><div class="p p-keep" data-part="keep"><div class="x-over"><svg class="x-sign" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-5L16 4l4 4L9 19z M12 21h9"></path></svg>IN YOUR NOTES</div><div class="x-line">The magnetic force does no work on a charge. It changes the direction of the velocity, and never the speed.</div></div></div></section>
+<section class="slide k-idea" data-kind="idea" data-called="`ideas`, number 24" data-n="35"><div class="in"><div class="p p-heading" data-part="heading">The path is a circle, with the force toward the center</div><figure class="p p-figure" data-part="figure"><img src="../../share/zdunyU2UJaOI8qka53K2.png" alt="A positive charge goes counterclockwise around a circle in a field into the page. Its velocity is always along the circle, and the force on it always points to the center." data-letters="0.04056" style="--r: 1.556;"><div class="x-moments"><button class="x-moment" data-still="../../share/TC2YCpFacj6aRIJ8lC1g.png" aria-pressed="false">bottom</button><button class="x-moment" data-still="../../share/FfQRyRPFyvOSec9P0PAO.png" aria-pressed="false">right</button><button class="x-moment" data-still="../../share/bDM1Eloe7kCndey8gh4G.png" aria-pressed="false">top</button><button class="x-moment" data-still="../../share/1979Dwnt2qcihMoUWLJj.png" aria-pressed="false">left</button></div></figure><div class="p p-reason" data-part="reason">The force always has the same size and is always at right angles to the velocity.</div><div class="p p-keep" data-part="keep"><div class="x-over"><svg class="x-sign" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-5L16 4l4 4L9 19z M12 21h9"></path></svg>IN YOUR NOTES</div><div class="x-line">At right angles to a uniform field: a circle, at constant speed.</div></div></div></section>
+<section class="slide k-composed" data-kind="composed" data-called="`ideas`, number 25" data-n="36"><div class="in"><div class="p p-heading" data-part="heading">Which way around in a field into the page</div><div class="columns"><div class="column c-rest"><div class="p p-label" data-part="label">Positive: counterclockwise</div><figure class="p p-figure" data-part="figure"><img src="../../share/Wq1zF5YHeVA3awciva2k.png" alt="A positive charge moves up the page in a field into the page. The force is to the left, and it goes around counterclockwise." data-letters="0.04837" style="--r: 1.853;"></figure></div><div class="column c-rest"><div class="p p-label" data-part="label">Negative: clockwise</div><figure class="p p-figure" data-part="figure"><img src="../../share/2X6mUowaiw7AnC9sxeX1.png" alt="A negative charge moves up the page in the same field. The force is to the right, and it goes around clockwise." data-letters="0.04837" style="--r: 1.853;"></figure></div></div><div class="p p-keep" data-part="keep"><div class="x-over"><svg class="x-sign" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-5L16 4l4 4L9 19z M12 21h9"></path></svg>IN YOUR NOTES</div><div class="x-line">Use the hand at one point: the force points to the center.</div></div></div></section>
+<section class="slide k-question" data-kind="question" data-called="`ideas`, number 26" data-n="37"><div class="in"><div class="columns"><div class="column c-rest"><div class="p p-scenario" data-part="scenario">A positive ion moves down the page. The field is out of the page.</div><figure class="p p-figure" data-part="figure"><img src="../../share/3d8FTaP6Fa7AhMsO5Fq3.png" alt="A positive ion in a field of dots, with its velocity down the page." data-letters="0.04875" style="--r: 1.866;"></figure><div class="p p-ask" data-part="ask">Which way around does it go?</div><div class="p p-choices" data-part="choices"><table class=""><tbody class=""><tr class="x-odd"><td class="x-letter x-cell">A.</td><td class="x-cell">Clockwise</td></tr><tr class="x-even"><td class="x-letter x-cell">B.</td><td class="x-cell">Counterclockwise</td></tr></tbody></table></div></div><div class="column c-own"><div class="p p-time" data-part="time"><svg class="x-sign" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12M6 21h12M7 3c0 5 3 6 5 9 2-3 5-4 5-9M7 21c0-5 3-6 5-9 2 3 5 4 5 9"></path></svg><span class="x-clock" data-seconds="60">1:00</span></div></div></div></div></section>
+<section class="slide k-answer" data-kind="answer" data-called="`ideas`, number 27" data-n="38"><div class="in"><figure class="p p-figure" data-part="figure"><img src="../../share/2kVOPFWb2GC0zfZ4twdJ.png" alt="The force on the ion is to the left, toward the center. The ion is at the right of its circle and goes around clockwise." data-letters="0.04088" style="--r: 1.865; --s: 0.915;"></figure><div class="p p-result" data-part="result">Clockwise</div><div class="p p-reason" data-part="reason">The force is to the left, so the center is to the left of the ion.</div></div></section>
+<section class="slide k-idea" data-kind="idea" data-called="`ideas`, number 28" data-n="39"><div class="in"><div class="p p-heading" data-part="heading">Into a field and out again</div><figure class="p p-figure" data-part="figure"><img src="../../share/9aVvCzT02TAMCYb7PZXN.png" alt="A positive charge comes in along a straight line, bends up along part of a circle in the field, and leaves along a straight line." data-letters="0.04459" style="--r: 1.427;"></figure><div class="p p-keep" data-part="keep"><div class="x-over"><svg class="x-sign" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-5L16 4l4 4L9 19z M12 21h9"></path></svg>IN YOUR NOTES</div><div class="x-line">In the field: part of a circle. Outside: straight, at the same speed.</div></div></div></section>
+<section class="slide k-question" data-kind="question" data-called="`practice`, number 1, its question" data-n="40"><div class="in"><div class="columns"><div class="column c-rest"><div class="p p-scenario" data-part="scenario">An electron moves to the left. A magnetic field at right angles to its velocity pushes it down the page.</div><figure class="p p-figure" data-part="figure"><img src="../../share/l9E92V1z6cEIqiguDx6U.svg" alt="An electron with its velocity to the left and the force on it down the page." style="--r: 2.105;"></figure><div class="p p-ask" data-part="ask">Which way does the field point?</div><div class="p p-choices" data-part="choices"><table class=""><tbody class=""><tr class="x-odd"><td class="x-letter x-cell">A.</td><td class="x-cell">Into the page</td></tr><tr class="x-even"><td class="x-letter x-cell">B.</td><td class="x-cell">Out of the page</td></tr></tbody></table></div></div><div class="column c-own"><div class="p p-time" data-part="time"><svg class="x-sign" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12M6 21h12M7 3c0 5 3 6 5 9 2-3 5-4 5-9M7 21c0-5 3-6 5-9 2 3 5 4 5 9"></path></svg><span class="x-clock" data-seconds="75">1:15</span></div></div></div></div></section>
+<section class="slide k-answer" data-kind="answer" data-called="`practice`, number 1, its answer" data-n="41"><div class="in"><figure class="p p-figure" data-part="figure"><img src="../../share/TFhSRjL8ZJqh9glQxxi5.svg" alt="The same electron in a field of dots, out of the page." style="--r: 2.447; --s: 0.7;"></figure><div class="p p-result" data-part="result">Out of the page</div><div class="p p-reason" data-part="reason">A positive charge would be pushed up. Index finger left and thumb up put the middle finger out of the page.</div></div></section>
+<section class="slide k-question" data-kind="question" data-called="`practice`, number 2, its question" data-n="42"><div class="in"><div class="columns"><div class="column c-rest"><div class="p p-scenario" data-part="scenario">An electron hits a metal plate. The field is at right angles to the plate.</div><figure class="p p-figure" data-part="figure"><img src="../../share/pphTHSm6TnLiFhZGR9k0.svg" alt="An electron moves down to the right toward a level metal plate, at 40° to the plate. The field lines point straight down at the plate." style="--r: 1.722;"></figure><div class="p p-ask" data-part="ask">Which angle goes in <span class="x-kept"><math xmlns="http://www.w3.org/1998/Math/MathML" class="math"><mrow><mi>F</mi><mo>=</mo><mi>q</mi><mi>v</mi><mi>B</mi><mtext>&nbsp;</mtext><mi class="x-before">sin</mi><mo class="x-after">⁡</mo><mtext>&nbsp;</mtext><mi>θ</mi></mrow></math>?</span></div><div class="p p-choices" data-part="choices"><table class=""><tbody class=""><tr class="x-odd"><td class="x-letter x-cell">A.</td><td class="x-cell"><span>40<span>°</span></span></td><td class="x-letter x-cell">B.</td><td class="x-cell"><span>50<span>°</span></span></td></tr><tr class="x-even"><td class="x-letter x-cell">C.</td><td class="x-cell"><span>90<span>°</span></span></td><td class="x-letter x-cell">D.</td><td class="x-cell"><span>140<span>°</span></span></td></tr></tbody></table></div></div><div class="column c-own"><div class="p p-time" data-part="time"><svg class="x-sign" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12M6 21h12M7 3c0 5 3 6 5 9 2-3 5-4 5-9M7 21c0-5 3-6 5-9 2 3 5 4 5 9"></path></svg><span class="x-clock" data-seconds="60">1:00</span></div></div></div></div></section>
+<section class="slide k-answer" data-kind="answer" data-called="`practice`, number 2, its answer" data-n="43"><div class="in"><figure class="p p-figure" data-part="figure"><img src="../../share/MHXq3z4w7K9Tw6K6Pjfb.svg" alt="The same picture, with the angle between the velocity and the field marked as 50°." style="--r: 1.722;"></figure><div class="p p-result" data-part="result"><span>50<span>°</span></span></div><div class="p p-reason" data-part="reason">The angle <math xmlns="http://www.w3.org/1998/Math/MathML" class="math"><mrow><mi>θ</mi></mrow></math> is between the velocity and the field: <span>90<span>°</span></span> − <span>40<span>°</span></span>.</div></div></section>
+<section class="slide k-question" data-kind="question" data-called="`practice`, number 3, its question" data-n="44"><div class="in"><div class="columns"><div class="column c-rest"><div class="p p-scenario" data-part="scenario">An electron crosses a magnetic field at right angles.</div><figure class="p p-figure" data-part="figure"><img src="../../share/rI69frywznlPIl7cbrQX.png" alt="An electron moves to the right in a field of crosses. The force on it is down the page." data-letters="0.04669" style="--r: 2.051;"></figure><div class="p p-ask" data-part="ask">What is its speed?</div></div><div class="column c-own"><div class="p p-time" data-part="time"><svg class="x-sign" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12M6 21h12M7 3c0 5 3 6 5 9 2-3 5-4 5-9M7 21c0-5 3-6 5-9 2 3 5 4 5 9"></path></svg><span class="x-clock" data-seconds="150">2:30</span></div><div class="p p-equations" data-part="equations"><div class="x-line"><math xmlns="http://www.w3.org/1998/Math/MathML" class="math"><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>F</mi><mo>=</mo><mi>q</mi><mi>v</mi><mi>B</mi><mtext>&nbsp;</mtext><mi class="x-before">sin</mi><mo class="x-after">⁡</mo><mtext>&nbsp;</mtext><mi>θ</mi></mstyle></mrow></math></div><div class="x-line"><math xmlns="http://www.w3.org/1998/Math/MathML" class="math"><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>q</mi><mi>V</mi><mo>=</mo><mstyle scriptlevel="0" displaystyle="false"><mfrac><mn>1</mn><mn>2</mn></mfrac></mstyle><mi>m</mi><msup><mi>v</mi><mn>2</mn></msup></mstyle></mrow></math></div><div class="x-line"><math xmlns="http://www.w3.org/1998/Math/MathML" class="math"><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>F</mi><mo>=</mo><mi>q</mi><mi>E</mi></mstyle></mrow></math></div></div></div></div></div></section>
+<section class="slide k-worked" data-kind="worked" data-called="`practice`, number 3, its worked" data-n="45"><div class="in"><div class="columns"><div class="column c-own"><figure class="p p-figure" data-part="figure"><img src="../../share/rI69frywznlPIl7cbrQX.png" alt="An electron moves to the right in a field of crosses. The force on it is down the page." data-letters="0.04669" style="--r: 2.051;"></figure></div><div class="column c-rest"><div class="p p-working" data-part="working"><div class="x-line"><math xmlns="http://www.w3.org/1998/Math/MathML" class="math"><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>F</mi><mo>=</mo><mi>q</mi><mi>v</mi><mi>B</mi><mtext>&nbsp;</mtext><mi class="x-before">sin</mi><mo class="x-after">⁡</mo><mtext>&nbsp;</mtext><mn>90</mn><mi mathvariant="normal">°</mi><mo>=</mo><mi>q</mi><mi>v</mi><mi>B</mi></mstyle></mrow></math></div><div class="x-line"><math xmlns="http://www.w3.org/1998/Math/MathML" class="math"><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>v</mi><mo>=</mo><mstyle scriptlevel="0" displaystyle="true"><mfrac><mi>F</mi><mrow><mi>q</mi><mi>B</mi></mrow></mfrac></mstyle></mstyle></mrow></math></div><div class="x-line"><math xmlns="http://www.w3.org/1998/Math/MathML" class="math"><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>v</mi><mo>=</mo><mstyle scriptlevel="0" displaystyle="true"><mfrac><mrow><mn>9.6</mn><mo>×</mo><msup><mn>10</mn><mrow><mo>−</mo><mn>15</mn></mrow></msup></mrow><mrow><mo stretchy="false">(</mo><mn>1.60</mn><mo>×</mo><msup><mn>10</mn><mrow><mo>−</mo><mn>19</mn></mrow></msup><mo stretchy="false">)</mo><mo stretchy="false">(</mo><mn>12</mn><mo>×</mo><msup><mn>10</mn><mrow><mo>−</mo><mn>3</mn></mrow></msup><mo stretchy="false">)</mo></mrow></mfrac></mstyle></mstyle></mrow></math></div><div class="x-line"><span class="x-boxed" style="color: #39ff8f;"><math xmlns="http://www.w3.org/1998/Math/MathML" class="math"><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>v</mi><mo>=</mo><mn>5.0</mn><mo>×</mo><msup><mn>10</mn><mn>6</mn></msup><mtext>&nbsp;</mtext><msup><mtext>m&nbsp;s</mtext><mrow><mo>−</mo><mn>1</mn></mrow></msup></mstyle></mrow></math></span></div></div></div></div></div></section>
+<section class="slide k-question" data-kind="question" data-called="`practice`, number 4, its question" data-n="46"><div class="in"><div class="columns"><div class="column c-rest"><div class="p p-scenario" data-part="scenario">A proton goes once around a circle, a distance of <span class="x-kept"><math xmlns="http://www.w3.org/1998/Math/MathML" class="math"><mrow><mn>0.20</mn><mtext>&nbsp;m</mtext></mrow></math>.</span> The magnetic force on it is <math xmlns="http://www.w3.org/1998/Math/MathML" class="math"><mrow><mn>3.0</mn><mo>×</mo><msup><mn>10</mn><mrow><mo>−</mo><mn>15</mn></mrow></msup><mtext>&nbsp;N</mtext></mrow></math> all the way.</div><figure class="p p-figure" data-part="figure"><img src="../../share/GIpRDUlnBoaz87Zk2BWx.png" alt="A proton on a circle in a field into the page. The force on it points to the center." data-letters="0.04899" style="--r: 1.977;"></figure><div class="p p-ask" data-part="ask">How much work does the magnetic force do on it?</div><div class="p p-choices" data-part="choices"><table class=""><tbody class=""><tr class="x-odd"><td class="x-letter x-cell">A.</td><td class="x-cell"><math xmlns="http://www.w3.org/1998/Math/MathML" class="math"><mrow><mn>0</mn><mtext>&nbsp;J</mtext></mrow></math></td></tr><tr class="x-even"><td class="x-letter x-cell">B.</td><td class="x-cell"><math xmlns="http://www.w3.org/1998/Math/MathML" class="math"><mrow><mn>6.0</mn><mo>×</mo><msup><mn>10</mn><mrow><mo>−</mo><mn>16</mn></mrow></msup><mtext>&nbsp;J</mtext></mrow></math></td></tr><tr class="x-odd"><td class="x-letter x-cell">C.</td><td class="x-cell"><math xmlns="http://www.w3.org/1998/Math/MathML" class="math"><mrow><mn>1.5</mn><mo>×</mo><msup><mn>10</mn><mrow><mo>−</mo><mn>14</mn></mrow></msup><mtext>&nbsp;J</mtext></mrow></math></td></tr></tbody></table></div></div><div class="column c-own"><div class="p p-time" data-part="time"><svg class="x-sign" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12M6 21h12M7 3c0 5 3 6 5 9 2-3 5-4 5-9M7 21c0-5 3-6 5-9 2 3 5 4 5 9"></path></svg><span class="x-clock" data-seconds="60">1:00</span></div></div></div></div></section>
+<section class="slide k-answer" data-kind="answer" data-called="`practice`, number 4, its answer" data-n="47"><div class="in"><figure class="p p-figure" data-part="figure"><img src="../../share/bwqFc6h2h9nUyVb3ucMC.png" alt="A proton on a circle in a field into the page. The force on it points to the center." data-letters="0.03858" style="--r: 1.948; --s: 0.928;"></figure><div class="p p-result" data-part="result"><span>0&nbsp;<span>J</span></span></div><div class="p p-reason" data-part="reason">The force is at right angles to the motion at every point, so it does no work.</div></div></section>
+<section class="slide k-question" data-kind="question" data-called="`practice`, number 5, its question" data-n="48"><div class="in"><div class="columns"><div class="column c-rest"><div class="p p-scenario" data-part="scenario">An electron is let go from rest, first between two charged plates and then between the poles of a magnet.</div><div class="p p-ask" data-part="ask">What does it do in each?</div><div class="p p-choices" data-part="choices"><table class=""><tbody class=""><tr class="x-odd"><td class="x-letter x-cell">A.</td><td class="x-cell">It speeds up in both</td></tr><tr class="x-even"><td class="x-letter x-cell">B.</td><td class="x-cell">It speeds up between the plates and circles between the poles</td></tr><tr class="x-odd"><td class="x-letter x-cell">C.</td><td class="x-cell">It speeds up between the plates and stays at rest between the poles</td></tr></tbody></table></div></div><div class="column c-own"><div class="p p-time" data-part="time"><svg class="x-sign" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12M6 21h12M7 3c0 5 3 6 5 9 2-3 5-4 5-9M7 21c0-5 3-6 5-9 2 3 5 4 5 9"></path></svg><span class="x-clock" data-seconds="60">1:00</span></div></div></div></div></section>
+<section class="slide k-answer" data-kind="answer" data-called="`practice`, number 5, its answer" data-n="49"><div class="in"><div class="p p-rows" data-part="rows"><table class=""><tbody class=""><tr class="x-head"><td class="x-cell"></td><td class="x-cell">Between the plates</td><td class="x-cell">Between the poles</td></tr><tr class="x-odd"><td class="x-cell x-first">Force at rest</td><td class="x-cell"><math xmlns="http://www.w3.org/1998/Math/MathML" class="math"><mrow><mi>F</mi><mo>=</mo><mi>q</mi><mi>E</mi></mrow></math></td><td class="x-cell"><math xmlns="http://www.w3.org/1998/Math/MathML" class="math"><mrow><mi>F</mi><mo>=</mo><mi>q</mi><mi>v</mi><mi>B</mi><mtext>&nbsp;</mtext><mi class="x-before">sin</mi><mo class="x-after">⁡</mo><mtext>&nbsp;</mtext><mi>θ</mi><mo>=</mo><mn>0</mn></mrow></math></td></tr><tr class="x-even"><td class="x-cell x-first">Motion</td><td class="x-cell">speeds up toward the positive plate</td><td class="x-cell">stays at rest</td></tr></tbody></table></div><div class="p p-result" data-part="result">It speeds up only between the plates</div><div class="p p-reason" data-part="reason">A magnetic field pushes only a charge that is already moving.</div></div></section>
+<section class="slide k-closing last" data-kind="closing" data-called="the segment &quot;close&quot;" data-n="50"><div class="in"><div class="p p-heading" data-part="heading">WHAT WE ARE LEARNING</div><div class="p p-scenario" data-part="scenario">What does Earth’s magnetic field do to the fast charged particles that come from the Sun?</div><div class="p p-result" data-part="result">It bends the paths of those that cross its lines, and never changes their speed.</div><div class="p p-rows" data-part="rows"><table class=""><tbody class=""><tr class="x-odd"><td class="x-cell x-first">right-hand rule</td><td class="x-cell">index finger velocity, middle finger field, thumb force on a positive charge</td></tr><tr class="x-even"><td class="x-cell x-first">tesla (T)</td><td class="x-cell">the unit of magnetic field strength</td></tr></tbody></table></div><div class="p p-last" data-part="last">At home: this lesson’s page and its quiz.</div></div></section></div><div class="bar"><div><button name="full" title="Full screen (F)" aria-label="Full screen (F)"><svg class="x-sign is-full" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3h7v7M21 3l-7 7M10 21H3v-7M3 21l7-7"></path></svg><svg class="x-sign is-small" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 10h-7V3M14 10l7-7M3 14h7v7M10 14l-7 7"></path></svg></button><button name="notes" title="Notes (N)" aria-label="Notes (N)"><svg class="x-sign is-notes" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h14v18H5zM2 7h5M2 12h5M2 17h5M11 8h5M11 12h5"></path></svg></button><button name="calculator" title="Calculator" aria-label="Calculator"><svg class="x-sign is-calculator" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 2h14v20H5zM8 6h8v3H8zM8.5 13h.01M12 13h.01M15.5 13h.01M8.5 17h.01M12 17h.01M15.5 17h.01"></path></svg></button><button name="close" title="Close the slides (Esc)" aria-label="Close the slides (Esc)"><svg class="x-sign is-close" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"></path></svg></button></div><span class="count" aria-live="polite"></span></div><button name="back" title="Back" aria-label="Back"><svg class="x-sign is-back" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg></button><button name="next" title="Next" aria-label="Next"><svg class="x-sign is-next" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"></path></svg></button><img id="behind" hidden alt="" src="../../share/I9NQrRgFb8K7Y1pAIHhG.jpg"><svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position: absolute" aria-hidden="true">
+<symbol id="hat-week" viewBox="0 -10 100 112"><path d="M50 4L82 92Q50 104 18 92Z" fill="#2f6fd6"/><path d="M41 29L62 37M32 54L72 65M24 77L79 88" stroke="#bcd6ff" stroke-width="7"/><circle cx="50" cy="0" r="9" fill="#fff"/></symbol>
+<symbol id="hat-day" viewBox="0 -10 100 112"><path d="M50 4L82 92Q50 104 18 92Z" fill="#f0b323"/><g fill="#d5345c"><circle cx="48" cy="34" r="5"/><circle cx="35" cy="74" r="5"/><circle cx="67" cy="82" r="5"/></g><g fill="#1f7a5c"><circle cx="58" cy="56" r="5"/><circle cx="50" cy="86" r="5"/><circle cx="41" cy="54" r="4"/></g><circle cx="50" cy="0" r="9" fill="#d5345c"/></symbol>
+</svg>
+<script type="application/json" id="board">{"calculator":{"frame":"https://www.numworks.com/simulator/embed/#sid=1rkakni","name":"NumWorks","shape":[1130,2220]},"wide":1920,"high":1080,"least":22,"large":24,"contrast":4.5,"contrast_large":3,"ground":"#000000","colors":{"ground":"#000000","words":"#ffffff","quiet":"#9fb3c8","label":"#40e8ff","ask":"#ff4fd8","result":"#39ff8f","mark":"#ffe24a","keep":"#40e8ff","line":"#ffffff33","stripe":"#ffffff21","first":"#ff9f1a","second":"#6ea8ff","third":"#b56bff","fourth":"#b6f23c","fifth":"#ff4422"},"inks":{"words.ask":"#ff4fd8","words.big":"#ffffff","words.choices":"#ffffff","words.equations":"#ffffff","words.figure":"#ffffff","words.film":"#ffffff","words.givens":"#ffffff","words.heading":"#40e8ff","words.keep":"#ffffff","words.label":"#40e8ff","words.last":"#9fb3c8","words.pace":"#40e8ff","words.reason":"#ffffff","words.result":"#39ff8f","words.rows":"#ffffff","words.scenario":"#ffffff","words.seats":"#ffffff","words.shown_names":"#ffffff","words.steps":"#ffffff","words.time":"#ffffff","words.tones":"#ffffff","words.under":"#40e8ff","words.working":"#ffffff","prompt.ask":"#ff4fd8","prompt.big":"#ffffff","prompt.choices":"#ffffff","prompt.equations":"#ffffff","prompt.figure":"#ffffff","prompt.film":"#ffffff","prompt.givens":"#ffffff","prompt.heading":"#40e8ff","prompt.keep":"#ffffff","prompt.label":"#40e8ff","prompt.last":"#9fb3c8","prompt.pace":"#40e8ff","prompt.reason":"#ffffff","prompt.result":"#39ff8f","prompt.rows":"#ffffff","prompt.scenario":"#ffffff","prompt.seats":"#ffffff","prompt.shown_names":"#ffffff","prompt.steps":"#ffffff","prompt.time":"#ffffff","prompt.tones":"#ffffff","prompt.under":"#40e8ff","prompt.working":"#ffffff","question.ask":"#ff4fd8","question.big":"#ffffff","question.choices":"#ffffff","question.equations":"#ffffff","question.figure":"#ffffff","question.film":"#ffffff","question.givens":"#ffffff","question.heading":"#40e8ff","question.keep":"#ffffff","question.label":"#40e8ff","question.last":"#9fb3c8","question.pace":"#40e8ff","question.reason":"#ffffff","question.result":"#39ff8f","question.rows":"#ffffff","question.scenario":"#ffffff","question.seats":"#ffffff","question.shown_names":"#ffffff","question.steps":"#ffffff","question.time":"#ffffff","question.tones":"#ffffff","question.under":"#40e8ff","question.working":"#ffffff","answer.ask":"#ff4fd8","answer.big":"#ffffff","answer.choices":"#ffffff","answer.equations":"#ffffff","answer.figure":"#ffffff","answer.film":"#ffffff","answer.givens":"#ffffff","answer.heading":"#40e8ff","answer.keep":"#ffffff","answer.label":"#40e8ff","answer.last":"#9fb3c8","answer.pace":"#40e8ff","answer.reason":"#ffffff","answer.result":"#39ff8f","answer.rows":"#ffffff","answer.scenario":"#ffffff","answer.seats":"#ffffff","answer.shown_names":"#ffffff","answer.steps":"#ffffff","answer.time":"#ffffff","answer.tones":"#ffffff","answer.under":"#40e8ff","answer.working":"#ffffff","worked.ask":"#ff4fd8","worked.big":"#ffffff","worked.choices":"#ffffff","worked.equations":"#ffffff","worked.figure":"#ffffff","worked.film":"#ffffff","worked.givens":"#ffffff","worked.heading":"#40e8ff","worked.keep":"#ffffff","worked.label":"#40e8ff","worked.last":"#9fb3c8","worked.pace":"#40e8ff","worked.reason":"#ffffff","worked.result":"#39ff8f","worked.rows":"#ffffff","worked.scenario":"#ffffff","worked.seats":"#ffffff","worked.shown_names":"#ffffff","worked.steps":"#ffffff","worked.time":"#ffffff","worked.tones":"#ffffff","worked.under":"#40e8ff","worked.working":"#ffffff","new_today.ask":"#ff4fd8","new_today.big":"#ffffff","new_today.choices":"#ffffff","new_today.equations":"#ffffff","new_today.figure":"#ffffff","new_today.film":"#ffffff","new_today.givens":"#ffffff","new_today.heading":"#40e8ff","new_today.keep":"#ffffff","new_today.label":"#40e8ff","new_today.last":"#9fb3c8","new_today.pace":"#40e8ff","new_today.reason":"#ffffff","new_today.result":"#39ff8f","new_today.rows":"#ffffff","new_today.scenario":"#ffffff","new_today.seats":"#ffffff","new_today.shown_names":"#ffffff","new_today.steps":"#ffffff","new_today.time":"#ffffff","new_today.tones":"#ffffff","new_today.under":"#40e8ff","new_today.working":"#ffffff","big_question.ask":"#ff4fd8","big_question.big":"#ffffff","big_question.choices":"#ffffff","big_question.equations":"#ffffff","big_question.figure":"#ffffff","big_question.film":"#ffffff","big_question.givens":"#ffffff","big_question.heading":"#40e8ff","big_question.keep":"#ffffff","big_question.label":"#40e8ff","big_question.last":"#9fb3c8","big_question.pace":"#40e8ff","big_question.reason":"#ffffff","big_question.result":"#39ff8f","big_question.rows":"#ffffff","big_question.scenario":"#ffffff","big_question.seats":"#ffffff","big_question.shown_names":"#ffffff","big_question.steps":"#ffffff","big_question.time":"#ffffff","big_question.tones":"#ffffff","big_question.under":"#40e8ff","big_question.working":"#ffffff","table.ask":"#ff4fd8","table.big":"#ffffff","table.choices":"#ffffff","table.equations":"#ffffff","table.figure":"#ffffff","table.film":"#ffffff","table.givens":"#ffffff","table.heading":"#40e8ff","table.keep":"#ffffff","table.label":"#40e8ff","table.last":"#9fb3c8","table.pace":"#40e8ff","table.reason":"#ffffff","table.result":"#39ff8f","table.rows":"#ffffff","table.scenario":"#ffffff","table.seats":"#ffffff","table.shown_names":"#ffffff","table.steps":"#ffffff","table.time":"#ffffff","table.tones":"#ffffff","table.under":"#40e8ff","table.working":"#ffffff","idea.ask":"#ff4fd8","idea.big":"#ffffff","idea.choices":"#ffffff","idea.equations":"#ffffff","idea.figure":"#ffffff","idea.film":"#ffffff","idea.givens":"#ffffff","idea.heading":"#40e8ff","idea.keep":"#ffffff","idea.label":"#40e8ff","idea.last":"#9fb3c8","idea.pace":"#40e8ff","idea.reason":"#ffffff","idea.result":"#39ff8f","idea.rows":"#ffffff","idea.scenario":"#ffffff","idea.seats":"#ffffff","idea.shown_names":"#ffffff","idea.steps":"#ffffff","idea.time":"#ffffff","idea.tones":"#ffffff","idea.under":"#40e8ff","idea.working":"#ffffff","composed.ask":"#ff4fd8","composed.big":"#ffffff","composed.choices":"#ffffff","composed.equations":"#ffffff","composed.figure":"#ffffff","composed.film":"#ffffff","composed.givens":"#ffffff","composed.heading":"#40e8ff","composed.keep":"#ffffff","composed.label":"#40e8ff","composed.last":"#9fb3c8","composed.pace":"#40e8ff","composed.reason":"#ffffff","composed.result":"#39ff8f","composed.rows":"#ffffff","composed.scenario":"#ffffff","composed.seats":"#ffffff","composed.shown_names":"#ffffff","composed.steps":"#ffffff","composed.time":"#ffffff","composed.tones":"#ffffff","composed.under":"#40e8ff","composed.working":"#ffffff","closing.ask":"#ff4fd8","closing.big":"#ffffff","closing.choices":"#ffffff","closing.equations":"#ffffff","closing.figure":"#ffffff","closing.film":"#ffffff","closing.givens":"#ffffff","closing.heading":"#40e8ff","closing.keep":"#ffffff","closing.label":"#40e8ff","closing.last":"#9fb3c8","closing.pace":"#40e8ff","closing.reason":"#ffffff","closing.result":"#39ff8f","closing.rows":"#ffffff","closing.scenario":"#ffffff","closing.seats":"#ffffff","closing.shown_names":"#ffffff","closing.steps":"#ffffff","closing.time":"#ffffff","closing.tones":"#ffffff","closing.under":"#40e8ff","closing.working":"#ffffff"},"face":["Inter"],"stand_ins":["ui-monospace,Menlo,monospace","-apple-system,sans-serif","\"Iowan Old Style\",\"Palatino\",Georgia,serif"],"picture":true,"words":{"notes":"Slides: notes","next":"Next:","end":"This is the last slide.","black":"The board is black.","broken":"This slide could not be drawn. Press → to continue.","wrong":"In this browser something does not fit, or cannot be read, on slide","button_notes":"Notes (N)","button_full":"Full screen (F)","button_calculator":"Calculator","button_close":"Close the slides (Esc)","button_back":"Back","button_next":"Next","bell":"{time} left","held":"· no sound, press again","lock":"Lock the notes","code":"Your recovery code","remember":"Remember on this computer. Only on one that nobody else signs in to.","open":"Open the notes","opening":"Opening…","not_the_code":"That is not your recovery code.","no_answer":"The website did not answer. Try again in a moment.","pace":"On pace: question {n} of {of}","pace_left":"{time} left","pace_up":"Time is up","pace_waits":"The clock starts when this slide is shown in class.","pick":"Pick a student","pick_again":"Pick again","done":"Done","new_round":"a new round","still":"{n} still to be called","no_people":"There is no class list here. Ask Claude to send it to your website.","no_seats":"There is no seating chart yet. Ask Claude for the seating page.","board":"The board"},"slides":null,"stamp":"7wcEOcnssY5yDotX","deck":"trial_D.3.2","of":"trial","picks":{"flies":2300,"lands":1200,"leans":30,"most":40,"speed":2.2,"large":0.3,"large_hat":0.25},"locks":5400000,"asks":20000,"notes":"body { margin: 0; color: #263238 }\nhtml, body.notes { height: auto; overflow: auto; background: #ffffff; color: #263238 }\nbody.notes { padding: 20px 28px; font: 22px/1.45 -apple-system,sans-serif }\nbody.notes .cue { font-size: 40px; line-height: 1.2; font-weight: 700 }\nbody.notes .over { margin: 14px 0 6px; font-size: 15px; color: #455a64 }\nbody.notes .next { position: relative; width: 640px; height: 360px; overflow: hidden; cursor: pointer; border: 1px solid #b0bec5 }\nbody.notes .stage { width: 1920px; height: 1080px; transform: scale(.33334) }\nbody.notes .crib { margin-top: 18px; max-width: 46em }\nbody.notes .x-note { margin: 0 0 10px }\nbody.notes .wrong { margin-top: 10px; font-size: 16px; color: #455a64 }\nbody.notes .unlock label { display: block; margin: 0 0 12px }\nbody.notes .unlock .code { display: block; box-sizing: border-box; width: 100%; max-width: 24em; margin-top: 6px; padding: 8px 12px; font: 22px/1.3 ui-monospace,Menlo,monospace; -webkit-text-security: disc }\nbody.notes button { padding: 8px 16px; font: 17px/1.3 -apple-system,sans-serif; cursor: pointer }"}</script>
+<script>// What opens the teacher's notes in a browser: the other side of core/seal.js, by the browser's own WebCrypto.
+// The code is worked with here and sent nowhere. What is remembered is a key the browser itself will not hand out.
+var slidesUnlock = (function () {
+  'use strict';
+  var subtle = window.crypto && crypto.subtle, utf8 = function (t) { return new TextEncoder().encode(t); };
+  var bytes = function (b64) { return Uint8Array.from(atob(b64), function (c) { return c.charCodeAt(0); }); };
+  var b64 = function (buffer) { var s = ''; new Uint8Array(buffer).forEach(function (b) { s += String.fromCharCode(b); }); return btoa(s); };
+  var hmac = function (raw) { return subtle.importKey('raw', raw, { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']); };
+  var sign = function (key, text) { return subtle.sign('HMAC', key, utf8(text)); };
+  var WRONG = new Error('does not open');
+  /** The text a seal holds. Rejects for a wrong key, a changed byte, or a seal moved from another place. */
+  var open = function (key, sealed, place) {
+    return sign(key, 'ttsd-teacher seal v1: proof').then(hmac).then(function (proof) { return sign(proof, place + '\n' + sealed.start + '\n' + sealed.data); }).then(function (is) {
+      if (b64(is) !== sealed.proof) throw WRONG;
+      return sign(key, 'ttsd-teacher seal v1: lock');
+    }).then(function (raw) { return subtle.importKey('raw', raw, 'AES-CBC', false, ['decrypt']); })
+      .then(function (lock) { return subtle.decrypt({ name: 'AES-CBC', iv: bytes(sealed.start) }, lock, bytes(sealed.data)); }).then(function (out) { return new TextDecoder().decode(out); });
+  };
+  var store = function (work) {
+    return new Promise(function (done, failed) {
+      var asks = indexedDB.open('slides', 1);
+      asks.onupgradeneeded = function () { asks.result.createObjectStore('keys'); };
+      asks.onerror = failed;
+      asks.onsuccess = function () { var is = work(asks.result.transaction('keys', 'readwrite').objectStore('keys')); is.onsuccess = function () { done(is.result); asks.result.close(); }; is.onerror = failed; };
+    });
+  };
+  var where = function (root) { return new URL(root, document.baseURI).pathname; };
+  return {
+    open: open,
+    fetched: function (url) { return fetch(url + '?' + Date.now(), { cache: 'no-store' }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }); },
+    /** The key this browser was told to remember for the site at `root`, or null. */
+    remembered: function (root) { return store(function (s) { return s.get(where(root)); }).then(function (k) { return k || null; }, function () { return null; }); },
+    forget: function (root) { return store(function (s) { return s.delete(where(root)); }).catch(function () {}); },
+    /** The site's key, by the recovery code as it was typed (slides/site.js, `stretched`). Rejects with 'does not open' for a wrong one. */
+    enter: function (root, code, remember) {
+      var file;
+      return slidesUnlock.fetched(root + 'teacher/key.json').then(function (f) { file = f; return subtle.importKey('raw', utf8('slides site ' + code.toUpperCase().replace(/[^0-9A-Z]/g, '')), 'PBKDF2', false, ['deriveBits']); })
+        .then(function (k) { return subtle.deriveBits({ name: 'PBKDF2', hash: 'SHA-256', salt: bytes(file.salt), iterations: file.rounds }, k, 256); }).then(hmac)
+        .then(function (k) { return open(k, file.key, 'slides site: key'); }).then(function (raw) { return hmac(bytes(raw)); })
+        .then(function (key) { return remember ? store(function (s) { return s.put(key, where(root)); }).then(function () { return key; }, function () { return key; }) : key; });
+    },
+    /** The form that asks for the code, in `box`, in the words `say`. `done(key, remembered)` is given the key. */
+    ask: function (box, root, say, done) {
+      var d = box.ownerDocument, put = function (tag, more, text) { var e = d.createElement(tag); Object.keys(more).forEach(function (k) { e.setAttribute(k, more[k]); }); if (text) e.textContent = text; return e; };
+      var form = put('form', { class: 'unlock' }), label = put('label', {}, say.code), field = put('input', { type: 'text', class: 'code', autocomplete: 'off', autocapitalize: 'characters', spellcheck: 'false', name: 'slides-notes' }), stay = put('label', { class: 'stay' }), tick = put('input', { type: 'checkbox' }), wrong = put('p', { class: 'wrong', role: 'alert' });
+      label.appendChild(field); stay.appendChild(tick); stay.appendChild(d.createTextNode(' ' + say.remember));
+      [label, stay, put('button', {}, say.open), wrong].forEach(function (e) { form.appendChild(e); });
+      form.addEventListener('submit', function (e) {
+        e.preventDefault(); wrong.textContent = say.opening;
+        slidesUnlock.enter(root, field.value, tick.checked).then(function (key) { field.value = ''; done(key, tick.checked); }, function (e) { wrong.textContent = e === WRONG ? say.not_the_code : say.no_answer; });
+      });
+      box.textContent = ''; box.appendChild(form); field.focus();
+    },
+  };
+})();
+
+// Calls on a student: every face of a class bounces over the board, and one lands in the middle with their name.
+//
+// Who it is, is drawn before anything moves (`drawn`), by the class's round: everyone once before anyone twice. The motion is a show and decides nothing.
+// A round is kept in this browser for each period, by code, through slides, reloads, and days. Where the browser will not keep it, a new one begins.
+// How long and how fast it all goes is `how`, from the settings (`slides.pick_…`).
+// While it is up no press reaches the slides, so a remote's arrow never moves the slide under a face that is still landing.
+var slidesPicker = (function () {
+  'use strict';
+
+  /** Those of some classes that are not over: `until` is the last day of one, where a list that was sent ahead says it. */
+  var still = function (classes, today) { return classes.filter(function (c) { return !c.until || c.until >= today; }); };
+
+  /** The next of a class's round: { round, code, left, fresh }. `was` is the round so far, { left, done }, or null. Who left drops out, who joined comes in at a random place, and a round begins again once it is through. */
+  var drawn = function (was, codes, random) {
+    var any = function (n) { return Math.floor(random() * n); }, here = function (c) { return codes.indexOf(c) >= 0; };
+    var left = ((was || {}).left || []).filter(here), done = ((was || {}).done || []), last = done[done.length - 1], fresh = !left.length;
+    if (left.length) codes.forEach(function (c) { if (left.indexOf(c) < 0 && done.indexOf(c) < 0) left.splice(any(left.length + 1), 0, c); });
+    else {
+      left = codes.slice(); done = [];
+      for (var i = left.length - 1; i > 0; i--) { var k = any(i + 1), one = left[i]; left[i] = left[k]; left[k] = one; }
+      if (left.length > 1 && left[0] === last) left.push(left.shift());
+    }
+    var code = left.shift();
+    return { round: { left: left, done: done.concat(code) }, code: code, left: left.length, fresh: fresh };
+  };
+
+  /** Moves every face on by `dt` seconds inside `w` by `h`: { x, y, r, vx, vy, lean, spin }. They bounce off the walls and each other, a bump trades their spins, and none leans past `most`. */
+  var moved = function (all, w, h, dt, speed, most) {
+    all.forEach(function (b) {
+      b.x += b.vx * dt * speed; b.y += b.vy * dt * speed; b.lean += b.spin * dt * speed;
+      if (b.x < b.r) { b.x = b.r; b.vx = Math.abs(b.vx); } else if (b.x > w - b.r) { b.x = w - b.r; b.vx = -Math.abs(b.vx); }
+      if (b.y < b.r) { b.y = b.r; b.vy = Math.abs(b.vy); } else if (b.y > h - b.r) { b.y = h - b.r; b.vy = -Math.abs(b.vy); }
+      if (Math.abs(b.lean) > most) { b.lean = b.lean > 0 ? most : -most; b.spin = b.lean > 0 ? -Math.abs(b.spin) : Math.abs(b.spin); }
+    });
+    all.forEach(function (a, i) {
+      all.slice(i + 1).forEach(function (b) {
+        var dx = b.x - a.x, dy = b.y - a.y, far = Math.sqrt(dx * dx + dy * dy) || 1, over = a.r + b.r - far;
+        if (over <= 0) return;
+        var nx = dx / far, ny = dy / far, meet = (a.vx - b.vx) * nx + (a.vy - b.vy) * ny, spin = a.spin;
+        a.x -= nx * over / 2; a.y -= ny * over / 2; b.x += nx * over / 2; b.y += ny * over / 2;
+        if (meet <= 0) return;
+        a.vx -= meet * nx; a.vy -= meet * ny; b.vx += meet * nx; b.vy += meet * ny; a.spin = b.spin; b.spin = spin;
+      });
+    });
+  };
+
+  /** How far from the middle of a face its edge is, so that five are not beach balls and forty can still be told apart. */
+  var sized = function (n, w, h) { return Math.max(34, Math.min(0.13 * Math.min(w, h), Math.sqrt(0.3 * w * h / Math.PI / n))); };
+
+  var put = function (into, tag, name, text) { var e = document.createElement(tag); if (name) e.className = name; if (text) e.textContent = text; into.appendChild(e); return e; };
+  /** Which hat a student wears on a day: 'day' on the class day their birthday is marked, 'week' for the seven days before it, or ''. */
+  var wears = function (s, today) {
+    if (!s.hat || today > s.hat.day) return '';
+    var days = Math.round((Date.parse(s.hat.day) - Date.parse(today)) / 864e5);
+    return !days ? 'day' : days <= 7 ? 'week' : '';
+  };
+  /** A student's face, or their initials on a circle whose color is always theirs, with a hat where they wear one. */
+  var face = function (s, today) {
+    var e = document.createElement('div'), hue = s.code.split('').reduce(function (n, c) { return (n * 31 + c.charCodeAt(0)) % 360; }, 7), hat = wears(s, today), fit = s.fit || [0, 0, 0];
+    e.className = 'face';
+    if (s.face) { var i = put(e, 'img'); i.src = s.face; i.alt = ''; i.draggable = false; } else { var is = put(e, 'b', '', s.initials); is.style.setProperty('--hue', hue); }
+    if (hat) { var h = put(e, 'div', 'hat' + (s.face ? '' : ' on-initials')); h.innerHTML = '<svg viewBox="0 -10 100 112"><use href="#hat-' + hat + '"/></svg>'; h.style.transform = 'translate(' + fit[0] * 50 + 'cqw,' + fit[1] * 50 + 'cqw) rotate(' + fit[2] + 'deg)'; }
+    return e;
+  };
+
+  var read = function (period) { try { return JSON.parse(localStorage.getItem('slides-round ' + period)); } catch (e) { return null; } };
+  var keep = function (period, round) { try { localStorage.setItem('slides-round ' + period, JSON.stringify(round)); } catch (e) { /* the next is of a new round */ } };
+  var here = function () { var d = new Date(); return new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10); };
+
+  var up = null;
+  var close = function () { if (!up) return; cancelAnimationFrame(up.frame); up.box.remove(); up = null; };
+  /** Draws one of a class and shows it, in the words `say`. */
+  var show = function (c, say, how) {
+    close();
+    var is = drawn(read(c.period), c.students.map(function (s) { return s.code; }), Math.random), today = here();
+    keep(c.period, is.round);
+    var box = put(document.body, 'div', 'picker'), w = innerWidth, h = innerHeight, r = sized(c.students.length, w, h), still = matchMedia('(prefers-reduced-motion: reduce)').matches, mine = up = { box: box, c: c, say: say, how: how, landed: false };
+    box.setAttribute('role', 'dialog'); box.setAttribute('aria-label', c.called);
+    put(box, 'p', 'of', c.called + ' \u00b7 ' + (is.fresh ? say.new_round + ' \u00b7 ' : '') + say.still.replace('{n}', is.left));
+    var all = c.students.map(function (s) {
+      var way = Math.random() * 2 * Math.PI, e = box.appendChild(face(s, today));
+      e.style.width = e.style.height = 2 * r + 'px';
+      return { e: e, s: s, r: r, x: r + Math.random() * (w - 2 * r), y: r + Math.random() * (h - 2 * r), vx: Math.cos(way) * r * how.speed, vy: Math.sin(way) * r * how.speed, lean: (Math.random() * 2 - 1) * how.leans, spin: (Math.random() * 2 - 1) * how.leans };
+    }), one = all.filter(function (b) { return b.s.code === is.code; })[0], at = function (b, by) { b.e.style.transform = 'translate(' + (b.x - b.r) + 'px,' + (b.y - b.r) + 'px) rotate(' + b.lean + 'deg) scale(' + (by || 1) + ')'; };
+    // The name and the buttons have their room under it, on a laptop too, and a hat has its own over it.
+    var large = (wears(one.s, today) ? how.large_hat : how.large) * Math.min(h, w) / r, foot = put(box, 'div', 'foot'), name = put(foot, 'p', 'name'), buttons = put(foot, 'div');
+    one.e.classList.add('chosen');
+    var land = function () {
+      mine.landed = true; one.x = w / 2; one.y = h * 0.42; one.lean = 0; one.r = r * large;
+      // At its own size, and not a small one enlarged, which would be soft.
+      one.e.style.willChange = 'auto'; one.e.style.width = one.e.style.height = 2 * one.r + 'px'; at(one);
+      all.forEach(function (b) { if (b !== one) b.e.remove(); });
+      name.textContent = one.s.name; name.setAttribute('role', 'status');
+      [['pick_again', function () { show(c, say, how); }], ['done', close]].forEach(function (b) { put(buttons, 'button', '', say[b[0]]).addEventListener('click', function (e) { e.stopPropagation(); b[1](); }); });
+    };
+    box.addEventListener('click', function (e) { e.stopPropagation(); if (mine.landed) close(); });
+    if (still) return land();
+    for (var i = 0; i < 30; i++) moved(all, w, h, 0, 0, how.most);
+    var began = performance.now(), before = began, from = null, ease = function (t) { return 1 - Math.pow(1 - t, 3); };
+    var step = function (now) {
+      var t = now - began, dt = Math.min(0.04, (now - before) / 1000); before = now;
+      if (up !== mine) return;
+      if (t < how.flies) { moved(all, w, h, dt, 1 + 3 * t / how.flies, how.most); all.forEach(function (b) { at(b); }); }
+      else {
+        from = from || { x: one.x, y: one.y, lean: one.lean };
+        var part = Math.min(1, (t - how.flies) / how.lands), k = ease(part), turn = from.lean > 0 ? -360 : 360;
+        if (part === 1) return land();
+        all.forEach(function (b) { if (b !== one) b.e.style.opacity = Math.max(0, 1 - 1.6 * part); });
+        one.x = from.x + (w / 2 - from.x) * k; one.y = from.y + (h * 0.42 - from.y) * k; one.lean = from.lean + (turn - from.lean) * k; at(one, 1 + (large - 1) * k);
+      }
+      mine.frame = requestAnimationFrame(step);
+    };
+    mine.frame = requestAnimationFrame(step);
+  };
+  var again = { p: 1, Enter: 1, ' ': 1 }, away = { Escape: 1 }, done = { ArrowRight: 1, ArrowLeft: 1, ArrowUp: 1, ArrowDown: 1, PageUp: 1, PageDown: 1, Escape: 1 };
+  /** A press while it is up. Before the face has landed only Escape does anything, so a stray press does not end a draw in front of the class. */
+  var press = function (e) {
+    var k = e.key.length === 1 ? e.key.toLowerCase() : e.key;
+    if (away[k] || up.landed && done[k]) close(); else if (up.landed && again[k]) show(up.c, up.say, up.how);
+  };
+  return { still: still, drawn: drawn, moved: moved, sized: sized, wears: wears, face: face, today: here, show: show, close: close, press: press, up: function () { return !!up; } };
+})();
+
+// The board: what moves a deck's slides, makes them fit, and shows the teacher's notes. One program for every teacher,
+// carried inside each deck. It knows nothing of an order of class, a color, or a size: a look gives those
+// (slides/look.js), and what it must be told comes in the deck's own `board` record.
+//
+// One press forward shows the next piece of a slide, then the next slide; one press back undoes it. A remote is a
+// keyboard to a computer. The place stands in the page's address, so a reload comes back to it, and a deck that got
+// shorter opens on its last slide.
+// The notes window asks the board where it is, a few times a second, and tells it what was pressed there, so the two
+// never disagree.
+// What does not fit, or cannot be read, is found here, by measuring what the browser drew (`faults`): when the deck is
+// built (slides/see.js), and again each time it opens, in the browser the room uses.
+// On a website a deck that was published again takes this one's place by itself (`changed`), in the page as it stands: a
+// page loaded again would drop out of the full screen and lose the notes window.
+(function () {
+  'use strict';
+  var held = window.slidesHeld || {}, gone = new AbortController(), until = { signal: gone.signal };
+  delete window.slidesHeld;
+  var given = JSON.parse(document.getElementById('board').textContent), say = given.words;
+  var all = function (q, of) { return Array.prototype.slice.call((of || document).querySelectorAll(q)); };
+  var stage = document.querySelector('.stage'), slides = all('.slide'), at = 0, step = 0, notes = held.notes || null, found = null;
+  // A slide that cannot be drawn says so and has no presses, and every other goes on.
+  var many = function (s) { try { return all('[data-at]', s).reduce(function (most, e) { return Math.max(most, Number(e.dataset.at)); }, 0); } catch (e) { return 0; } };
+
+  // ── where the board is ──────────────────────────────────────────────────────
+  var reveal = function (s, to) { all('[data-at]', s).forEach(function (e) { e.classList.toggle('off', Number(e.dataset.at) > to); }); };
+  var show = function (n, to) {
+    var from = at;
+    at = Math.max(0, Math.min(slides.length - 1, n)); if (at !== from) hush(); step = Math.max(0, Math.min(many(slides[at]), to));
+    slides.forEach(function (s, i) { s.classList.toggle('on', i === at); });
+    try { reveal(slides[at], step); } catch (e) { broken(slides[at]); }
+    films();
+    document.body.classList.toggle('first', !at && !step);
+    var count = document.querySelector('.count');
+    if (count) count.textContent = (at + 1) + ' / ' + slides.length + (many(slides[at]) ? ' · ' + (step + 1) + '/' + (many(slides[at]) + 1) : '');
+    try { history.replaceState(null, '', '#' + (at + 1) + '.' + step); } catch (e) { /* the place is only not kept over a reload */ }
+  };
+  var broken = function (s) { s.innerHTML = ''; s.appendChild(document.createElement('div')).className = 'broken'; s.firstChild.textContent = say.broken; };
+  var dark = function (on) { document.body.classList.toggle('dark', on); };
+  var isDark = function () { return document.body.classList.contains('dark'); };
+  // Behind a black screen a press only brings the slide back.
+  var lit = function (go) { return function () { if (isDark()) dark(false); else go(); }; };
+  /** The slide a press goes to, on or back, or -1. While a class is in, a slide with another class's names is passed over. */
+  var beyond = function (way) {
+    var is = inRoom(), now = Date.now(), n = at + way;
+    while (slides[n] && slides[n].dataset.period && is && now >= is[0] && now < is[1] && slides[n].dataset.period !== String(is[3])) n += way;
+    return slides[n] ? n : -1;
+  };
+  var next = lit(function () { if (step < many(slides[at])) show(at, step + 1); else if (beyond(1) >= 0) show(beyond(1), 0); });
+  var back = lit(function () { if (step) show(at, step - 1); else if (beyond(-1) >= 0) show(beyond(-1), many(slides[beyond(-1)])); });
+  var full = function () { if (document.fullscreenElement || document.webkitFullscreenElement) (document.exitFullscreen || document.webkitExitFullscreen).call(document); else { var e = document.documentElement; (e.requestFullscreen || e.webkitRequestFullscreen).call(e); } };
+  // On a website the notes are locked, and `opened` holds them once the teacher's code has opened them (slides/unlock.js).
+  var opened = given.slides, key = held.key || null, stays = !!held.stays, pressed = Date.now();
+  var keys = { ArrowRight: next, ArrowDown: next, PageDown: next, ' ': next, Enter: next, ArrowLeft: back, ArrowUp: back, PageUp: back, Backspace: back,
+    b: function () { dark(!isDark()); }, Home: lit(function () { show(0, 0); }), End: lit(function () { show(slides.length - 1, 0); }), n: function () { openNotes(); }, p: function () { pick(); }, f: full };
+  keys['.'] = keys.b;
+  var presses = { Enter: true, ' ': true };
+  // Escape works outward, one thing at a time: the full screen, which the browser leaves by itself, the calculator, the slides.
+  keys.Escape = function (e) { if (e.view !== window || document.fullscreenElement || document.webkitFullscreenElement) return; if (beside()) calculate(); else leave(); };
+  var press = function (e) {
+    pressed = Date.now();
+    if (e.metaKey || e.ctrlKey || e.altKey || /^(?:INPUT|TEXTAREA|SELECT)$/.test((e.target || {}).tagName || '')) return;
+    // A button that was reached by the keyboard is pressed by it.
+    if (presses[e.key] && e.target.closest && e.target.closest('button')) return;
+    if (slidesPicker.up()) { e.preventDefault(); return slidesPicker.press(e); }
+    // Nor does a press reach them under the box that asks for the code.
+    var box = document.querySelector('.asks');
+    if (box) { if ({ Escape: 1 }[e.key]) box.remove(); return; }
+    var does = keys[e.key] || keys[String(e.key).toLowerCase()];
+    if (does) { e.preventDefault(); does(e); }
+  };
+  document.addEventListener('keydown', press, until);
+  document.addEventListener('click', function (e) {
+    pressed = Date.now();
+    if (e.target.closest('.bar, body > button, .calculator, .classes, .picker, .asks')) return;
+    var row = e.target.closest('tr[data-link]'), film = e.target.closest('.x-film'), tone = e.target.closest('.x-tone'), time = e.target.closest('.p-time'), moment = e.target.closest('.x-moment');
+    if (!isDark() && tone) { tone.blur(); return sound(tone); }
+    if (!isDark() && time) return start(time);
+    if (!isDark() && moment) { moment.blur(); return hold(moment); }
+    if (!isDark() && row) return window.open(row.dataset.link, '_blank', 'noopener');
+    if (!isDark() && film) return play(film);
+    next();
+  }, until);
+  /** Holds a drawing that moves at a moment, or, pressed again, lets it go on. */
+  var hold = function (button) {
+    var picture = button.closest('figure').querySelector('img'), held = button.matches('[aria-pressed="true"]');
+    picture.moves = picture.moves || picture.src; picture.src = held ? picture.moves : button.dataset.still;
+    all('.x-moment', button.parentNode).forEach(function (b) { b.setAttribute('aria-pressed', String(b === button && !held)); });
+  };
+  // A film's site refuses to play in a plain file, so from one its own page opens.
+  var served = /^http/.test(location.protocol);
+  var play = function (film) {
+    if (!served) return window.open(film.dataset.page, '_blank', 'noopener');
+    if (film.querySelector('iframe')) return;
+    film.says = film.innerHTML;
+    var frame = document.createElement('iframe');
+    frame.src = film.dataset.film; frame.allow = 'autoplay; fullscreen; encrypted-media'; frame.referrerPolicy = 'strict-origin-when-cross-origin'; film.textContent = ''; film.appendChild(frame);
+  };
+  /** A film's player is there as the film comes up, waiting to be started, or already running if it is a loop. It stops once its slide is left. */
+  var films = function () {
+    if (!served) return;
+    all('.x-film').forEach(function (f) {
+      var up = slides[at].contains(f) && !f.closest('.off');
+      if (!up && f.querySelector('iframe')) f.innerHTML = f.says; else if (up) play(f);
+    });
+  };
+  // A press inside a player gives it the keyboard, and the next arrow would never reach the board.
+  addEventListener('blur', function () { setTimeout(function () { var e = document.activeElement; if (e && e.closest('.x-film')) { e.blur(); window.focus(); } }, 0); }, until);
+
+  // ── the clock ───────────────────────────────────────────────────────────────
+  var left = function (ms) { var s = Math.ceil(ms / 1000), m = Math.floor(s / 60), h = Math.floor(m / 60), two = function (n) { return (n < 10 ? '0' : '') + n; }; return (h ? h + ':' + two(m % 60) : m) + ':' + two(s % 60); };
+  // A press on a task's time starts it, and another puts it back. It counts on while other slides are up, and is there when its own comes back.
+  var start = function (time) { var c = time.querySelector('.x-clock'); if (c.dataset.ends) delete c.dataset.ends; else c.dataset.ends = Date.now() + c.dataset.seconds * 1000; tick(); };
+  // Every class ahead: in a plain file as they were when it was made, and on a website as they are now, once the teacher's code has opened the notes.
+  var meets = given.meets || null, sought = 0;
+  var learn = function () {
+    if (meets || !given.deck || Date.now() - sought < given.asks) return;
+    sought = Date.now();
+    fetch('../../today/days.json?' + sought).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (all) {
+      meets = all.reduce(function (list, c) { return list.concat(c.meets.map(function (m) { return [m[0], m[1], c.name, String(c.period)]; })); }, []);
+    }).catch(function () {});
+  };
+  /** The class in the room, [starts, ends, its name, its period]: the one the clock is nearest to, so that it is the one walking in before the bell. With `of`, of those classes alone. */
+  var inRoom = function (of) {
+    var now = Date.now(), off = function (m) { return now < m[0] ? m[0] - now : now > m[1] ? now - m[1] : 0; };
+    return (meets || []).filter(function (m) { return !of || of.some(function (c) { return c.period === String(m[3]); }); }).reduce(function (best, m) { return !best || off(m) < off(best) ? m : best; }, null);
+  };
+  /** The last slide stays up while the class works, with the time to the bell under it, where no slide draws. Before the bell and after it there is none. */
+  var bell = stage.appendChild(document.createElement('div'));
+  bell.className = 'bell';
+  /** The paper test's clock: it starts the first time its slide is shown while a class is in, and that moment is kept in this browser for the day and the period, so neither a reload nor another slide begins it again. */
+  var paced = function (p) {
+    var is = opened && inRoom(), now = Date.now(), minutes = JSON.parse(p.dataset.minutes), began = 0, d = new Date(), kept, state = 'waits';
+    if (is && now >= is[0]) {
+      kept = 'slides-clock ' + d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate() + ' ' + is[3];
+      try { began = Number(localStorage.getItem(kept)); } catch (e) { began = 0; }
+      p.began = p.began || {}; began = began || p.began[kept] || 0;
+      if (!began && now < is[1] && slides[at].contains(p)) { began = p.began[kept] = now; try { localStorage.setItem(kept, now); } catch (e) { /* it holds until the page is closed */ } }
+    }
+    if (began) {
+      state = now < is[1] ? 'runs' : 'over';
+      // Each question has its own share of the time from the start to the bell, by its minutes.
+      var gone = (now - began) / (is[1] - began) * minutes.reduce(function (a, b) { return a + b; }, 0), n = 0, done = 0;
+      while (n < minutes.length - 1 && (done += minutes[n]) <= gone) n++;
+      p.querySelector('.x-left').textContent = say.pace_left.replace('{time}', left(Math.max(0, is[1] - now))); p.querySelector('.x-on').textContent = say.pace.replace('{n}', n + 1).replace('{of}', minutes.length);
+    }
+    ['waits', 'runs', 'over'].forEach(function (s) { p.classList.toggle(s, s === state); });
+  };
+  var tick = function () {
+    all('.x-clock').forEach(function (c) {
+      var ends = Number(c.dataset.ends || 0), to = ends ? Math.max(0, ends - Date.now()) : c.dataset.seconds * 1000, says = left(to);
+      if (c.textContent !== says) c.textContent = says;
+      c.closest('.p').classList.toggle('done', !to);
+    });
+    if (opened) learn();
+    document.body.classList.toggle('teacher', !!opened);
+    all('.p-pace', stage).forEach(paced);
+    var is = opened && at === slides.length - 1 && !slides[at].querySelector('.p-pace') && inRoom(), now = Date.now(), says = is && now >= is[0] && now < is[1] ? say.bell.replace('{time}', left(is[1] - now)) : '';
+    if (bell.textContent !== says) bell.textContent = says;
+  };
+  var ticking = setInterval(tick, 200);
+
+  // ── who is in the room ──────────────────────────────────────────────────────
+  // The names come with the page on the teacher's own Mac, and on a website from the locked file there, once their code has opened the notes.
+  var people = given.people || null, row = null;
+  /** The classes these slides are for, or every one where none of them is of the slides' course. */
+  var classes = function () { var own = (people || []).filter(function (c) { return given.of && c.courses.indexOf(given.of) >= 0; }); return own.length ? own : people || []; };
+  /** A button for each class, for when the clock would be wrong. */
+  var joined = function () {
+    if (row) row.remove();
+    row = null;
+    var all = classes();
+    if (!all.length) return;
+    row = document.body.appendChild(document.createElement('nav')); row.className = 'classes';
+    all.forEach(function (c) { var b = row.appendChild(document.createElement('button')); b.textContent = all.length > 1 ? c.called : say.pick; b.addEventListener('click', function () { b.blur(); pressed = Date.now(); slidesPicker.show(c, say, given.picks); }); });
+  };
+  var pick = function () {
+    var all = classes(), is;
+    if (!all.length) return given.deck ? ask() : undefined;
+    is = inRoom(all);
+    slidesPicker.show(all.filter(function (c) { return is && c.period === String(is[3]); })[0] || all[0], say, given.picks);
+  };
+  /** Asks for the teacher's code over the slides, or says that this website holds no names. */
+  var ask = function () {
+    var box = document.body.appendChild(document.createElement('div')), shut = function () { box.remove(); };
+    box.className = 'asks'; box.addEventListener('click', function (e) { if (e.target === box) shut(); });
+    box.addEventListener('keydown', function (e) { if ({ Escape: 1 }[e.key]) { e.stopPropagation(); shut(); window.focus(); } });
+    var none = function () { box.textContent = say.no_people; setTimeout(shut, 4000); };
+    if (opened) return none();
+    var inner = box.appendChild(document.createElement('div'));
+    slidesUnlock.ask(inner, '../../', say, function (k, kept) { unlock(k, kept).then(function () { if (!opened) { inner.textContent = say.no_answer; return setTimeout(shut, 4000); } if (!people) return none(); shut(); pick(); }); });
+  };
+
+  // ── a pure tone ─────────────────────────────────────────────────────────────
+  // One sine, the same from both speakers, at full level: loudness is the computer's. It ends with its slide. Every change takes some
+  // thousandths of a second, or it would click. Safari may hold a page's sound back while every button still answers, so a press that
+  // finds it held starts it afresh, and the button says when there is none.
+  var voice = null, ramp = 0.015, sounds = { running: true };
+  var hush = function () { if (voice) { voice.at.close(); voice.of.classList.remove('held'); voice.of.setAttribute('aria-pressed', false); } voice = null; };
+  var sound = function (b) {
+    if (!opened) return;
+    var on = voice && voice.of, fresh = !voice || !sounds[voice.at.state];
+    if (on === b && !fresh) return hush();
+    if (fresh) {
+      hush();
+      var at = new (window.AudioContext || window.webkitAudioContext)(), wave = at.createOscillator(), level = at.createGain();
+      wave.type = 'sine'; wave.frequency.value = b.dataset.hz; level.gain.value = 0; wave.connect(level); level.connect(at.destination); wave.start();
+      voice = { at: at, wave: wave, level: level };
+      level.gain.setTargetAtTime(1, at.currentTime, ramp);
+    } else voice.wave.frequency.setTargetAtTime(Number(b.dataset.hz), voice.at.currentTime, ramp);
+    if (on) on.setAttribute('aria-pressed', false);
+    var mine = voice, told = function () { if (voice === mine) mine.of.classList.toggle('held', !sounds[mine.at.state]); };
+    voice.of = b; b.setAttribute('aria-pressed', true); b.dataset.held = say.held;
+    voice.at.onstatechange = told; voice.at.resume().then(told, told); setTimeout(told, 300);
+  };
+
+  // ── the calculator beside the slide ─────────────────────────────────────────
+  // It stands outside the page's body, so a deck that takes this one's place finds it as it was, a half-typed sum included.
+  // It loads when first opened and then stays, only out of sight. It takes its room from the right: its button is on the
+  // left, and must not move from under the pointer, or a second press would land on the slide.
+  // Its site draws one calculator as tall as the frame, with a margin around it, and an empty second column below, so the frame does not scroll.
+  var margin = 50, most = 0.4, aside = document.querySelector('html > .calculator');
+  if (aside && (!given.calculator || aside.firstChild.src !== given.calculator.frame)) { aside.remove(); aside = null; }
+  var beside = function () { return aside && !aside.inert ? Math.round(Math.min(innerHeight * given.calculator.shape[0] / given.calculator.shape[1] + margin, innerWidth * most)) : 0; };
+  var calculate = function () {
+    if (!given.calculator) return;
+    if (!aside) {
+      aside = document.createElement('aside'); aside.className = 'calculator'; aside.inert = true;
+      var frame = aside.appendChild(document.createElement('iframe'));
+      frame.title = given.calculator.name; frame.setAttribute('scrolling', 'no'); frame.setAttribute('sandbox', 'allow-scripts allow-same-origin'); frame.src = given.calculator.frame;
+      document.documentElement.appendChild(aside); box(aside);
+    }
+    aside.inert = !aside.inert; stage.style.transition = 'transform .3s ease-out';
+    if (aside.inert) window.focus();
+    scale();
+  };
+  /** Back to the page of this site the slides were opened from. A tab that opened on them closes, and one the browser will not close goes back. */
+  var leave = function () {
+    if (notes && !notes.closed) notes.close();
+    if (document.referrer && document.referrer.indexOf(location.origin + '/') === 0) return location.assign(document.referrer);
+    window.close(); setTimeout(function () { history.back(); }, 200);
+  };
+
+  // ── the teacher's own screen ────────────────────────────────────────────────
+  var after = function () { return step < many(slides[at]) ? [at, step + 1] : beyond(1) >= 0 ? [beyond(1), 0] : null; };
+  var picture = function (n, to) { var s = slides[n].cloneNode(true); s.classList.add('on'); reveal(s, to); all('.x-film', s).forEach(function (f, i) { if (f.querySelector('iframe')) f.innerHTML = all('.x-film', slides[n])[i].says; }); return s.outerHTML; };
+  var openNotes = function () {
+    notes = window.open('', 'slides-notes ' + location.pathname, 'width=1100,height=760');
+    if (notes) { dress(); notes.focus(); }
+  };
+  var dress = function () {
+    var d = notes.document;
+    d.open(); d.write('<!doctype html><html><head><meta charset="utf-8"><title></title></head><body></body></html>'); d.close();
+    d.title = say.notes;
+    all('style').forEach(function (s) { d.head.appendChild(d.importNode(s, true)); });
+    var own = d.createElement('style'); own.textContent = given.notes; d.head.appendChild(own);
+    d.body.className = 'notes'; d.body.innerHTML = '<p class="cue"></p><div class="over"></div><div class="next"><div class="stage"></div></div><p class="wrong"></p><div class="crib"></div><div class="lock"></div>';
+    d.addEventListener('keydown', press);
+    d.querySelector('.next').addEventListener('click', function () { pressed = Date.now(); if (slidesPicker.up()) return; next(); follow(); });
+    if (given.deck && opened) { var b = d.querySelector('.lock').appendChild(d.createElement('button')); b.textContent = say.lock; b.addEventListener('click', shut); }
+    if (given.deck && !opened) slidesUnlock.ask(d.querySelector('.lock'), '../../', say, unlock);
+    was = null; follow();
+  };
+  var unlock = function (k, kept) {
+    return slidesUnlock.fetched('notes.json').then(function (sealed) { return slidesUnlock.open(k, sealed, 'slides site: notes ' + given.deck + ' ' + given.stamp); }).then(function (text) {
+      opened = JSON.parse(text); key = k; stays = kept; pressed = Date.now(); if (notes && !notes.closed) dress();
+      // A site that was sent no names has no such file.
+      return slidesUnlock.fetched('../../teacher/people.json').then(function (sealed) { return slidesUnlock.open(k, sealed, 'slides site: people'); }).then(function (list) { if (opened) { people = slidesPicker.still(JSON.parse(list), slidesPicker.today()); joined(); } }, function () { /* no picker here */ });
+    }).catch(function () { if (notes && !notes.closed) notes.document.querySelector('.lock').textContent = say.no_answer; });
+  };
+  // Notes that are locked on the site do not stay on a screen once the board is closed.
+  if (given.deck) addEventListener('pagehide', function () { if (notes && !notes.closed) notes.close(); }, until);
+  var shut = function () { hush(); slidesPicker.close(); opened = key = people = null; joined(); slidesUnlock.forget('../../'); if (notes && !notes.closed) dress(); };
+  var was = null;
+  var follow = function () {
+    if (given.deck && opened && !stays && Date.now() - pressed > given.locks) shut();
+    if (!notes || notes.closed) return;
+    var now = [at, step, isDark(), found && found.length].join();
+    if (now === was) return;
+    was = now;
+    var d = notes.document, to = after(), own = (opened || [])[at] || { cue: '', notes: [] }, put = function (q, html) { d.querySelector(q).innerHTML = html; };
+    put('.cue', own.cue || ''); put('.crib', own.notes.join('')); put('.next .stage', to ? picture(to[0], to[1]) : '');
+    d.querySelector('.over').textContent = (isDark() ? say.black + ' ' : '') + (to ? say.next : say.end) + '  ' + (at + 1) + ' / ' + slides.length;
+    d.querySelector('.wrong').textContent = found && found.length ? say.wrong + ' ' + found.map(function (f) { return f.slide; }).filter(function (n, i, l) { return l.indexOf(n) === i; }).join(', ') : '';
+  };
+  var following = setInterval(follow, 150);
+
+  // ── making a slide fit ──────────────────────────────────────────────────────
+  // One share, from 1 (as large as the look says) to 0, in four turns: a little off the figures, the space in a table's
+  // rows, a little off the words, all together, and then the figures and the words, down to the look's least size.
+  var size = function (s, t) {
+    var turn = function (from, to, most, least) { return least + (most - least) * Math.max(0, Math.min(1, (t - to) / (from - to))); };
+    s.style.setProperty('--f', t > 0.8 ? turn(1, 0.8, 1, 0.8) : turn(0.5, 0, 0.8, 0.35));
+    s.style.setProperty('--p', turn(0.8, 0.7, 1, 0.35)); s.style.setProperty('--k', t > 0.5 ? turn(0.7, 0.5, 1, 0.75) : turn(0.5, 0, 0.75, 0.35));
+  };
+  var box = function (e) { return e.getBoundingClientRect(); };
+  var room = function (s) { var b = box(s), k = b.width / given.wide, c = getComputedStyle(s), v = function (n) { return parseFloat(c[n]) * k; }; return { left: b.left + v('paddingLeft'), right: b.right - v('paddingRight'), top: b.top + v('paddingTop'), bottom: b.bottom - v('paddingBottom'), k: k }; };
+  /** What of a slide is past its edges, or past its own box. */
+  var spills = function (s) {
+    var r = room(s), one = r.k * 1.5, out = [];
+    all('.p', s).forEach(function (p) {
+      var b = box(p), inner = all('td, .x-line, math, img', p).filter(function (e) { return box(e).width; }).concat(p);
+      if (b.left < r.left - one || b.right > r.right + one || b.top < r.top - one || b.bottom > r.bottom + one) out.push([p, 'cut']);
+      else if (inner.some(function (e) { var i = box(e); return e.scrollWidth > e.clientWidth + 1 && e.clientWidth || e.scrollHeight > e.clientHeight + 1 && e.clientHeight && getComputedStyle(e).overflowY !== 'visible' || i.right > b.right + 2 * one || i.left < b.left - 2 * one; })) out.push([p, 'clipped']);
+    });
+    return out;
+  };
+  var crosses = function (s) {
+    var ps = all('.p', s).map(function (p) { return [p, box(p)]; }), out = [], k = room(s).k;
+    ps.forEach(function (a, i) { ps.slice(i + 1).forEach(function (b) { if (Math.min(a[1].right, b[1].right) - Math.max(a[1].left, b[1].left) > 2 * k && Math.min(a[1].bottom, b[1].bottom) - Math.max(a[1].top, b[1].top) > 2 * k) out.push([a[0], 'over', b[0].dataset.part]); }); });
+    return out;
+  };
+  var fits = function (s) { return !spills(s).length && !crosses(s).length; };
+  var share = function (s) {
+    var low = 0, high = 1;
+    size(s, 1);
+    if (fits(s)) return 1;
+    for (var i = 0; i < 8; i++) { var mid = (low + high) / 2; size(s, mid); if (fits(s)) low = mid; else high = mid; }
+    // What it was that stopped the slide being larger, for whoever writes it.
+    size(s, low + 0.01);
+    var stopped = spills(s).concat(crosses(s))[0];
+    if (stopped) s.dataset.stopped = stopped[0].dataset.part;
+    size(s, low);
+    return low;
+  };
+  var fit = function () {
+    var shares = slides.map(function (s) { try { return share(s); } catch (e) { broken(s); return 1; } });
+    // Slides that are each other with a piece changed are one size, so nothing moves from one to the next.
+    slides.forEach(function (s, i) { var like = s.dataset.like; if (like) slides.forEach(function (o, k) { if (o.dataset.like === like && shares[k] < shares[i]) shares[i] = shares[k]; }); });
+    slides.forEach(function (s, i) { size(s, shares[i]); s.dataset.share = Math.round(shares[i] * 100) / 100; });
+  };
+
+  // ── what is wrong with a slide ──────────────────────────────────────────────
+  var canvas = document.createElement('canvas').getContext('2d', { willReadFrequently: true });
+  /** Any color CSS can write, as [red, green, blue, alpha]. */
+  var rgba = function (css) { canvas.canvas.width = canvas.canvas.height = 1; canvas.clearRect(0, 0, 1, 1); canvas.fillStyle = css; canvas.fillRect(0, 0, 1, 1); var d = canvas.getImageData(0, 0, 1, 1).data; return [d[0], d[1], d[2], d[3] / 255]; };
+  var upon = function (top, under) { return [0, 1, 2].map(function (i) { return top[i] * top[3] + under[i] * (1 - top[3]); }).concat(1); };
+  var light = function (c) { var v = c.slice(0, 3).map(function (x) { x /= 255; return x <= 0.03928 ? x / 12.92 : Math.pow((x + 0.055) / 1.055, 2.4); }); return 0.2126 * v[0] + 0.7152 * v[1] + 0.0722 * v[2]; };
+  var stands = function (a, b) { var x = light(a), y = light(b); return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05); };
+  var grounds = [rgba(given.ground)];
+  /** The lightest and the darkest of what is drawn behind the slides: of a picture, of blocks as large as a letter; of a gradient, its own colors. */
+  var behind = function () {
+    var picture = given.picture && document.getElementById('behind'), css = getComputedStyle(stage).backgroundImage;
+    if (picture && picture.naturalWidth) {
+      // Blocks as large as a few letters: a star behind one letter takes nothing from a word.
+      var across = 480, down = 270, block = 15, sums = {};
+      canvas.canvas.width = across; canvas.canvas.height = down; canvas.drawImage(picture, 0, 0, across, down);
+      var d = canvas.getImageData(0, 0, across, down).data, list = [];
+      for (var i = 0; i < d.length; i += 4) { var n = Math.floor(i / 4 / across / block) * across + Math.floor(i / 4 % across / block), s = sums[n] = sums[n] || [0, 0, 0]; s[0] += d[i]; s[1] += d[i + 1]; s[2] += d[i + 2]; }
+      Object.keys(sums).forEach(function (n) { list.push(sums[n].map(function (v) { return v / block / block; }).concat(1)); });
+      list.sort(function (a, b) { return light(a) - light(b); }); grounds = [list[0], list[list.length - 1]];
+    } else (css.match(/rgba?\([^)]*\)/g) || []).forEach(function (c) { grounds.push(upon(rgba(c), rgba(given.ground))); });
+  };
+  // A drawing with nothing behind it was made for some ground. Where its lines would be lost on this look's, it is set on
+  // a plate of the color the look writes in, which is as far from the ground as the look goes. Only its edges are asked: a
+  // dark shape with a light line around it was made for a dark ground, however much of the drawing is dark.
+  var plates = function () {
+    var plate = rgba(given.colors.words), across = 480, down = 270;
+    // What the plugin drew is in this look's own colors already.
+    all('figure img:not([data-letters])', stage).forEach(function (i) {
+      if (!i.naturalWidth) return;
+      canvas.canvas.width = across; canvas.canvas.height = down; canvas.clearRect(0, 0, across, down); canvas.drawImage(i, 0, 0, across, down);
+      var d = canvas.getImageData(0, 0, across, down).data, clear = 0, edges = 0, lost = 0, lostOnPlate = 0;
+      for (var p = 3; p < d.length; p += 4) if (d[p] < 20) clear++;
+      if (clear <= 0.1 * across * down) return;
+      var near = function (p, is) { for (var y = -2; y <= 2; y++) for (var x = -2; x <= 2; x++) { var q = p + 4 * (y * across + x); if (q >= 0 && q < d.length && is(q)) return true; } return false; };
+      var seen = function (ground) { return function (q) { return d[q + 3] >= 100 && stands([d[q], d[q + 1], d[q + 2], 1], ground) >= 1.6; }; }, here = seen(grounds[0]), there = seen(plate);
+      for (p = 0; p < d.length; p += 4) {
+        if (d[p + 3] < 100 || !near(p, function (q) { return d[q + 3] < 20; })) continue;
+        edges++;
+        if (!near(p, here)) lost++;
+        if (!near(p, there)) lostOnPlate++;
+      }
+      if (lost > edges / 2 && lostOnPlate < lost / 2) i.classList.add('plate'); else if (lost > edges / 20) i.dataset.lost = Math.round(100 * lost / edges);
+    });
+  };
+  var under = function (e) { var over = []; for (var x = e; x && x !== stage; x = x.parentElement) { var c = getComputedStyle(x).backgroundColor, v = rgba(c); if (v[3] > 0) over.unshift(v); } return grounds.map(function (g) { return over.reduce(function (u, o) { return upon(o, u); }, g); }); };
+  /** Whether a typeface is on this computer: the same letters drawn in it, and in what stands in for it, are not one width. */
+  var has = function (face) {
+    var text = 'mmmwwwiiillWMQ@0789', wide = function (font) { canvas.font = given.least + 'px ' + font; return canvas.measureText(text).width; };
+    return given.stand_ins.some(function (f) { return Math.abs(wide('"' + face + '", ' + f) - wide(f)) > 0.5; });
+  };
+  var worded = function (p) { return all('*', p).concat(p).filter(function (e) { return !e.closest('math') && !e.closest('.x-hidden.off') && Array.prototype.some.call(e.childNodes, function (n) { return n.nodeType === 3 && n.data.trim(); }); }).concat(all('math', p)); };
+  /** Everything wrong with one slide as it stands: [{ slide, part, fault, more }]. A piece still to come is not hidden, and is measured where it will be. */
+  var wrong = function (s) {
+    var out = [], n = slides.indexOf(s) + 1, add = function (p, fault, more) { out.push({ slide: n, called: s.dataset.called, part: p.dataset.part || p, fault: fault, more: more || '' }); };
+    spills(s).concat(crosses(s)).forEach(function (f) { add(f[0], f[1], f[2]); });
+    all('.p', s).forEach(function (p) {
+      var b = box(p), c = getComputedStyle(p), clear = 1;
+      for (var x = p; x && x !== s; x = x.parentElement) clear *= Number(getComputedStyle(x).opacity);
+      if (b.width < 2 || b.height < 2 || c.display === 'none' || clear < 0.2 || c.visibility === 'hidden' && !p.closest('.off') && s.classList.contains('on')) return add(p, 'hidden');
+      all('img', p).forEach(function (i) { if (!i.naturalWidth) add(p, 'missing'); });
+      var said = {}, once = function (fault, more) { if (!said[fault]) { said[fault] = 1; add(p, fault, more); } }, meant = rgba(given.inks[s.dataset.kind + '.' + p.dataset.part] || given.colors.words);
+      // A part that a look zooms or scales is not the size its type says: what counts is what the class sees.
+      var drawn = p.offsetWidth ? b.width / p.offsetWidth / room(s).k : 1;
+      if (Math.abs(drawn - 1) < 0.03) drawn = 1;
+      // The letters in a drawing are part of the picture, and as large as it is.
+      all('img[data-letters]', p).forEach(function (i) { var type = box(i).width / room(s).k * i.dataset.letters; if (type < given.least - 0.5) once('small', 'the smallest letters in the drawing, ' + Math.round(type) + ' under ' + given.least + ': show less in it, or give it more of the slide'); });
+      worded(p).forEach(function (e) {
+        var c = getComputedStyle(e), type = parseFloat(c.fontSize) * drawn, color = rgba(c.color), need = type >= given.large ? given.contrast_large : given.contrast;
+        if (type < given.least - 0.5) once('small', Math.round(type) + ' under ' + given.least);
+        var least = Math.min.apply(null, under(e).map(function (g) { return stands(upon(color, g), g); }));
+        if (least < need) once('faint', Math.round(least * 10) / 10 + ':1 under ' + need + ':1');
+        if (!e.closest('[class*="x-"], math') && String(color) !== String(meant)) once('color');
+      });
+    });
+    return out;
+  };
+  var faults = function () {
+    var out = slides.reduce(function (list, s) { return list.concat(wrong(s)); }, []);
+    given.face.forEach(function (f) { if (!has(f)) out.push({ slide: 0, part: '', fault: 'typeface', more: f }); });
+    return out;
+  };
+
+  // ── opening ─────────────────────────────────────────────────────────────────
+  // The buttons and the count stay above the first line of every slide. They are measured by the window with no calculator
+  // in it, so that they do not move when it opens; and a look that leaves almost no space has them half their size, no less.
+  // `tall` is how far down they reach at their full size (board.css), and a little more.
+  var above = slides.reduce(function (least, s) { return Math.min(least, parseFloat(getComputedStyle(s).paddingTop)); }, Infinity), tall = 56;
+  var clear = function () { var k = Math.min(innerWidth / given.wide, innerHeight / given.high); document.documentElement.style.setProperty('--bar', Math.max(0.5, Math.min(1, ((innerHeight - given.high * k) / 2 + above * k) / tall))); };
+  var scale = function () { clear(); var room = beside(), b = document.querySelector('[name=calculator]'), wide = innerWidth - room, k = Math.min(wide / given.wide, innerHeight / given.high) || 1; document.documentElement.style.setProperty('--beside', room + 'px'); if (b) b.setAttribute('aria-pressed', !!room); if (room) aside.style.width = room + 'px'; stage.style.transform = 'translate(' + (wide - given.wide * k) / 2 + 'px,' + (innerHeight - given.high * k) / 2 + 'px) scale(' + k + ')'; };
+  /** What is no fault, and is worth a look: words much smaller than the look's own size, a drawing set on a plate, and one that loses some of its lines. */
+  var remarks = function () {
+    return slides.reduce(function (list, s, i) {
+      var add = function (part, fault, more) { list.push({ slide: i + 1, called: s.dataset.called, part: part, fault: fault, more: more }); }, k = Number(s.style.getPropertyValue('--k'));
+      // Past the first three turns of `size`, where the words give way with the figures.
+      if (Number(s.dataset.share) < 0.5) add(s.dataset.stopped || '', 'shrunk', Math.round(k * 100) + '%');
+      all('.plate', s).forEach(function (p) { add(p.closest('.p').dataset.part, 'plate', ''); });
+      all('[data-lost]', s).forEach(function (p) { add(p.closest('.p').dataset.part, 'lost', p.dataset.lost + '%'); });
+      return list;
+    }, []);
+  };
+  /** Every press as a slide of its own, one after another, for the Mac to print to a picture each. */
+  var spread = function () {
+    var made = [];
+    slides.forEach(function (s, n) { for (var to = 0; to <= many(s); to++) { var c = s.cloneNode(true); c.classList.add('on'); reveal(c, to); made.push(c); } });
+    document.documentElement.className = 'seen'; all('.said').concat(slides).forEach(function (e) { e.remove(); });
+    // A large picture is else drawn a moment after its slide, and the Mac prints without waiting for it.
+    made.forEach(function (c, i) { all('img', c).forEach(function (p) { p.decoding = 'sync'; }); c.classList.toggle('last', i === made.length - 1); stage.appendChild(c); });
+  };
+  /** What the Mac asks of a deck it opened with no window (slides/see.js): each part of the answer stands in the page's title until the next is asked for. */
+  var answer = function () {
+    var stops = slides.map(function (s) { return many(s) + 1; }), said = encodeURIComponent(JSON.stringify({ faults: faults(), remarks: remarks(), stops: stops })), long = 900;
+    spread();
+    var tell = function () { var n = Number(location.hash.split('=')[1] || 0); document.title = 'seen ' + n + '/' + Math.ceil(said.length / long) + ' ' + said.slice(n * long, (n + 1) * long); };
+    addEventListener('hashchange', tell); tell();
+  };
+  // ── a deck published again ──────────────────────────────────────────────────
+  // A site may hand out an old copy for some minutes, so what is put in this deck's place is only a copy that carries the
+  // new stamp. When nothing answers, the board carries on and asks again.
+  var fetched = function (url) { return fetch(url, { cache: 'reload' }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.text(); }); };
+  var changed = function () {
+    if (document.hidden) return;
+    fetched('stamp.json?' + Date.now()).then(function (t) {
+      var stamp = JSON.parse(t).stamp;
+      if (stamp === given.stamp) return;
+      return fetched(location.pathname + '?' + stamp).then(function (html) {
+        // Its pictures and typefaces are here before it takes this one's place.
+        var parts = (html.match(/\.\.\/\.\.\/share\/[\w.]+/g) || []).filter(function (f, i, all) { return all.indexOf(f) === i; });
+        return Promise.all(parts.map(function (f) { return fetch(f).then(function (r) { if (!r.ok) throw new Error(r.status); return r.blob(); }); })).then(function () { return html; });
+      }).then(function (html) {
+        var next = new DOMParser().parseFromString(html, 'text/html'), record = next.getElementById('board');
+        if (!record || JSON.parse(record.textContent).stamp !== stamp || gone.signal.aborted) return;
+        var was = isDark(), program = next.querySelector('body > script:not([type])');
+        var clocks = all('.x-clock').map(function (c) { return c.dataset.ends; });
+        hush(); gone.abort(); clearInterval(following); clearInterval(ticking); clearInterval(asking); program.remove();
+        window.slidesHeld = { clocks: clocks, notes: notes, dark: was, key: key, stays: stays };
+        document.title = next.title; document.head.innerHTML = next.head.innerHTML; document.body.innerHTML = next.body.innerHTML;
+        document.body.appendChild(document.createElement('script')).textContent = program.textContent;
+      });
+    }).catch(function () {});
+  };
+  var asking = given.stamp && served ? setInterval(changed, given.asks) : 0;
+
+  // A time that was running goes on, in a deck with as many of them.
+  if (held.clocks && held.clocks.length === all('.x-clock').length) all('.x-clock').forEach(function (c, i) { if (held.clocks[i]) c.dataset.ends = held.clocks[i]; });
+  stage.style.width = given.wide + 'px'; stage.style.height = given.high + 'px';
+  addEventListener('resize', scale, until); scale();
+  var begin = function () {
+    behind(); plates(); fit();
+    if (/^#see/.test(location.hash)) return answer();
+    var place = /^#(\d+)(?:\.(\d+))?$/.exec(location.hash);
+    show(place ? place[1] - 1 : 0, place ? Number(place[2] || 0) : 0);
+    dark(!!held.dark); joined();
+    if (notes && !notes.closed) dress();
+    if (key) unlock(key, stays); else if (given.deck) slidesUnlock.remembered('../../').then(function (k) { if (k) unlock(k, true); });
+    setTimeout(function () { found = faults(); follow(); }, 0);
+  };
+  window.board = { inRoom: inRoom, next: next, back: back, show: show, faults: faults, place: function () { return [at, step, isDark()]; }, many: function () { return slides.map(many); } };
+  var does = { notes: openNotes, full: full, calculator: calculate, close: leave, back: back, next: next };
+  all('.bar button, body > button').forEach(function (b) { b.addEventListener('click', function () { if (does[b.name]) { does[b.name](); b.blur(); } }); });
+  // The buttons at the sides are there while the pointer moves, and then leave the slide alone.
+  var resting = 0;
+  document.addEventListener('mousemove', function () { document.body.classList.add('moving'); clearTimeout(resting); resting = setTimeout(function () { document.body.classList.remove('moving'); }, 2000); }, until);
+  // Every picture is ready, and held, before the first slide is shown. One that a busy network dropped is asked for again, a little later each time.
+  var come = function (i, waits) {
+    return i.decode().catch(function () {
+      if (i.naturalWidth || !waits.length) return;
+      return new Promise(function (go) { setTimeout(go, waits[0]); }).then(function () { var from = i.src; i.removeAttribute('src'); i.src = from; return come(i, waits.slice(1)); });
+    });
+  };
+  var ready = all('img').map(function (i) { return i.decode ? come(i, served ? [300, 1000, 2500] : []) : null; });
+  var faces = document.fonts ? given.face.map(function (f) { return document.fonts.load(given.least + 'px "' + f + '"').catch(function () {}); }).concat(document.fonts.ready) : [];
+  Promise.all(ready.concat(faces)).then(begin);
+})();
+</script></body></html>
